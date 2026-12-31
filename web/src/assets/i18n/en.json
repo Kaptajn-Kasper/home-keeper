@@ -34,7 +34,6 @@
     "CHOOSE": "Choose a home",
     "NONE_TITLE": "No home yet",
     "NONE": "Ask someone in the home for an invitation link.",
-    "TASKS_SOON": "The tasks are on their way.",
     "PEOPLE": "Who is here?",
     "OWNER": "Owner",
     "MAKE_OWNER": "Make owner",
@@ -54,7 +53,11 @@
     "CONFIRM_OWNER": "Make {{name}} the owner instead of you?",
     "CONFIRM_REMOVE": "Remove {{name}} from the home?",
     "CONFIRM_LEAVE": "Leave {{name}}?",
-    "CONFIRM_DELETE": "Delete {{name}} for everyone? This can't be undone."
+    "CONFIRM_DELETE": "Delete {{name}} for everyone? This can't be undone.",
+    "TABS": "Show",
+    "TAB_now": "Now",
+    "TAB_year": "The year",
+    "TAB_people": "The home"
   },
   "ACCOUNT": {
     "TITLE": "Your account",
@@ -94,5 +97,32 @@
   },
   "LANGUAGE": {
     "SWITCH_LABEL": "Language: English. Switch to Danish"
+  },
+  "TASKS": {
+    "LATE": "Not done yet",
+    "OPEN": "In {{month}}",
+    "COMPLETED": "Done",
+    "NOTHING": "There is nothing more to do in {{month}}.",
+    "NONE_IN_MONTH": "No tasks.",
+    "FROM_MONTH": "From {{month}}",
+    "DONE_BY": "Done by {{name}}",
+    "DONE": "Done",
+    "SKIPPED": "Skipped",
+    "LAST_DONE": "Last done in {{month}}.",
+    "SKIP": "Skip",
+    "UNDO": "Undo",
+    "HIDE": "Not relevant for us",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "CONFIRM_DELETE": "Delete {{title}} and its history?",
+    "ADD": "Add your own task",
+    "NEW": "New task",
+    "TITLE": "Task",
+    "DESCRIPTION": "Description (optional)",
+    "MONTHS": "Which months?",
+    "MONTHS_HINT": "The task repeats every year, and is to be done once in each chosen month.",
+    "CANCEL": "Cancel",
+    "HIDDEN": "Hidden tasks ({{n}})",
+    "SHOW": "Show again"
   }
 }

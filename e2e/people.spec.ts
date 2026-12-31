@@ -24,6 +24,7 @@ test('shares a home, and removes a person from it', async ({ phone }) => {
   await expect(bo.getByRole('heading', { name: 'Bliv en del af Fælles 2' })).toBeVisible();
   await expect(bo.getByText('Anna har inviteret dig.')).toBeVisible();
   await signUp(bo, link, 'Bo');
+  await click(bo, 'Hjemmet');
   await expect(bo.getByRole('listitem').filter({ hasText: 'Anna' })).toContainText('Ejer');
   await expect(bo.getByRole('button', { name: 'Fjern' })).toHaveCount(0);
 
@@ -32,6 +33,7 @@ test('shares a home, and removes a person from it', async ({ phone }) => {
   await expect(other.getByRole('alert').filter({ hasText: 'brugt eller udløbet' })).toBeVisible();
 
   await anna.reload();
+  await click(anna, 'Hjemmet');
   await click(anna, 'Fjern');
   await expect(anna.getByRole('listitem').filter({ hasText: 'Bo' })).toHaveCount(0);
   await bo.reload();
@@ -69,15 +71,17 @@ test('joins a second home, renames it and hands it over', async ({ phone }) => {
   await click(bo, 'Fortsæt som Bo');
   await expect(bo.getByRole('heading', { name: 'Huset' })).toBeVisible();
 
-  await bo.getByText('Ret hjemmet').click();
+  await click(bo, 'Hjemmet');
+  await bo.getByText('Ret hjemmet', { exact: true }).click();
   await bo.getByLabel('Hjemmets navn').fill('Sommerhuset');
   await click(bo, 'Gem');
   await expect(bo.getByRole('heading', { name: 'Sommerhuset' })).toBeVisible();
 
   await anna.reload();
+  await click(anna, 'Hjemmet');
   await click(anna, 'Gør til ejer');
   await expect(anna.getByRole('listitem').filter({ hasText: 'Bo' })).toContainText('Ejer');
-  await anna.getByText('Ret hjemmet').click();
+  await anna.getByText('Ret hjemmet', { exact: true }).click();
   await click(anna, 'Forlad hjemmet');
   await expect(anna.getByRole('heading', { name: 'Intet hjem endnu' })).toBeVisible();
 

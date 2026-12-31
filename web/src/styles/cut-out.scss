@@ -154,7 +154,7 @@
   padding-top: max(20px, env(safe-area-inset-top));
   padding-bottom: max(28px, env(safe-area-inset-bottom));
 
-  > p {
+  p {
     margin: 0;
     line-height: 1.45;
   }
@@ -224,7 +224,8 @@ form .sticker--cta {
   margin-top: 14px;
   font-weight: 700;
 
-  input {
+  input,
+  textarea {
     display: block;
     width: 100%;
     height: 48px;
@@ -270,4 +271,28 @@ form .sticker--cta {
   border-radius: 12px;
   background: var(--kk-color-brand-purple-200);
   font-weight: 700;
+}
+
+// ── Tabs and other groups of buttons ────────────────────────
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.month::first-letter {
+  text-transform: uppercase;
+}
+
+textarea {
+  min-height: 96px;
+  padding-block: 12px;
+  resize: vertical;
 }

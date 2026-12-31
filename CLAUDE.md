@@ -17,7 +17,9 @@ container. Built and deployed by the shared pipeline in the
 - `server/src/db/` — all database code (`node:sqlite`, plain SQL)
 - `server/test/` — a stand-in passkey device and browser for the API tests
 - `server/migrations/` — database changes; read its README before adding one
-- `shared/` — API schemas (TypeBox), used by both
+- `shared/src/index.ts` — API schemas (TypeBox), used by both; the web app only imports types from it, to stay small
+- `shared/src/schedule.ts` — which tasks are to be done when
+- `shared/src/built-in-tasks.ts` — the tasks everyone gets, in both languages; never change or reuse an id
 - `e2e/` — Playwright tests; only visible text and roles
 - `.github/workflows/ci.yml` — PR checks; the gate before an automatic prod deploy
 

@@ -1,6 +1,6 @@
 # Home Keeper: design
 
-Status: agreed. Step 1 of the [order of work](#order-of-work) is built.
+Status: agreed. Steps 1 to 3 of the [order of work](#order-of-work) are built.
 
 ## What it is
 
@@ -77,7 +77,10 @@ and prod each have their own container, volume and data.
   April and October chosen, it has to be ticked off twice a year.
 - A task that isn't done stays visible as "not done yet" until it is ticked off, skipped, or
   its next month comes. A new home starts clean, without tasks from earlier months.
-- "This month" follows Danish time.
+- The year view shows this month and the next 11. A task can be ticked off early there.
+- An own task expects nothing from months before it was added. The same goes for a task whose
+  months are changed: it starts afresh.
+- "This month" follows Danish time, by the server's clock.
 
 Not included: other intervals (every 3 months, every 5 years), one-off tasks and assigning
 tasks to people. All three can be added later without changing existing data.
@@ -134,7 +137,8 @@ All under `/api`, as JSON. Requests and responses are described once as TypeBox 
 | `/api/me` | Name, language, homes, passkeys, new recovery codes, delete account |
 | `/api/invitations/…` | Look at and accept an invitation |
 | `/api/homes/:home` | Home, people, invitations, export |
-| `/api/homes/:home/tasks` | Built-in and own tasks, hiding |
+| `/api/homes/:home/tasks` | Built-in and own tasks, and what is done |
+| `/api/homes/:home/hidden-tasks/:task` | Hide a built-in task, or show it again |
 | `/api/homes/:home/completions/:task/:year/:month` | Mark as done or skipped, or undo |
 | `/calendar/<secret>.ics` | Calendar feed (not JSON) |
 

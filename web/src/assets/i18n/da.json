@@ -34,7 +34,6 @@
     "CHOOSE": "Vælg hjem",
     "NONE_TITLE": "Intet hjem endnu",
     "NONE": "Bed en fra hjemmet om et invitationslink.",
-    "TASKS_SOON": "Opgaverne er på vej.",
     "PEOPLE": "Hvem er med?",
     "OWNER": "Ejer",
     "MAKE_OWNER": "Gør til ejer",
@@ -54,7 +53,11 @@
     "CONFIRM_OWNER": "Skal {{name}} være ejer i stedet for dig?",
     "CONFIRM_REMOVE": "Vil du fjerne {{name}} fra hjemmet?",
     "CONFIRM_LEAVE": "Vil du forlade {{name}}?",
-    "CONFIRM_DELETE": "Vil du slette {{name}} for alle? Det kan ikke fortrydes."
+    "CONFIRM_DELETE": "Vil du slette {{name}} for alle? Det kan ikke fortrydes.",
+    "TABS": "Vis",
+    "TAB_now": "Nu",
+    "TAB_year": "Året",
+    "TAB_people": "Hjemmet"
   },
   "ACCOUNT": {
     "TITLE": "Din konto",
@@ -94,5 +97,32 @@
   },
   "LANGUAGE": {
     "SWITCH_LABEL": "Sprog: dansk. Skift til engelsk"
+  },
+  "TASKS": {
+    "LATE": "Mangler stadig",
+    "OPEN": "I {{month}}",
+    "COMPLETED": "Klaret",
+    "NOTHING": "Der er ikke mere at gøre i {{month}}.",
+    "NONE_IN_MONTH": "Ingen opgaver.",
+    "FROM_MONTH": "Fra {{month}}",
+    "DONE_BY": "Klaret af {{name}}",
+    "DONE": "Klaret",
+    "SKIPPED": "Sprunget over",
+    "LAST_DONE": "Sidst klaret i {{month}}.",
+    "SKIP": "Spring over",
+    "UNDO": "Fortryd",
+    "HIDE": "Ikke relevant hos os",
+    "EDIT": "Ret",
+    "DELETE": "Slet",
+    "CONFIRM_DELETE": "Vil du slette {{title}} og dens historik?",
+    "ADD": "Tilføj egen opgave",
+    "NEW": "Ny opgave",
+    "TITLE": "Opgave",
+    "DESCRIPTION": "Beskrivelse (valgfri)",
+    "MONTHS": "Hvilke måneder?",
+    "MONTHS_HINT": "Opgaven gentages hvert år og skal klares én gang i hver valgt måned.",
+    "CANCEL": "Annullér",
+    "HIDDEN": "Skjulte opgaver ({{n}})",
+    "SHOW": "Vis igen"
   }
 }
