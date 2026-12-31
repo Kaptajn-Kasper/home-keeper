@@ -1,5 +1,5 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
-import type { HomeDetails, Me, RecoveryCodes, SignUp } from '@home-keeper/shared';
+import type { Me, NewHome, RecoveryCodes, SignUp } from '@home-keeper/shared';
 import { ApiService, Failure } from './api.service';
 import { LanguageService } from './language.service';
 import { PasskeyService } from './passkey.service';
@@ -61,7 +61,7 @@ export class SessionService {
     }
   }
 
-  async signUp(name: string, home?: HomeDetails): Promise<void> {
+  async signUp(name: string, home?: NewHome): Promise<void> {
     const { recoveryCodes } = await this.passkeys.create<RecoveryCodes>('/auth/sign-up', {
       invitation: this.invitation(), name, language: this.language.current(), home,
     } satisfies SignUp);
@@ -80,7 +80,7 @@ export class SessionService {
     this.accountOpen.set(true);
   }
 
-  async acceptInvitation(home?: HomeDetails): Promise<void> {
+  async acceptInvitation(home?: NewHome): Promise<void> {
     const before = new Set(this.me()?.homes.map((h) => h.id));
     const me = await this.api.send<Me>('POST', '/invitations/accept', { invitation: this.invitation(), home });
     this.me.set(me);

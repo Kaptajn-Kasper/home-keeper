@@ -4,7 +4,7 @@ import type { ApiErrorBody, ErrorCode } from '@home-keeper/shared';
 import { firstValueFrom } from 'rxjs';
 
 /** Why something didn't work. Each has a text under `ERROR` in the language files. */
-export type Problem = ErrorCode | 'offline' | 'passkey-cancelled' | 'passkey-exists';
+export type Problem = ErrorCode | 'file-invalid' | 'offline' | 'passkey-cancelled' | 'passkey-exists';
 
 export class Failure extends Error {
   constructor(readonly problem: Problem) {

@@ -215,6 +215,10 @@
   }
 }
 
+form .hint {
+  margin: 14px 0 0;
+}
+
 form .sticker--cta {
   margin-top: 20px;
 }
@@ -295,4 +299,13 @@ textarea {
   min-height: 96px;
   padding-block: 12px;
   resize: vertical;
+}
+
+a.sticker {
+  text-decoration: none;
+}
+
+.field input[type='file'] {
+  height: auto;
+  padding: 12px 14px;
 }

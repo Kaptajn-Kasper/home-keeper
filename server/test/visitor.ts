@@ -1,4 +1,4 @@
-import type { ErrorCode, HomeDetails, Me, PasskeyQuestion, RecoveryCodes } from '@home-keeper/shared';
+import type { ErrorCode, Me, NewHome, PasskeyQuestion, RecoveryCodes } from '@home-keeper/shared';
 import type { InjectOptions } from 'fastify';
 import type { buildApp } from '../src/app.ts';
 import { Authenticator } from './authenticator.ts';
@@ -42,7 +42,7 @@ export class Visitor {
     return `${response.statusCode} ${response.json<{ error: ErrorCode }>().error}`;
   }
 
-  async signUp(invitation: string, name: string, home?: HomeDetails): Promise<Me> {
+  async signUp(invitation: string, name: string, home?: NewHome): Promise<Me> {
     const question = await this.ask<PasskeyQuestion>('POST', '/auth/sign-up/options', {
       invitation, name, language: 'da', home,
     });

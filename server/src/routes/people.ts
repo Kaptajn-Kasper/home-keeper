@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox';
 import {
   AcceptInvitation, Invitation, InvitationSecret, Me, MeChange, Passkey, PasskeyAnswer,
-  PasskeyQuestion, Recover, RecoveryCodes, SignUp, type HomeDetails,
+  PasskeyQuestion, Recover, RecoveryCodes, SignUp, type NewHome,
 } from '@home-keeper/shared';
 import { Type } from 'typebox';
 import { sessionHash, signIn, signOut } from '../access.ts';
@@ -29,16 +29,20 @@ export function peopleRoutes(store: Store, origin: string): FastifyPluginAsyncTy
     store.replaceRecoveryCodes(personId, recoveryCodes.map(hashRecoveryCode));
     return { recoveryCodes };
   };
-  const findInvitation = (secret: string, home: HomeDetails | undefined) => {
+  const findInvitation = (secret: string, home: NewHome | undefined) => {
     const invitation = store.invitation(hash(secret));
     if (!invitation) throw new ApiError(404, 'invitation-invalid');
     if (!invitation.home_id && !home) throw new ApiError(400, 'home-needed');
     return invitation;
   };
-  const useInvitation = (invitation: InvitationRecord, personId: string, home?: HomeDetails) => {
+  const useInvitation = (invitation: InvitationRecord, personId: string, home?: NewHome) => {
     store.deleteInvitation(invitation.hash);
-    if (invitation.home_id) store.addMember(invitation.home_id, personId, 'member');
-    else store.addHome(home!, personId);
+    if (invitation.home_id) {
+      store.addMember(invitation.home_id, personId, 'member');
+      return;
+    }
+    const id = store.addHome(home!, personId);
+    if (home!.contents) store.fillHome(id, home!.contents);
   };
 
   return async (app) => {

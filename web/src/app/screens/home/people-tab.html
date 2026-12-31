@@ -37,6 +37,12 @@
     }
   </section>
 
+  <section class="card">
+    <h2>{{ 'HOME.EXPORT_TITLE' | translate }}</h2>
+    <p>{{ 'HOME.EXPORT_HINT' | translate }}</p>
+    <a class="sticker" [href]="'/api/homes/' + home.id + '/export'" download>{{ 'HOME.EXPORT' | translate }}</a>
+  </section>
+
   <details class="card">
     <summary>{{ 'HOME.EDIT' | translate }}</summary>
     <form (submit)="save($event, home)">

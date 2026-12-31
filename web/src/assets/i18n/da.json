@@ -22,7 +22,9 @@
     "SIGN_UP": "Opret adgangsnøgle",
     "ACCEPT_AS": "Fortsæt som {{name}}",
     "HAVE_ACCOUNT": "Jeg har allerede en konto",
-    "NOT_NOW": "Ikke nu"
+    "NOT_NOW": "Ikke nu",
+    "FILE": "Har du en fil fra et tidligere hjem? (valgfri)",
+    "FILE_OPENED": "Filen er klar: {{own}} egne opgaver og {{done}} klarede eller oversprungne."
   },
   "CODES": {
     "TITLE": "Gem dine koder",
@@ -57,7 +59,10 @@
     "TABS": "Vis",
     "TAB_now": "Nu",
     "TAB_year": "Året",
-    "TAB_people": "Hjemmet"
+    "TAB_people": "Hjemmet",
+    "EXPORT_TITLE": "Gem en kopi",
+    "EXPORT_HINT": "Der tages ikke automatisk backup. Hent en fil med hjemmets opgaver og historik en gang imellem. Den kan bruges til at starte et nyt hjem, og der står ikke, hvem der har gjort hvad.",
+    "EXPORT": "Hent fil"
   },
   "ACCOUNT": {
     "TITLE": "Din konto",
@@ -93,7 +98,8 @@
     "too-many-requests": "For mange forsøg. Vent et minut.",
     "offline": "Der er ikke forbindelse til serveren.",
     "passkey-cancelled": "Der blev ikke brugt en adgangsnøgle. Prøv igen.",
-    "passkey-exists": "Enheden har allerede en adgangsnøgle til din konto."
+    "passkey-exists": "Enheden har allerede en adgangsnøgle til din konto.",
+    "file-invalid": "Filen er ikke hentet fra Home Keeper, eller den er beskadiget."
   },
   "LANGUAGE": {
     "SWITCH_LABEL": "Sprog: dansk. Skift til engelsk"

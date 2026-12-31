@@ -76,32 +76,6 @@ export const Passkey = Type.Object({
 });
 export type Passkey = Static<typeof Passkey>;
 
-export const SignUp = Type.Object({
-  invitation: Secret,
-  name: Name,
-  language: Language,
-  /** Only when the invitation is for a new home. */
-  home: Type.Optional(HomeDetails),
-});
-export type SignUp = Static<typeof SignUp>;
-export const RecoveryCodes = Type.Object({ recoveryCodes: Type.Array(Type.String()) });
-export type RecoveryCodes = Static<typeof RecoveryCodes>;
-export const Recover = Type.Object({ code: Type.String({ minLength: 1, maxLength: 100 }) });
-
-export const InvitationSecret = Type.Object({ invitation: Secret });
-export const AcceptInvitation = Type.Object({
-  invitation: Secret,
-  home: Type.Optional(HomeDetails),
-});
-/** Without a home: an invitation to start a new one. */
-export const Invitation = Type.Object({
-  home: Type.Optional(Type.Object({ name: Type.String(), type: HomeType })),
-  invitedBy: Type.Optional(Type.String()),
-});
-export type Invitation = Static<typeof Invitation>;
-export const NewInvitation = Type.Object({ invitation: Type.String(), expiresAt: Type.Integer() });
-export type NewInvitation = Static<typeof NewInvitation>;
-
 const Month = Type.Integer({ minimum: 1, maximum: 12 });
 /** A month in a certain year. */
 export const YearMonth = Type.Object({ year: Type.Integer(), month: Month });
@@ -149,3 +123,67 @@ export const Tasks = Type.Object({
   completions: Type.Array(Completion),
 });
 export type Tasks = Static<typeof Tasks>;
+
+/** Milliseconds since 1970, from this century. */
+const Time = Type.Integer({ minimum: 946_684_800_000, maximum: 4_102_444_800_000 });
+const TaskId = Type.String({ minLength: 1, maxLength: 100 });
+
+/** What a home has besides its name and type, without anything about people. */
+export const HomeContents = Type.Object({
+  startedAt: Time,
+  ownTasks: Type.Array(
+    Type.Object({ id: TaskId, ...TaskDetails.properties, monthsSetAt: Time }),
+    { maxItems: 1000 }
+  ),
+  hiddenTasks: Type.Array(TaskId, { maxItems: 1000 }),
+  completions: Type.Array(
+    Type.Object({
+      task: TaskId,
+      year: Type.Integer({ minimum: 2000, maximum: 2100 }),
+      month: Month,
+      status: CompletionStatus,
+      completedAt: Time,
+    }),
+    { maxItems: 10_000 }
+  ),
+});
+export type HomeContents = Static<typeof HomeContents>;
+
+/** An exported home. Files are kept for years: raise `version` if old ones can't be read as they are. */
+export const HomeFile = Type.Object({
+  format: Type.Literal('home-keeper'),
+  version: Type.Literal(1),
+  home: HomeDetails,
+  contents: HomeContents,
+});
+export type HomeFile = Static<typeof HomeFile>;
+
+/** `contents` comes from a file, when a home is moved or brought back. */
+export const NewHome = Type.Object({ ...HomeDetails.properties, contents: Type.Optional(HomeContents) });
+export type NewHome = Static<typeof NewHome>;
+
+export const SignUp = Type.Object({
+  invitation: Secret,
+  name: Name,
+  language: Language,
+  /** Only when the invitation is for a new home. */
+  home: Type.Optional(NewHome),
+});
+export type SignUp = Static<typeof SignUp>;
+export const RecoveryCodes = Type.Object({ recoveryCodes: Type.Array(Type.String()) });
+export type RecoveryCodes = Static<typeof RecoveryCodes>;
+export const Recover = Type.Object({ code: Type.String({ minLength: 1, maxLength: 100 }) });
+
+export const InvitationSecret = Type.Object({ invitation: Secret });
+export const AcceptInvitation = Type.Object({
+  invitation: Secret,
+  home: Type.Optional(NewHome),
+});
+/** Without a home: an invitation to start a new one. */
+export const Invitation = Type.Object({
+  home: Type.Optional(Type.Object({ name: Type.String(), type: HomeType })),
+  invitedBy: Type.Optional(Type.String()),
+});
+export type Invitation = Static<typeof Invitation>;
+export const NewInvitation = Type.Object({ invitation: Type.String(), expiresAt: Type.Integer() });
+export type NewInvitation = Static<typeof NewInvitation>;
