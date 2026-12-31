@@ -1,0 +1,15 @@
+{
+  "START": {
+    "TITLE_LINE1": "Pas på",
+    "TITLE_LINE2": "dit hjem",
+    "TAGLINE": "Få styr på årets opgaver i og omkring boligen.",
+    "SOON": "Boligkalenderen er på vej."
+  },
+  "CONNECTION": {
+    "FAILED": "Der er ikke forbindelse til serveren.",
+    "RETRY": "Prøv igen"
+  },
+  "LANGUAGE": {
+    "SWITCH_LABEL": "Sprog: dansk. Skift til engelsk"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "home-keeper",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "start": "concurrently -k -n server,web \"npm run dev -w server\" \"npm start -w web\"",
+    "build": "npm run build -w web && npm run build -w server",
+    "typecheck": "npm run typecheck -w server",
+    "test": "npm test -w server && npm test -w web",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "concurrently": "^10.1.0"
+  },
+  "overrides": {
+    "@fastify/static": {
+      "glob": "^15.0.20"
+    }
+  }
+}
