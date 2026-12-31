@@ -4,6 +4,7 @@ import { Type } from 'typebox';
 import { guardHome, requireOwner } from '../access.ts';
 import type { Store } from '../db/store.ts';
 import { ApiError } from '../errors.ts';
+import { taskRoutes } from './tasks.ts';
 import { hash, newSecret } from '../secrets.ts';
 
 const Params = Type.Object({ home: Type.String() });
@@ -12,6 +13,7 @@ const Params = Type.Object({ home: Type.String() });
 export function homeRoutes(store: Store): FastifyPluginAsyncTypebox {
   return async (app) => {
     guardHome(app, store);
+    app.register(taskRoutes(store));
 
     app.get('/', { schema: { params: Params, response: { 200: Home } } }, async ({ params }) =>
       store.home(params.home)

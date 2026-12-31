@@ -105,7 +105,8 @@ export class SessionService {
 
   async toggleLanguage(): Promise<void> {
     this.language.toggle();
-    if (this.me()) await this.api.send('PATCH', '/me', { language: this.language.current() });
+    if (!this.me()) return;
+    this.me.set(await this.api.send<Me>('PATCH', '/me', { language: this.language.current() }));
   }
 
   async signOut(): Promise<void> {

@@ -1,0 +1,56 @@
+<app-problem [code]="action.problem()" />
+
+@if (home(); as home) {
+  <section class="card">
+    <h2>{{ 'HOME.PEOPLE' | translate }}</h2>
+    <ul>
+      @for (person of home.people; track person.id) {
+        <li>
+          <span class="name">{{ person.name }}</span>
+          @if (person.role === 'owner') {
+            <span>{{ 'HOME.OWNER' | translate }}</span>
+          } @else if (session.home()?.role === 'owner') {
+            <button type="button" class="link" [disabled]="action.busy()" (click)="makeOwner(home, person)">
+              {{ 'HOME.MAKE_OWNER' | translate }}
+            </button>
+            <button type="button" class="link" [disabled]="action.busy()" (click)="remove(home, person)">
+              {{ 'HOME.REMOVE' | translate }}
+            </button>
+          }
+        </li>
+      }
+    </ul>
+
+    @if (invitationLink()) {
+      <label class="field">
+        {{ 'HOME.INVITATION_LINK' | translate }}
+        <input readonly [value]="invitationLink()" />
+      </label>
+      <p class="hint">{{ 'HOME.INVITATION_HINT' | translate }}</p>
+      <button type="button" class="sticker" (click)="copyLink()">
+        {{ (copied() ? 'APP.COPIED' : 'HOME.COPY_LINK') | translate }}
+      </button>
+    } @else {
+      <button type="button" class="sticker" [disabled]="action.busy()" (click)="invite(home)">
+        {{ 'HOME.INVITE' | translate }}
+      </button>
+    }
+  </section>
+
+  <details class="card">
+    <summary>{{ 'HOME.EDIT' | translate }}</summary>
+    <form (submit)="save($event, home)">
+      <app-home-fields [home]="home" />
+      <button type="submit" class="sticker" [disabled]="action.busy()">{{ 'APP.SAVE' | translate }}</button>
+    </form>
+    @if (session.home()?.role === 'owner') {
+      <button type="button" class="link" [disabled]="action.busy()" (click)="delete(home)">
+        {{ 'HOME.DELETE' | translate }}
+      </button>
+    } @else {
+      <button type="button" class="link" [disabled]="action.busy()" (click)="leave(home)">
+        {{ 'HOME.LEAVE' | translate }}
+      </button>
+    }
+  </details>
+}

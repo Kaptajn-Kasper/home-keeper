@@ -101,3 +101,51 @@ export const Invitation = Type.Object({
 export type Invitation = Static<typeof Invitation>;
 export const NewInvitation = Type.Object({ invitation: Type.String(), expiresAt: Type.Integer() });
 export type NewInvitation = Static<typeof NewInvitation>;
+
+const Month = Type.Integer({ minimum: 1, maximum: 12 });
+/** A month in a certain year. */
+export const YearMonth = Type.Object({ year: Type.Integer(), month: Month });
+export type YearMonth = Static<typeof YearMonth>;
+
+export const TaskDetails = Type.Object({
+  title: Type.String({ minLength: 1, maxLength: 100, pattern: '\\S' }),
+  description: Type.String({ maxLength: 1000 }),
+  /** Every month is a separate time to do the task. */
+  months: Type.Array(Month, { minItems: 1, uniqueItems: true }),
+});
+export type TaskDetails = Static<typeof TaskDetails>;
+
+export const Task = Type.Object({
+  id: Type.String(),
+  title: Type.String(),
+  description: Type.String(),
+  months: Type.Array(Month),
+  builtIn: Type.Boolean(),
+  hidden: Type.Boolean(),
+  /** Nothing is expected from months before this. */
+  from: YearMonth,
+});
+export type Task = Static<typeof Task>;
+
+export const CompletionStatus = Type.Union([Type.Literal('done'), Type.Literal('skipped')]);
+export type CompletionStatus = Static<typeof CompletionStatus>;
+export const NewCompletion = Type.Object({ status: CompletionStatus });
+
+export const Completion = Type.Object({
+  task: Type.String(),
+  /** The month it was meant for. `on` is the month it was really done. */
+  year: Type.Integer(),
+  month: Month,
+  status: CompletionStatus,
+  on: YearMonth,
+  by: Type.Optional(Type.String()),
+});
+export type Completion = Static<typeof Completion>;
+
+/** All tasks of a home, in the person's language, and what was done since the start of last year. */
+export const Tasks = Type.Object({
+  now: YearMonth,
+  tasks: Type.Array(Task),
+  completions: Type.Array(Completion),
+});
+export type Tasks = Static<typeof Tasks>;

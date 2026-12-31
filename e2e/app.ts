@@ -73,6 +73,7 @@ export async function signUp(page: Page, link: string, name: string, home?: stri
 }
 
 export async function invite(page: Page): Promise<string> {
+  await click(page, 'Hjemmet');
   await click(page, 'Invitér');
   const link = await page.getByLabel('Invitationslink').inputValue();
   return link.slice(new URL(link).origin.length);

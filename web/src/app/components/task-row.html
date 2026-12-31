@@ -1,0 +1,54 @@
+@let task = occurrence().task;
+@let completion = occurrence().completion;
+
+<input
+  type="checkbox" [attr.aria-label]="task.title" [checked]="completion?.status === 'done'"
+  [disabled]="service.action.busy()" (change)="toggle($event)"
+/>
+<details>
+  <summary>
+    <span class="title-text" [class.completed]="completion">{{ task.title }}</span>
+    @if (completion?.status === 'skipped') {
+      <small>{{ 'TASKS.SKIPPED' | translate }}</small>
+    } @else if (completion) {
+      <small>
+        {{ completion.by ? ('TASKS.DONE_BY' | translate: { name: completion.by }) : ('TASKS.DONE' | translate) }}
+      </small>
+    } @else if (showMonth()) {
+      <small>{{ 'TASKS.FROM_MONTH' | translate: { month: occurrence() | month } }}</small>
+    }
+  </summary>
+
+  @if (editing()) {
+    <app-task-form [task]="task" (closed)="editing.set(false)" />
+  } @else {
+    @if (task.description) { <p class="description">{{ task.description }}</p> }
+    @if (lastDone(); as last) {
+      <p class="hint">{{ 'TASKS.LAST_DONE' | translate: { month: last.on | month } }}</p>
+    }
+    <div class="actions">
+      @if (completion) {
+        <button type="button" class="link" [disabled]="service.action.busy()" (click)="service.undo(occurrence())">
+          {{ 'TASKS.UNDO' | translate }}
+        </button>
+      } @else {
+        <button
+          type="button" class="link" [disabled]="service.action.busy()"
+          (click)="service.complete(occurrence(), 'skipped')"
+        >
+          {{ 'TASKS.SKIP' | translate }}
+        </button>
+      }
+      @if (task.builtIn) {
+        <button type="button" class="link" [disabled]="service.action.busy()" (click)="service.setHidden(task, true)">
+          {{ 'TASKS.HIDE' | translate }}
+        </button>
+      } @else {
+        <button type="button" class="link" (click)="editing.set(true)">{{ 'TASKS.EDIT' | translate }}</button>
+        <button type="button" class="link" [disabled]="service.action.busy()" (click)="delete()">
+          {{ 'TASKS.DELETE' | translate }}
+        </button>
+      }
+    </div>
+  }
+</details>

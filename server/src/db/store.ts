@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import type { DatabaseSync, SQLInputValue } from 'node:sqlite';
+import { danishMonth } from '@home-keeper/shared/schedule';
 import type {
-  Home, HomeChange, HomeDetails, HomeType, Me, MeChange, Passkey, Role,
+  Completion, CompletionStatus, Home, HomeChange, HomeDetails, HomeType, Me, MeChange, Passkey, Role, Task, TaskDetails, YearMonth,
 } from '@home-keeper/shared';
 
 const DAY = 24 * 60 * 60_000;
@@ -223,6 +224,90 @@ export class Store {
     );
   }
 
+  // ── Tasks ─────────────────────────────────────────────────
+
+  /** When the home was started. */
+  homeStart(homeId: string): YearMonth {
+    const home = this.get<{ created_at: number }>('SELECT created_at FROM home WHERE id = ?', homeId)!;
+    return danishMonth(home.created_at);
+  }
+
+  ownTasks(homeId: string): Omit<Task, 'builtIn' | 'hidden'>[] {
+    const rows = this.all<{ id: string; title: string; description: string; months: string; months_set_at: number }>(
+      'SELECT * FROM own_task WHERE home_id = ? ORDER BY rowid', homeId
+    );
+    return rows.map(({ id, title, description, months, months_set_at }) => ({
+      id, title, description, months: JSON.parse(months) as number[], from: danishMonth(months_set_at),
+    }));
+  }
+
+  addOwnTask(homeId: string, { title, description, months }: TaskDetails): void {
+    const now = Date.now();
+    this.run(
+      'INSERT INTO own_task VALUES (?, ?, ?, ?, ?, ?, ?)',
+      randomUUID(), homeId, title.trim(), description.trim(), toJson(months), now, now
+    );
+  }
+
+  /** With other months, the task starts afresh. */
+  changeOwnTask(homeId: string, id: string, { title, description, months }: TaskDetails): boolean {
+    return this.run(
+      `UPDATE own_task SET title = ?, description = ?, months = ?,
+         months_set_at = CASE WHEN months = ? THEN months_set_at ELSE ? END
+       WHERE home_id = ? AND id = ?`,
+      title.trim(), description.trim(), toJson(months), toJson(months), Date.now(), homeId, id
+    ) > 0;
+  }
+
+  /** Its history goes too. */
+  deleteOwnTask(homeId: string, id: string): boolean {
+    if (this.run('DELETE FROM own_task WHERE home_id = ? AND id = ?', homeId, id) === 0) return false;
+    this.run('DELETE FROM completion WHERE home_id = ? AND task_id = ?', homeId, id);
+    return true;
+  }
+
+  hiddenTasks(homeId: string): Set<string> {
+    const rows = this.all<{ task_id: string }>('SELECT task_id FROM hidden_task WHERE home_id = ?', homeId);
+    return new Set(rows.map((r) => r.task_id));
+  }
+
+  hideTask(homeId: string, id: string): void {
+    this.run('INSERT INTO hidden_task VALUES (?, ?) ON CONFLICT DO NOTHING', homeId, id);
+  }
+
+  showTask(homeId: string, id: string): void {
+    this.run('DELETE FROM hidden_task WHERE home_id = ? AND task_id = ?', homeId, id);
+  }
+
+  completions(homeId: string, fromYear: number): Completion[] {
+    const rows = this.all<Omit<Completion, 'on' | 'by'> & { completed_at: number; by: string | null }>(
+      `SELECT task_id AS task, year, month, status, completed_at, person.name AS by
+       FROM completion LEFT JOIN person ON person.id = person_id
+       WHERE home_id = ? AND year >= ? ORDER BY year, month, task_id`,
+      homeId, fromYear
+    );
+    return rows.map(({ completed_at, by, ...rest }) => ({
+      ...rest, on: danishMonth(completed_at), ...(by && { by }),
+    }));
+  }
+
+  /** When two people tick off the same task, the first one is remembered. */
+  complete(homeId: string, task: string, { year, month }: YearMonth, status: CompletionStatus, personId: string): void {
+    this.run(
+      `INSERT INTO completion VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE
+       SET status = excluded.status, person_id = excluded.person_id, completed_at = excluded.completed_at
+       WHERE status <> excluded.status`,
+      homeId, task, year, month, status, personId, Date.now()
+    );
+  }
+
+  undoCompletion(homeId: string, task: string, { year, month }: YearMonth): void {
+    this.run(
+      'DELETE FROM completion WHERE home_id = ? AND task_id = ? AND year = ? AND month = ?',
+      homeId, task, year, month
+    );
+  }
+
   // ── Invitations ───────────────────────────────────────────
 
   /** Without a home, it is an invitation to start a new one. Returns when it expires. */
@@ -260,4 +345,9 @@ export class Store {
   private run(sql: string, ...values: SQLInputValue[]): number {
     return Number(this.db.prepare(sql).run(...values).changes);
   }
+}
+
+/** In order, so the same months always look the same. */
+function toJson(months: number[]): string {
+  return JSON.stringify([...months].sort((a, b) => a - b));
 }
