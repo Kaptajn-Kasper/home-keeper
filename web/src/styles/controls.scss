@@ -1,0 +1,358 @@
+// Global styles shared by the screens. Colours and sizes come from brand.css.
+
+.screen {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(var(--kk-space-4), env(safe-area-inset-top)) max(var(--kk-space-4), env(safe-area-inset-right))
+    max(var(--kk-space-8), env(safe-area-inset-bottom)) max(var(--kk-space-4), env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: var(--kk-space-4);
+
+  p {
+    margin: 0;
+  }
+
+  > .back,
+  > .link {
+    align-self: flex-start;
+  }
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--kk-space-4);
+  margin-bottom: var(--kk-space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--kk-text-headline-size);
+  line-height: var(--kk-text-headline-line-height);
+  font-weight: var(--kk-text-headline-weight);
+  overflow-wrap: anywhere;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kk-space-8);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kk-space-2);
+}
+
+// ── Buttons ─────────────────────────────────────────────────
+
+.button {
+  min-width: 48px;
+  min-height: 44px;
+  padding: var(--kk-space-2) var(--kk-space-4);
+  border: 1px solid var(--kk-color-outline);
+  border-radius: var(--kk-radius-md);
+  background: transparent;
+  color: var(--kk-color-on-surface);
+  font-family: inherit;
+  font-size: var(--kk-text-label-size);
+  line-height: var(--kk-text-label-line-height);
+  font-weight: var(--kk-text-label-weight);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kk-space-1);
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--kk-color-on-surface-variant);
+    cursor: default;
+  }
+}
+
+.button--wide {
+  width: 100%;
+  min-height: 48px;
+}
+
+.button--on,
+.button--primary {
+  border-color: transparent;
+  background: var(--kk-color-primary);
+  color: var(--kk-color-on-primary);
+}
+
+.button--primary:disabled {
+  background: var(--kk-color-surface-container-highest);
+  color: var(--kk-color-on-surface-variant);
+}
+
+// The brand has these states for light only
+@media (prefers-color-scheme: light) {
+  .button--primary:not(:disabled) {
+    @media (hover: hover) {
+      &:hover {
+        background: var(--kk-color-primary-container);
+      }
+    }
+
+    &:active {
+      background: var(--kk-color-brand-teal-850);
+    }
+  }
+}
+
+.back {
+  padding-left: var(--kk-space-2);
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kk-color-primary);
+  font-family: inherit;
+  font-size: var(--kk-text-label-size);
+  line-height: var(--kk-text-label-line-height);
+  font-weight: var(--kk-text-label-weight);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--kk-color-on-surface-variant);
+    cursor: default;
+  }
+}
+
+.link--danger:not(:disabled) {
+  color: var(--kk-color-error);
+}
+
+// ── Tabs ────────────────────────────────────────────────────
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--kk-color-outline-variant);
+}
+
+.tab {
+  flex: 1;
+  min-height: 48px;
+  margin-bottom: -1px;
+  padding: var(--kk-space-2);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--kk-color-on-surface-variant);
+  font-family: inherit;
+  font-size: var(--kk-text-label-size);
+  line-height: var(--kk-text-label-line-height);
+  font-weight: var(--kk-text-label-weight);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-bottom-color: var(--kk-color-primary);
+    color: var(--kk-color-on-surface);
+    font-weight: var(--kk-font-weight-semibold);
+  }
+}
+
+// ── Sections of a page, with a heading over a thin line ─────
+
+.panel {
+  margin: 0;
+
+  > h2,
+  > summary {
+    margin: 0;
+    padding-bottom: var(--kk-space-2);
+    border-bottom: 1px solid var(--kk-color-outline-variant);
+    font-size: var(--kk-text-title-small-size);
+    line-height: var(--kk-text-title-small-line-height);
+    font-weight: var(--kk-text-title-small-weight);
+  }
+
+  > summary {
+    padding-top: var(--kk-space-2);
+    cursor: pointer;
+  }
+
+  > p {
+    margin-top: var(--kk-space-3);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--kk-space-4);
+    min-height: 48px;
+    border-bottom: 1px solid var(--kk-color-outline-variant);
+  }
+
+  .name {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  > .button,
+  > form > .button {
+    margin-top: var(--kk-space-4);
+  }
+
+  > .link {
+    margin-top: var(--kk-space-2);
+  }
+}
+
+ul.panel {
+  padding: 0;
+  border-top: 1px solid var(--kk-color-outline-variant);
+}
+
+.screen .panel:not(.stack *) {
+  margin-top: var(--kk-space-4);
+}
+
+.screen > .panel + .button--wide:not(.button--primary):not(ul + *) {
+  margin-top: var(--kk-space-4);
+}
+
+.month::first-letter {
+  text-transform: uppercase;
+}
+
+// ── Forms and messages ──────────────────────────────────────
+
+.field {
+  display: block;
+  margin-top: var(--kk-space-4);
+  font-size: var(--kk-text-label-size);
+  line-height: var(--kk-text-label-line-height);
+  font-weight: var(--kk-text-label-weight);
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--kk-space-1);
+    padding: 11px var(--kk-space-3);
+    border: 1px solid var(--kk-color-outline);
+    border-radius: var(--kk-radius-md);
+    background: transparent;
+    color: var(--kk-color-on-surface);
+    font-family: inherit;
+    font-size: var(--kk-text-body-size); // Smaller makes iPhones zoom in
+    line-height: var(--kk-text-body-line-height);
+    font-weight: 400;
+
+    &::placeholder {
+      color: var(--kk-color-on-surface-variant);
+      opacity: 1;
+    }
+  }
+
+  textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+}
+
+form > .hint {
+  margin-top: var(--kk-space-4);
+}
+
+form > .button--wide {
+  margin-top: var(--kk-space-6);
+}
+
+.hint {
+  font-size: var(--kk-text-body-small-size);
+  line-height: var(--kk-text-body-small-line-height);
+  color: var(--kk-color-on-surface-variant);
+}
+
+.problem {
+  padding: var(--kk-space-3) var(--kk-space-4);
+  border-radius: var(--kk-radius-md);
+  background: var(--kk-color-error-container);
+  color: var(--kk-color-on-error-container);
+}
+
+// An empty message takes no room
+app-problem:not(:has(.problem)) {
+  position: absolute;
+}
+
+// ── Checkbox ────────────────────────────────────────────────
+
+.check {
+  appearance: none;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  flex-shrink: 0;
+  border: 1.5px solid var(--kk-color-outline);
+  border-radius: var(--kk-radius-sm);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  forced-color-adjust: none;
+
+  // A larger area to hit
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+  }
+
+  &:checked {
+    border-color: var(--kk-color-primary);
+    background: var(--kk-color-primary);
+
+    // Drawn with borders: the Content Security Policy blocks data: images
+    &::before {
+      content: '';
+      width: 6px;
+      height: 11px;
+      margin-top: -3px;
+      border: solid var(--kk-color-on-primary);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+// ── Focus ───────────────────────────────────────────────────
+
+:focus-visible {
+  outline: 2px solid var(--kk-color-primary);
+  outline-offset: 2px;
+}

@@ -12,13 +12,13 @@ import { SessionService } from '../services/session.service';
       <img src="assets/brand/icon-primary-dark.svg" alt="Kaptajn Kasper" class="logo" />
       <div class="buttons">
         @if (session.screen() === 'home') {
-          <button type="button" class="sticker sticker--small" (click)="session.accountOpen.set(true)">
+          <button type="button" class="button" (click)="session.accountOpen.set(true)">
             {{ session.me()?.name }}
           </button>
         }
         <button
           type="button"
-          class="sticker sticker--small"
+          class="button"
           (click)="action.run(toggleLanguage)"
           [attr.aria-label]="'LANGUAGE.SWITCH_LABEL' | translate"
         >
@@ -29,7 +29,7 @@ import { SessionService } from '../services/session.service';
   `,
   styles: `
     .logo { display: block; width: 40px; height: 40px; }
-    .buttons { display: flex; gap: 10px; min-width: 0; }
+    .buttons { flex-wrap: nowrap; min-width: 0; }
   `,
 })
 export class Header {

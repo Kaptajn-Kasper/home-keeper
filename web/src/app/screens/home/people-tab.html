@@ -1,14 +1,14 @@
 <app-problem [code]="action.problem()" />
 
 @if (home(); as home) {
-  <section class="card">
+  <section class="panel">
     <h2>{{ 'HOME.PEOPLE' | translate }}</h2>
     <ul>
       @for (person of home.people; track person.id) {
         <li>
           <span class="name">{{ person.name }}</span>
           @if (person.role === 'owner') {
-            <span>{{ 'HOME.OWNER' | translate }}</span>
+            <span class="hint">{{ 'HOME.OWNER' | translate }}</span>
           } @else if (session.home()?.role === 'owner') {
             <button type="button" class="link" [disabled]="action.busy()" (click)="makeOwner(home, person)">
               {{ 'HOME.MAKE_OWNER' | translate }}
@@ -27,30 +27,30 @@
         <input readonly [value]="invitationLink()" />
       </label>
       <p class="hint">{{ 'HOME.INVITATION_HINT' | translate }}</p>
-      <button type="button" class="sticker" (click)="copyLink()">
+      <button type="button" class="button" (click)="copyLink()">
         {{ (copied() ? 'APP.COPIED' : 'HOME.COPY_LINK') | translate }}
       </button>
     } @else {
-      <button type="button" class="sticker" [disabled]="action.busy()" (click)="invite(home)">
+      <button type="button" class="button" [disabled]="action.busy()" (click)="invite(home)">
         {{ 'HOME.INVITE' | translate }}
       </button>
     }
   </section>
 
-  <section class="card">
+  <section class="panel">
     <h2>{{ 'HOME.EXPORT_TITLE' | translate }}</h2>
     <p>{{ 'HOME.EXPORT_HINT' | translate }}</p>
-    <a class="sticker" [href]="'/api/homes/' + home.id + '/export'" download>{{ 'HOME.EXPORT' | translate }}</a>
+    <a class="button" [href]="'/api/homes/' + home.id + '/export'" download>{{ 'HOME.EXPORT' | translate }}</a>
   </section>
 
-  <details class="card">
+  <details class="panel">
     <summary>{{ 'HOME.EDIT' | translate }}</summary>
     <form (submit)="save($event, home)">
       <app-home-fields [home]="home" />
-      <button type="submit" class="sticker" [disabled]="action.busy()">{{ 'APP.SAVE' | translate }}</button>
+      <button type="submit" class="button" [disabled]="action.busy()">{{ 'APP.SAVE' | translate }}</button>
     </form>
     @if (session.home()?.role === 'owner') {
-      <button type="button" class="link" [disabled]="action.busy()" (click)="delete(home)">
+      <button type="button" class="link link--danger" [disabled]="action.busy()" (click)="delete(home)">
         {{ 'HOME.DELETE' | translate }}
       </button>
     } @else {

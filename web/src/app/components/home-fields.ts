@@ -18,7 +18,7 @@ import { TranslateModule } from '@ngx-translate/core';
     <div class="types" role="group" [attr.aria-label]="'HOME.TYPE' | translate">
       @for (t of types; track t) {
         <button
-          type="button" class="sticker" [class.sticker--on]="type() === t"
+          type="button" class="button" [class.button--on]="type() === t"
           [attr.aria-pressed]="type() === t" (click)="type.set(t)"
         >
           {{ 'HOME.TYPE_' + t | translate }}
@@ -27,7 +27,7 @@ import { TranslateModule } from '@ngx-translate/core';
     </div>
   `,
   styles: `
-    .types { display: flex; gap: 10px; margin-top: 14px; }
+    .types { display: flex; gap: var(--kk-space-2); margin-top: var(--kk-space-4); }
   `,
 })
 export class HomeFields {

@@ -1,11 +1,11 @@
-<main class="screen column">
+<main class="screen">
   <app-header />
 
   @if (session.me()!.homes.length > 1) {
     <div class="buttons" role="group" [attr.aria-label]="'HOME.CHOOSE' | translate">
       @for (h of session.me()!.homes; track h.id) {
         <button
-          type="button" class="sticker sticker--small" [class.sticker--on]="h.id === session.home()?.id"
+          type="button" class="button" [class.button--on]="h.id === session.home()?.id"
           [attr.aria-pressed]="h.id === session.home()?.id" (click)="session.chooseHome(h.id)"
         >
           {{ h.name }}
@@ -16,10 +16,10 @@
 
   @if (session.home(); as home) {
     <h1 class="title">{{ home.name }}</h1>
-    <div class="buttons" role="group" [attr.aria-label]="'HOME.TABS' | translate">
+    <div class="tabs" role="group" [attr.aria-label]="'HOME.TABS' | translate">
       @for (t of tabs; track t) {
         <button
-          type="button" class="sticker sticker--small" [class.sticker--on]="tab() === t"
+          type="button" class="tab"
           [attr.aria-pressed]="tab() === t" (click)="tab.set(t)"
         >
           {{ 'HOME.TAB_' + t | translate }}

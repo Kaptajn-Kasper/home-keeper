@@ -9,23 +9,23 @@ import { ShareService } from '../../services/share.service';
   selector: 'app-codes-screen',
   imports: [Header, TranslateModule],
   template: `
-    <main class="screen column">
+    <main class="screen">
       <app-header />
       <h1 class="title">{{ 'CODES.TITLE' | translate }}</h1>
       <p>{{ 'CODES.EXPLANATION' | translate }}</p>
-      <ul class="card">
+      <ul class="panel">
         @for (code of session.recoveryCodes(); track code) { <li>{{ code }}</li> }
       </ul>
-      <button type="button" class="sticker sticker--secondary" (click)="copy()">
+      <button type="button" class="button button--wide" (click)="copy()">
         {{ (copied() ? 'APP.COPIED' : 'CODES.COPY') | translate }}
       </button>
-      <button type="button" class="sticker sticker--cta" (click)="session.recoveryCodes.set([])">
+      <button type="button" class="button button--primary button--wide" (click)="session.recoveryCodes.set([])">
         {{ 'CODES.SAVED' | translate }}
       </button>
     </main>
   `,
   styles: `
-    ul { list-style: none; font-family: ui-monospace, monospace; font-size: 18px; font-weight: 700; line-height: 1.9; }
+    ul { list-style: none; font-family: ui-monospace, monospace; font-weight: var(--kk-font-weight-semibold); }
   `,
 })
 export class CodesScreen {

@@ -3,12 +3,12 @@
 @if (current(); as current) {
   @if (show() === 'now') {
     @if (current.late.length > 0) {
-      <section class="card">
+      <section class="panel">
         <h2>{{ 'TASKS.LATE' | translate }}</h2>
         @for (o of current.late; track o.task.id) { <app-task-row [occurrence]="o" [showMonth]="true" /> }
       </section>
     }
-    <section class="card">
+    <section class="panel">
       <h2>{{ 'TASKS.OPEN' | translate: { month: current.month | month } }}</h2>
       @for (o of current.open; track o.task.id) {
         <app-task-row [occurrence]="o" />
@@ -17,14 +17,14 @@
       }
     </section>
     @if (current.completed.length > 0) {
-      <section class="card">
+      <section class="panel">
         <h2>{{ 'TASKS.COMPLETED' | translate }}</h2>
         @for (o of current.completed; track o.task.id) { <app-task-row [occurrence]="o" /> }
       </section>
     }
   } @else {
     @for (m of year(); track m.when.month) {
-      <section class="card">
+      <section class="panel">
         <h2 class="month">{{ m.when | month }}</h2>
         @for (o of m.occurrences; track o.task.id) {
           <app-task-row [occurrence]="o" />
@@ -36,18 +36,18 @@
   }
 
   @if (adding()) {
-    <section class="card">
+    <section class="panel">
       <h2>{{ 'TASKS.NEW' | translate }}</h2>
       <app-task-form (closed)="adding.set(false)" />
     </section>
   } @else {
-    <button type="button" class="sticker sticker--secondary" (click)="adding.set(true)">
+    <button type="button" class="button button--wide" (click)="adding.set(true)">
       {{ 'TASKS.ADD' | translate }}
     </button>
   }
 
   @if (show() === 'year' && hidden().length > 0) {
-    <details class="card">
+    <details class="panel">
       <summary>{{ 'TASKS.HIDDEN' | translate: { n: hidden().length } }}</summary>
       <ul>
         @for (task of hidden(); track task.id) {

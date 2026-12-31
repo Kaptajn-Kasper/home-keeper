@@ -1,49 +1,12 @@
 :host {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 8px 0;
+  gap: var(--kk-space-3);
+  border-bottom: 1px solid var(--kk-color-outline-variant);
 }
 
-input[type='checkbox'] {
-  appearance: none;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin: 0;
-  border: 2px solid var(--kk-color-brand-purple-900);
-  border-radius: 10px;
-  background: #ffffff;
-  cursor: pointer;
-
-  // A larger area to hit
-  position: relative;
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -8px;
-  }
-
-  &:checked {
-    background: var(--kk-color-brand-teal-200);
-
-    &::before {
-      content: '';
-      width: 7px;
-      height: 14px;
-      margin-top: -4px;
-      border: solid var(--kk-color-brand-purple-900);
-      border-width: 0 3px 3px 0;
-      transform: rotate(45deg);
-    }
-  }
-
-  &:focus-visible {
-    outline: 3px solid var(--kk-color-brand-teal-700);
-    outline-offset: 2px;
-  }
+.check {
+  margin-top: 13px;
 }
 
 details {
@@ -52,7 +15,8 @@ details {
 }
 
 summary {
-  min-height: 32px;
+  min-height: 48px;
+  padding: var(--kk-space-3) 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -65,22 +29,22 @@ summary {
 }
 
 .title-text {
-  font-weight: 700;
   overflow-wrap: anywhere;
 
   &.completed {
+    color: var(--kk-color-on-surface-variant);
     text-decoration: line-through;
   }
 }
 
 small {
-  font-size: 14px;
-  color: var(--kk-color-brand-slate-700);
+  font-size: var(--kk-text-body-small-size);
+  line-height: var(--kk-text-body-small-line-height);
+  color: var(--kk-color-on-surface-variant);
 }
 
 p {
-  margin: 6px 0 0;
-  line-height: 1.45;
+  margin: 0 0 var(--kk-space-2);
 }
 
 .description {
@@ -91,5 +55,11 @@ p {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 18px;
+  gap: 0 var(--kk-space-4);
+  padding-bottom: var(--kk-space-1);
+}
+
+app-task-form {
+  display: block;
+  padding-bottom: var(--kk-space-4);
 }

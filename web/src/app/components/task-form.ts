@@ -23,7 +23,7 @@ import { TasksService } from '../services/tasks.service';
         <div class="months">
           @for (month of allMonths; track month) {
             <button
-              type="button" class="sticker sticker--small" [class.sticker--on]="months().includes(month)"
+              type="button" class="button" [class.button--on]="months().includes(month)"
               [attr.aria-label]="month | month" [attr.aria-pressed]="months().includes(month)"
               (click)="toggle(month)"
             >
@@ -34,17 +34,17 @@ import { TasksService } from '../services/tasks.service';
       </div>
       <p class="hint">{{ 'TASKS.MONTHS_HINT' | translate }}</p>
       <div class="buttons">
-        <button type="submit" class="sticker" [disabled]="!canSave()">{{ 'APP.SAVE' | translate }}</button>
-        <button type="button" class="sticker sticker--dashed" (click)="closed.emit()">
+        <button type="submit" class="button button--primary" [disabled]="!canSave()">{{ 'APP.SAVE' | translate }}</button>
+        <button type="button" class="button" (click)="closed.emit()">
           {{ 'TASKS.CANCEL' | translate }}
         </button>
       </div>
     </form>
   `,
   styles: `
-    .months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 10px; }
-    .months .sticker { min-width: 0; padding: 0; }
-    .hint { margin-top: 12px; }
+    .months { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--kk-space-2); margin-top: var(--kk-space-2); }
+    .months .button { min-width: 0; padding: 0; }
+    .hint { margin: var(--kk-space-2) 0 var(--kk-space-4); }
   `,
 })
 export class TaskForm {

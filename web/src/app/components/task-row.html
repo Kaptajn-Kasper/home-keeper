@@ -2,7 +2,7 @@
 @let completion = occurrence().completion;
 
 <input
-  type="checkbox" [attr.aria-label]="task.title" [checked]="completion?.status === 'done'"
+  type="checkbox" class="check" [attr.aria-label]="task.title" [checked]="completion?.status === 'done'"
   [disabled]="service.action.busy()" (change)="toggle($event)"
 />
 <details>
@@ -45,7 +45,7 @@
         </button>
       } @else {
         <button type="button" class="link" (click)="editing.set(true)">{{ 'TASKS.EDIT' | translate }}</button>
-        <button type="button" class="link" [disabled]="service.action.busy()" (click)="delete()">
+        <button type="button" class="link link--danger" [disabled]="service.action.busy()" (click)="delete()">
           {{ 'TASKS.DELETE' | translate }}
         </button>
       }

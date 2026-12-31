@@ -8,7 +8,8 @@ container. Built and deployed by the shared pipeline in the
 
 - `docs/design.md` — decisions, data model, security and order of work; read it before adding a feature, and update it when a change makes it wrong
 - `web/` — Angular app, built like [meal-planner](https://github.com/Kaptajn-Kasper/meal-planner)
-- `web/src/styles/brand.css` — brand colours and font, to be replaced by `@kaptajn-kasper/brand` once it has a release
+- `web/src/styles/controls.scss` — layout, buttons, fields and checkboxes shared by the screens
+- `web/src/styles/brand.css` — brand colours (light and dark), type, spacing and radii, to be replaced by `@kaptajn-kasper/brand` once it has a release
 - `server/src/app.ts` — Fastify: API, headers and the built Angular app
 - `server/src/access.ts` — who may do what: sessions, origin check and membership of a home
 - `server/src/routes/` — the API; everything about one home goes under `homes.ts`, which checks membership
@@ -25,6 +26,7 @@ container. Built and deployed by the shared pipeline in the
 
 ## Conventions
 
+- Neutral look, like meal-planner: colours only through the `--kk-color-*` role tokens, so dark mode (follows the system) works. No shadows.
 - Development runs the server's TypeScript directly in Node: import with `.ts`, and no enums or parameter properties.
 - `npm run build` bundles the server to one file; the image has no `node_modules`.
 - A migration must leave the database usable by the previous version of the app.
