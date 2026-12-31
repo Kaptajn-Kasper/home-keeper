@@ -1,0 +1,73 @@
+# Checks every pull request before it can be merged. Merging to main deploys to
+# prod without a manual step (pipeline.yml), so these checks are the gate.
+name: ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build image
+        run: docker build -t app:ci .
+
+      # Same restrictions as apps/home-keeper/compose.yml in the infrastructure repo.
+      - name: Smoke test the container
+        run: |
+          docker run -d --name app -p 127.0.0.1:8080:8080 -v app-data:/data \
+            --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true \
+            --memory 256m --pids-limit 100 -e ORIGIN=http://localhost:8080 app:ci
+          site=http://localhost:8080
+          fetch() { curl -fsS --retry 10 --retry-delay 1 --retry-all-errors "$@"; }
+          fetch "$site/api/health" | grep -q '"ok"'
+          fetch -o index.html "$site/"
+          grep -q '<app-root>' index.html
+          bundle=$(grep -o 'main-[A-Za-z0-9]*\.js' index.html | head -n1)
+          fetch -o /dev/null "$site/$bundle"
+          # Only files with a hash in their name may be cached without asking
+          cache() { curl -fsSI "$site$1" | tr -d '\r' | sed -n 's/^cache-control: //Ip'; }
+          test "$(cache "/$bundle")" = 'public, max-age=31536000, immutable'
+          test "$(cache /)" = no-cache
+          test "$(cache /api/health)" = no-store
+          curl -fsSI "$site/" | grep -qi "^content-security-policy: default-src 'self'"
+
+          # Stops cleanly, and starts again with the same data
+          docker exec app test -f /data/home-keeper.db
+          docker stop app
+          test "$(docker inspect -f '{{.State.ExitCode}}' app)" = 0
+          docker start app
+          fetch "$site/api/health" | grep -q '"ok"'
+
+          # Refuses to start without knowing its address
+          if docker run --rm app:ci; then echo '::error::Started without ORIGIN'; exit 1; fi
+
+      # Uses the app in a browser against the image that will be deployed.
+      - name: End-to-end tests
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
+        env:
+          BASE_URL: http://localhost:8080
+
+      - name: Container logs
+        if: failure()
+        run: docker logs app

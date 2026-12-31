@@ -1,0 +1,15 @@
+{
+  "START": {
+    "TITLE_LINE1": "Take care",
+    "TITLE_LINE2": "of your home",
+    "TAGLINE": "Keep track of the year's tasks in and around your home.",
+    "SOON": "Home Keeper is on its way."
+  },
+  "CONNECTION": {
+    "FAILED": "Can't reach the server.",
+    "RETRY": "Try again"
+  },
+  "LANGUAGE": {
+    "SWITCH_LABEL": "Language: English. Switch to Danish"
+  }
+}

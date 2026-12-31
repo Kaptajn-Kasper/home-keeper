@@ -1,0 +1,27 @@
+.start-top {
+  background: var(--kk-color-brand-purple-200);
+  border-radius: 0 0 48px 48px;
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: 36px;
+}
+
+.logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.house {
+  display: block;
+  width: min(240px, 62vw);
+  margin: 0 auto;
+}
+
+.start-bottom {
+  padding-top: 28px;
+
+  p {
+    margin: 16px 0;
+    line-height: 1.45;
+  }
+}

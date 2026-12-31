@@ -1,6 +1,6 @@
 # Home Keeper: design
 
-Status: **proposal**, nothing is built yet. Points marked ❓ are my assumptions and need a yes or no.
+Status: agreed. Step 1 of the [order of work](#order-of-work) is built.
 
 ## What it is
 
@@ -48,7 +48,7 @@ and prod each have their own container, volume and data.
 - A **person** has a name, a language and one or more passkeys. No email is stored.
 - A **home** has a name and a type (house or apartment). The database lets a person belong to
   several homes. The first version shows only one.
-- Everyone in a home can do everything with its tasks, and can invite others ❓. Only the
+- Everyone in a home can do everything with its tasks, and can invite others. Only the
   **owner** can remove people or delete the home. An owner who wants to leave hands the home
   over first, or deletes it.
 - There are two kinds of invitation link. Both work once and expire after 7 days.
@@ -72,10 +72,10 @@ and prod each have their own container, volume and data.
 - **Built-in tasks** are part of the code, in Danish and English, each with months and home
   types. A home can hide the ones it doesn't need. Corrections reach everyone with a release.
 - **Own tasks** belong to a home and have a title, a description and months.
-- Tasks repeat every year. **Each chosen month is a separate time to do the task** ❓: with
+- Tasks repeat every year. **Each chosen month is a separate time to do the task**: with
   April and October chosen, it has to be ticked off twice a year.
 - A task that isn't done stays visible as "not done yet" until it is ticked off, skipped, or
-  its next month comes ❓. A new home starts clean, without tasks from earlier months.
+  its next month comes. A new home starts clean, without tasks from earlier months.
 - "This month" follows Danish time.
 
 Not included: other intervals (every 3 months, every 5 years), one-off tasks and assigning
@@ -153,7 +153,7 @@ day, and whether they notify. The feed can't be used on dev and preprod, which r
   get 404, as if the home didn't exist. A test goes through all of them.
 - Sign-in, invitations and recovery codes are rate limited.
 - Invitation secrets are in the part of the link after `#`, which browsers don't send to the
-  server. Calendar links are kept out of logs.
+  server. Visits are not logged, so calendar links don't end up in logs.
 - A strict Content Security Policy. Everything is self-hosted, as in Meal Planner.
 
 ## Code
