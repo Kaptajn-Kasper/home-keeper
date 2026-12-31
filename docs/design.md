@@ -184,8 +184,8 @@ e2e/       Playwright tests
 
 - `apps/home-keeper/` with a named volume on `/data`, a 256 MB memory limit and
   `/api/health` as health check. The rest of the container stays read-only.
-- `ORIGIN=https://…` in `/etc/apps/home-keeper/<env>.env`, the only setting. The server
-  refuses to start without it, so it must be filled in before the first deploy.
+- `ORIGIN`, the environment's address, is the only setting. `bin/deploy` works it out from
+  `app.conf`, so there is nothing to fill in. The server refuses to start without it.
 - `docs/SECURITY.md` and `README.md` must say that a rebuild now deletes data.
 
 Deploys replace the container, so the app is away for a few seconds.

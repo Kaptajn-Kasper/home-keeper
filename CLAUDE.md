@@ -36,8 +36,8 @@ branch to dev; its migrations then stay in dev's database.
 | Preprod | `https://home-keeper-preprod.kaptajnkasper.net` (basic auth) |
 | Dev | `https://home-keeper-dev.kaptajnkasper.net` (basic auth) |
 
-Set in `/etc/apps/home-keeper/<env>.env` on the server: `ORIGIN`, the environment's
-address without a final slash. The server doesn't start without it.
+`bin/deploy` in the infrastructure repo sets `ORIGIN`, the environment's address. It is the
+only setting, and the server doesn't start without it.
 
 ## Container constraints
 
