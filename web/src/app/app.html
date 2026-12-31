@@ -1,0 +1,16 @@
+@switch (session.screen()) {
+  @case ('offline') {
+    <main class="screen column">
+      <app-header />
+      <div role="alert">
+        <p>{{ 'ERROR.offline' | translate }}</p>
+        <button type="button" class="sticker" (click)="session.load()">{{ 'APP.RETRY' | translate }}</button>
+      </div>
+    </main>
+  }
+  @case ('codes') { <app-codes-screen /> }
+  @case ('invitation') { <app-invitation-screen /> }
+  @case ('welcome') { <app-welcome-screen /> }
+  @case ('account') { <app-account-screen /> }
+  @case ('home') { <app-home-screen /> }
+}

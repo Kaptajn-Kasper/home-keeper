@@ -1,0 +1,46 @@
+<main class="screen column">
+  <app-header />
+  <app-problem [code]="look.problem()" />
+
+  @if (invitation(); as invitation) {
+    @if (invitation.home; as home) {
+      <h1 class="title">{{ 'INVITATION.JOIN' | translate: { home: home.name } }}</h1>
+      @if (invitation.invitedBy) {
+        <p>{{ 'INVITATION.FROM' | translate: { name: invitation.invitedBy } }}</p>
+      }
+    } @else {
+      <h1 class="title">{{ 'INVITATION.NEW_HOME' | translate }}</h1>
+    }
+
+    @if (session.me(); as me) {
+      <form (submit)="accept($event)">
+        @if (!invitation.home) { <app-home-fields /> }
+        <button type="submit" class="sticker sticker--cta" [disabled]="action.busy()">
+          {{ 'INVITATION.ACCEPT_AS' | translate: { name: me.name } }}
+        </button>
+      </form>
+    } @else {
+      <form (submit)="accept($event, name.value)">
+        <label class="field">
+          {{ 'ACCOUNT.NAME' | translate }}
+          <input #name required maxlength="60" autocomplete="given-name" />
+        </label>
+        @if (!invitation.home) { <app-home-fields /> }
+        <p class="hint">{{ 'INVITATION.ABOUT_PASSKEYS' | translate }}</p>
+        <button type="submit" class="sticker sticker--cta" [disabled]="action.busy()">
+          {{ 'INVITATION.SIGN_UP' | translate }}
+        </button>
+      </form>
+    }
+    <app-problem [code]="action.problem()" />
+  }
+
+  @if (invitation() && !session.me()) {
+    <button type="button" class="link" [disabled]="action.busy()" (click)="signIn()">
+      {{ 'INVITATION.HAVE_ACCOUNT' | translate }}
+    </button>
+  }
+  <button type="button" class="link" (click)="session.dropInvitation()">
+    {{ 'INVITATION.NOT_NOW' | translate }}
+  </button>
+</main>

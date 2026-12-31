@@ -2,4 +2,102 @@
 import { Type, type Static } from 'typebox';
 
 export const Health = Type.Object({ status: Type.Literal('ok') });
-export type Health = Static<typeof Health>;
+
+/** Every answer that isn't a success. */
+export const ERROR_CODES = [
+  'already-member',
+  'bad-request',
+  'home-needed',
+  'internal',
+  'invitation-invalid',
+  'last-passkey',
+  'not-allowed',
+  'not-found',
+  'owner-must-hand-over',
+  'passkey-failed',
+  'recovery-code-invalid',
+  'signed-out',
+  'too-many-requests',
+] as const;
+export type ErrorCode = (typeof ERROR_CODES)[number];
+export interface ApiErrorBody {
+  error: ErrorCode;
+}
+
+const Name = Type.String({ minLength: 1, maxLength: 60, pattern: '\\S' });
+/** Invitation and session secrets. The length only keeps nonsense out. */
+const Secret = Type.String({ minLength: 1, maxLength: 200 });
+
+export const Language = Type.Union([Type.Literal('da'), Type.Literal('en')]);
+export const HomeType = Type.Union([Type.Literal('house'), Type.Literal('apartment')]);
+export const Role = Type.Union([Type.Literal('owner'), Type.Literal('member')]);
+export type HomeType = Static<typeof HomeType>;
+export type Role = Static<typeof Role>;
+
+export const HomeDetails = Type.Object({ name: Name, type: HomeType });
+export type HomeDetails = Static<typeof HomeDetails>;
+
+export const Me = Type.Object({
+  id: Type.String(),
+  name: Type.String(),
+  language: Language,
+  recoveryCodesLeft: Type.Integer(),
+  homes: Type.Array(
+    Type.Object({ id: Type.String(), name: Type.String(), type: HomeType, role: Role })
+  ),
+});
+export type Me = Static<typeof Me>;
+export const MeChange = Type.Partial(Type.Object({ name: Name, language: Language }));
+export type MeChange = Static<typeof MeChange>;
+
+export const Home = Type.Object({
+  id: Type.String(),
+  name: Type.String(),
+  type: HomeType,
+  people: Type.Array(Type.Object({ id: Type.String(), name: Type.String(), role: Role })),
+});
+export type Home = Static<typeof Home>;
+export const HomeChange = Type.Partial(HomeDetails);
+export type HomeChange = Static<typeof HomeChange>;
+export const NewOwner = Type.Object({ person: Type.String() });
+
+/** What the browser's passkey functions take and give. SimpleWebAuthn checks it on both sides. */
+const PasskeyData = Type.Unsafe<object>({ type: 'object', additionalProperties: true });
+/** `ceremony` ties the browser's answer to the question the server asked. */
+export const PasskeyQuestion = Type.Object({ ceremony: Type.String(), options: PasskeyData });
+export type PasskeyQuestion = Static<typeof PasskeyQuestion>;
+export const PasskeyAnswer = Type.Object({ ceremony: Type.String(), response: PasskeyData });
+export type PasskeyAnswer = Static<typeof PasskeyAnswer>;
+
+export const Passkey = Type.Object({
+  id: Type.String(),
+  createdAt: Type.Integer(),
+  lastUsedAt: Type.Integer(),
+});
+export type Passkey = Static<typeof Passkey>;
+
+export const SignUp = Type.Object({
+  invitation: Secret,
+  name: Name,
+  language: Language,
+  /** Only when the invitation is for a new home. */
+  home: Type.Optional(HomeDetails),
+});
+export type SignUp = Static<typeof SignUp>;
+export const RecoveryCodes = Type.Object({ recoveryCodes: Type.Array(Type.String()) });
+export type RecoveryCodes = Static<typeof RecoveryCodes>;
+export const Recover = Type.Object({ code: Type.String({ minLength: 1, maxLength: 100 }) });
+
+export const InvitationSecret = Type.Object({ invitation: Secret });
+export const AcceptInvitation = Type.Object({
+  invitation: Secret,
+  home: Type.Optional(HomeDetails),
+});
+/** Without a home: an invitation to start a new one. */
+export const Invitation = Type.Object({
+  home: Type.Optional(Type.Object({ name: Type.String(), type: HomeType })),
+  invitedBy: Type.Optional(Type.String()),
+});
+export type Invitation = Static<typeof Invitation>;
+export const NewInvitation = Type.Object({ invitation: Type.String(), expiresAt: Type.Integer() });
+export type NewInvitation = Static<typeof NewInvitation>;

@@ -1,13 +1,96 @@
 {
-  "START": {
+  "APP": {
+    "RETRY": "Try again",
+    "SAVE": "Save",
+    "COPIED": "Copied"
+  },
+  "WELCOME": {
     "TITLE_LINE1": "Take care",
     "TITLE_LINE2": "of your home",
     "TAGLINE": "Keep track of the year's tasks in and around your home.",
-    "SOON": "Home Keeper is on its way."
+    "SIGN_IN": "Sign in",
+    "INVITATION_ONLY": "New here? You need an invitation link.",
+    "LOST": "Lost your passkey?",
+    "CODE": "Recovery code",
+    "USE_CODE": "Use the code"
   },
-  "CONNECTION": {
-    "FAILED": "Can't reach the server.",
-    "RETRY": "Try again"
+  "INVITATION": {
+    "JOIN": "Join {{home}}",
+    "FROM": "{{name}} has invited you.",
+    "NEW_HOME": "Set up your home",
+    "ABOUT_PASSKEYS": "You sign in with a passkey: your fingerprint, your face or your device's code. There is no password to remember.",
+    "SIGN_UP": "Create a passkey",
+    "ACCEPT_AS": "Continue as {{name}}",
+    "HAVE_ACCOUNT": "I already have an account",
+    "NOT_NOW": "Not now"
+  },
+  "CODES": {
+    "TITLE": "Save your codes",
+    "EXPLANATION": "If you lose your passkey, you can sign in with one of these codes. Each works once. They are only shown now.",
+    "COPY": "Copy the codes",
+    "SAVED": "I have saved them"
+  },
+  "HOME": {
+    "CHOOSE": "Choose a home",
+    "NONE_TITLE": "No home yet",
+    "NONE": "Ask someone in the home for an invitation link.",
+    "TASKS_SOON": "The tasks are on their way.",
+    "PEOPLE": "Who is here?",
+    "OWNER": "Owner",
+    "MAKE_OWNER": "Make owner",
+    "REMOVE": "Remove",
+    "INVITE": "Invite",
+    "INVITATION_LINK": "Invitation link",
+    "INVITATION_HINT": "Send the link to one person. It works once and expires in 7 days.",
+    "COPY_LINK": "Copy the link",
+    "EDIT": "Edit the home",
+    "NAME": "Name of the home",
+    "NAME_EXAMPLE": "E.g. 1 Forest Road",
+    "TYPE": "Type of home",
+    "TYPE_house": "House",
+    "TYPE_apartment": "Apartment",
+    "LEAVE": "Leave the home",
+    "DELETE": "Delete the home",
+    "CONFIRM_OWNER": "Make {{name}} the owner instead of you?",
+    "CONFIRM_REMOVE": "Remove {{name}} from the home?",
+    "CONFIRM_LEAVE": "Leave {{name}}?",
+    "CONFIRM_DELETE": "Delete {{name}} for everyone? This can't be undone."
+  },
+  "ACCOUNT": {
+    "TITLE": "Your account",
+    "BACK": "Back",
+    "NAME": "Your name",
+    "PASSKEYS": "Passkeys",
+    "RECOVERED": "Lost your passkey? Add a new one now, and then remove the old one.",
+    "PASSKEY_DATES": "Created {{created}}, used {{used}}",
+    "ADD_PASSKEY": "Add a passkey",
+    "REMOVE": "Remove",
+    "CONFIRM_REMOVE_PASSKEY": "Remove the passkey? You will also be signed out on your other devices.",
+    "CODES": "Recovery codes",
+    "CODES_LEFT": "You have {{n}} unused codes.",
+    "NEW_CODES": "Make new codes",
+    "CONFIRM_NEW_CODES": "Your old codes will stop working. Continue?",
+    "SIGN_OUT": "Sign out",
+    "DELETE": "Delete your account",
+    "CONFIRM_DELETE": "Delete your account? Homes where you are the only person are deleted too. This can't be undone."
+  },
+  "ERROR": {
+    "already-member": "You are already in this home.",
+    "bad-request": "Something isn't filled in correctly.",
+    "home-needed": "The home needs a name.",
+    "internal": "Something went wrong. Try again.",
+    "invitation-invalid": "The invitation has been used or has expired. Ask for a new one.",
+    "last-passkey": "You can't remove your only passkey.",
+    "not-allowed": "Only the owner can do that.",
+    "not-found": "It no longer exists.",
+    "owner-must-hand-over": "You own a home with others in it. Make someone else the owner first.",
+    "passkey-failed": "The passkey didn't work. Try again.",
+    "recovery-code-invalid": "The code is wrong or already used.",
+    "signed-out": "You are signed out.",
+    "too-many-requests": "Too many attempts. Wait a minute.",
+    "offline": "Can't reach the server.",
+    "passkey-cancelled": "No passkey was used. Try again.",
+    "passkey-exists": "This device already has a passkey for your account."
   },
   "LANGUAGE": {
     "SWITCH_LABEL": "Language: English. Switch to Danish"

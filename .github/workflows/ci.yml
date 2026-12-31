@@ -67,6 +67,7 @@ jobs:
           npm run e2e
         env:
           BASE_URL: http://localhost:8080
+          INVITE: docker exec app node server/dist/invite.js
 
       - name: Container logs
         if: failure()

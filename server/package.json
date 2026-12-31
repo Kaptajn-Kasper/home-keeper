@@ -5,14 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "ORIGIN=http://localhost:4200 DATA_DIR=.data node --watch src/main.ts",
-    "build": "esbuild src/main.ts --bundle --platform=node --target=node26 --format=esm --outfile=dist/main.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "build": "esbuild src/main.ts src/invite.ts --bundle --platform=node --target=node26 --format=esm --outdir=dist --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
     "typecheck": "tsc",
-    "test": "vitest run"
+    "test": "vitest run",
+    "invite": "ORIGIN=http://localhost:4200 DATA_DIR=.data node src/invite.ts"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/rate-limit": "^11.3.1",
     "@fastify/static": "^11.0.0",
     "@fastify/type-provider-typebox": "^6.3.1",
     "@home-keeper/shared": "0.0.0",
+    "@simplewebauthn/server": "^14.2.1",
     "fastify": "^5.12.10",
     "typebox": "^1.4.13"
   },

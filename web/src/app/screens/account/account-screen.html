@@ -1,0 +1,57 @@
+<main class="screen column">
+  <app-header />
+  <button type="button" class="sticker sticker--small" (click)="session.accountOpen.set(false)">
+    ← {{ 'ACCOUNT.BACK' | translate }}
+  </button>
+  <h1 class="title">{{ 'ACCOUNT.TITLE' | translate }}</h1>
+  <app-problem [code]="action.problem()" />
+
+  <section class="card">
+    <h2>{{ 'ACCOUNT.PASSKEYS' | translate }}</h2>
+    @if (session.recovered()) {
+      <p><strong>{{ 'ACCOUNT.RECOVERED' | translate }}</strong></p>
+    }
+    <ul>
+      @for (passkey of passkeys(); track passkey.id) {
+        <li>
+          <span class="name">
+            {{ 'ACCOUNT.PASSKEY_DATES' | translate: {
+              created: passkey.createdAt | date: 'd/M/yyyy', used: passkey.lastUsedAt | date: 'd/M/yyyy'
+            } }}
+          </span>
+          @if (passkeys().length > 1) {
+            <button type="button" class="link" [disabled]="action.busy()" (click)="removePasskey(passkey)">
+              {{ 'ACCOUNT.REMOVE' | translate }}
+            </button>
+          }
+        </li>
+      }
+    </ul>
+    <button type="button" class="sticker" [disabled]="action.busy()" (click)="addPasskey()">
+      {{ 'ACCOUNT.ADD_PASSKEY' | translate }}
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>{{ 'ACCOUNT.CODES' | translate }}</h2>
+    <p>{{ 'ACCOUNT.CODES_LEFT' | translate: { n: session.me()!.recoveryCodesLeft } }}</p>
+    <button type="button" class="sticker" [disabled]="action.busy()" (click)="newCodes()">
+      {{ 'ACCOUNT.NEW_CODES' | translate }}
+    </button>
+  </section>
+
+  <form class="card" (submit)="rename($event, name.value)">
+    <label class="field">
+      {{ 'ACCOUNT.NAME' | translate }}
+      <input #name required maxlength="60" autocomplete="given-name" [value]="session.me()!.name" />
+    </label>
+    <button type="submit" class="sticker" [disabled]="action.busy()">{{ 'APP.SAVE' | translate }}</button>
+  </form>
+
+  <button type="button" class="sticker sticker--secondary" [disabled]="action.busy()" (click)="signOut()">
+    {{ 'ACCOUNT.SIGN_OUT' | translate }}
+  </button>
+  <button type="button" class="link" [disabled]="action.busy()" (click)="delete()">
+    {{ 'ACCOUNT.DELETE' | translate }}
+  </button>
+</main>

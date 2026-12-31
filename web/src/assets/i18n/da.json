@@ -1,13 +1,96 @@
 {
-  "START": {
+  "APP": {
+    "RETRY": "Prøv igen",
+    "SAVE": "Gem",
+    "COPIED": "Kopieret"
+  },
+  "WELCOME": {
     "TITLE_LINE1": "Pas på",
     "TITLE_LINE2": "dit hjem",
     "TAGLINE": "Få styr på årets opgaver i og omkring boligen.",
-    "SOON": "Boligkalenderen er på vej."
+    "SIGN_IN": "Log ind",
+    "INVITATION_ONLY": "Er du ny? Så skal du bruge et invitationslink.",
+    "LOST": "Mistet din adgangsnøgle?",
+    "CODE": "Gendannelseskode",
+    "USE_CODE": "Brug koden"
   },
-  "CONNECTION": {
-    "FAILED": "Der er ikke forbindelse til serveren.",
-    "RETRY": "Prøv igen"
+  "INVITATION": {
+    "JOIN": "Bliv en del af {{home}}",
+    "FROM": "{{name}} har inviteret dig.",
+    "NEW_HOME": "Opret dit hjem",
+    "ABOUT_PASSKEYS": "Du logger ind med en adgangsnøgle: dit fingeraftryk, dit ansigt eller koden til din enhed. Der er ingen adgangskode at huske.",
+    "SIGN_UP": "Opret adgangsnøgle",
+    "ACCEPT_AS": "Fortsæt som {{name}}",
+    "HAVE_ACCOUNT": "Jeg har allerede en konto",
+    "NOT_NOW": "Ikke nu"
+  },
+  "CODES": {
+    "TITLE": "Gem dine koder",
+    "EXPLANATION": "Mister du din adgangsnøgle, kan du logge ind med en af disse koder. Hver kode virker én gang. De vises kun nu.",
+    "COPY": "Kopiér koderne",
+    "SAVED": "Jeg har gemt dem"
+  },
+  "HOME": {
+    "CHOOSE": "Vælg hjem",
+    "NONE_TITLE": "Intet hjem endnu",
+    "NONE": "Bed en fra hjemmet om et invitationslink.",
+    "TASKS_SOON": "Opgaverne er på vej.",
+    "PEOPLE": "Hvem er med?",
+    "OWNER": "Ejer",
+    "MAKE_OWNER": "Gør til ejer",
+    "REMOVE": "Fjern",
+    "INVITE": "Invitér",
+    "INVITATION_LINK": "Invitationslink",
+    "INVITATION_HINT": "Send linket til én person. Det virker én gang og udløber om 7 dage.",
+    "COPY_LINK": "Kopiér linket",
+    "EDIT": "Ret hjemmet",
+    "NAME": "Hjemmets navn",
+    "NAME_EXAMPLE": "F.eks. Skovvej 1",
+    "TYPE": "Boligtype",
+    "TYPE_house": "Hus",
+    "TYPE_apartment": "Lejlighed",
+    "LEAVE": "Forlad hjemmet",
+    "DELETE": "Slet hjemmet",
+    "CONFIRM_OWNER": "Skal {{name}} være ejer i stedet for dig?",
+    "CONFIRM_REMOVE": "Vil du fjerne {{name}} fra hjemmet?",
+    "CONFIRM_LEAVE": "Vil du forlade {{name}}?",
+    "CONFIRM_DELETE": "Vil du slette {{name}} for alle? Det kan ikke fortrydes."
+  },
+  "ACCOUNT": {
+    "TITLE": "Din konto",
+    "BACK": "Tilbage",
+    "NAME": "Dit navn",
+    "PASSKEYS": "Adgangsnøgler",
+    "RECOVERED": "Har du mistet din adgangsnøgle? Tilføj en ny nu, og fjern den gamle bagefter.",
+    "PASSKEY_DATES": "Oprettet {{created}}, brugt {{used}}",
+    "ADD_PASSKEY": "Tilføj adgangsnøgle",
+    "REMOVE": "Fjern",
+    "CONFIRM_REMOVE_PASSKEY": "Vil du fjerne adgangsnøglen? Du bliver også logget ud på dine andre enheder.",
+    "CODES": "Gendannelseskoder",
+    "CODES_LEFT": "Du har {{n}} ubrugte koder.",
+    "NEW_CODES": "Lav nye koder",
+    "CONFIRM_NEW_CODES": "Dine gamle koder holder op med at virke. Vil du fortsætte?",
+    "SIGN_OUT": "Log ud",
+    "DELETE": "Slet din konto",
+    "CONFIRM_DELETE": "Vil du slette din konto? Hjem, hvor du er den eneste, slettes også. Det kan ikke fortrydes."
+  },
+  "ERROR": {
+    "already-member": "Du er allerede med i hjemmet.",
+    "bad-request": "Noget er ikke udfyldt rigtigt.",
+    "home-needed": "Hjemmet mangler et navn.",
+    "internal": "Noget gik galt. Prøv igen.",
+    "invitation-invalid": "Invitationen er brugt eller udløbet. Bed om en ny.",
+    "last-passkey": "Du kan ikke fjerne din eneste adgangsnøgle.",
+    "not-allowed": "Det må kun ejeren.",
+    "not-found": "Det findes ikke længere.",
+    "owner-must-hand-over": "Du ejer et hjem med andre i. Gør først en anden til ejer.",
+    "passkey-failed": "Adgangsnøglen virkede ikke. Prøv igen.",
+    "recovery-code-invalid": "Koden er forkert eller allerede brugt.",
+    "signed-out": "Du er logget ud.",
+    "too-many-requests": "For mange forsøg. Vent et minut.",
+    "offline": "Der er ikke forbindelse til serveren.",
+    "passkey-cancelled": "Der blev ikke brugt en adgangsnøgle. Prøv igen.",
+    "passkey-exists": "Enheden har allerede en adgangsnøgle til din konto."
   },
   "LANGUAGE": {
     "SWITCH_LABEL": "Sprog: dansk. Skift til engelsk"

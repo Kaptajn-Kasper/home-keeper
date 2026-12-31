@@ -15,7 +15,7 @@ describe('server', () => {
     writeFileSync(join(webRoot, 'index.html'), '<app-root>');
     writeFileSync(join(webRoot, 'main-ABCD1234.js'), '');
     db = new DatabaseSync(':memory:');
-    app = buildApp({ db, webRoot });
+    app = buildApp({ db, origin: 'https://example.com', webRoot });
   });
   afterEach(async () => {
     await app.close();
@@ -32,7 +32,7 @@ describe('server', () => {
     db.close();
     const broken = await app.inject('/api/health');
     expect(broken.statusCode).toBe(500);
-    expect(broken.json()).toEqual({ error: 'Internal server error' });
+    expect(broken.json()).toEqual({ error: 'internal' });
   });
 
   it('serves the start page for addresses inside the app', async () => {
@@ -49,7 +49,7 @@ describe('server', () => {
     for (const url of ['/missing.js', '/api/missing']) {
       const missing = await app.inject(url);
       expect(missing.statusCode).toBe(404);
-      expect(missing.json()).toEqual({ error: 'Not found' });
+      expect(missing.json()).toEqual({ error: 'not-found' });
     }
   });
 
