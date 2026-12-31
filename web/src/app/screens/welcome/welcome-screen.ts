@@ -9,7 +9,6 @@ import { SessionService } from '../../services/session.service';
   selector: 'app-welcome-screen',
   imports: [Header, Problem, TranslateModule],
   templateUrl: './welcome-screen.html',
-  styleUrl: './welcome-screen.scss',
 })
 export class WelcomeScreen {
   private readonly session = inject(SessionService);

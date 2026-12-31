@@ -1,4 +1,4 @@
-<main class="screen column">
+<main class="screen">
   <app-header />
   <app-problem [code]="look.problem()" />
 
@@ -15,7 +15,7 @@
     @if (session.me(); as me) {
       <form (submit)="accept($event)">
         @if (!invitation.home) { <ng-container [ngTemplateOutlet]="newHome" /> }
-        <button type="submit" class="sticker sticker--cta" [disabled]="action.busy()">
+        <button type="submit" class="button button--primary button--wide" [disabled]="action.busy()">
           {{ 'INVITATION.ACCEPT_AS' | translate: { name: me.name } }}
         </button>
       </form>
@@ -27,7 +27,7 @@
         </label>
         @if (!invitation.home) { <ng-container [ngTemplateOutlet]="newHome" /> }
         <p class="hint">{{ 'INVITATION.ABOUT_PASSKEYS' | translate }}</p>
-        <button type="submit" class="sticker sticker--cta" [disabled]="action.busy()">
+        <button type="submit" class="button button--primary button--wide" [disabled]="action.busy()">
           {{ 'INVITATION.SIGN_UP' | translate }}
         </button>
       </form>

@@ -1,12 +1,15 @@
-<main class="screen column">
+<main class="screen">
   <app-header />
-  <button type="button" class="sticker sticker--small" (click)="session.accountOpen.set(false)">
-    ← {{ 'ACCOUNT.BACK' | translate }}
+  <button type="button" class="button back" (click)="session.accountOpen.set(false)">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+      <path d="M12 5l-5 5 5 5"></path>
+    </svg>
+    {{ 'ACCOUNT.BACK' | translate }}
   </button>
   <h1 class="title">{{ 'ACCOUNT.TITLE' | translate }}</h1>
   <app-problem [code]="action.problem()" />
 
-  <section class="card">
+  <section class="panel">
     <h2>{{ 'ACCOUNT.PASSKEYS' | translate }}</h2>
     @if (session.recovered()) {
       <p><strong>{{ 'ACCOUNT.RECOVERED' | translate }}</strong></p>
@@ -27,31 +30,31 @@
         </li>
       }
     </ul>
-    <button type="button" class="sticker" [disabled]="action.busy()" (click)="addPasskey()">
+    <button type="button" class="button" [disabled]="action.busy()" (click)="addPasskey()">
       {{ 'ACCOUNT.ADD_PASSKEY' | translate }}
     </button>
   </section>
 
-  <section class="card">
+  <section class="panel">
     <h2>{{ 'ACCOUNT.CODES' | translate }}</h2>
     <p>{{ 'ACCOUNT.CODES_LEFT' | translate: { n: session.me()!.recoveryCodesLeft } }}</p>
-    <button type="button" class="sticker" [disabled]="action.busy()" (click)="newCodes()">
+    <button type="button" class="button" [disabled]="action.busy()" (click)="newCodes()">
       {{ 'ACCOUNT.NEW_CODES' | translate }}
     </button>
   </section>
 
-  <form class="card" (submit)="rename($event, name.value)">
+  <form class="panel" (submit)="rename($event, name.value)">
     <label class="field">
       {{ 'ACCOUNT.NAME' | translate }}
       <input #name required maxlength="60" autocomplete="given-name" [value]="session.me()!.name" />
     </label>
-    <button type="submit" class="sticker" [disabled]="action.busy()">{{ 'APP.SAVE' | translate }}</button>
+    <button type="submit" class="button" [disabled]="action.busy()">{{ 'APP.SAVE' | translate }}</button>
   </form>
 
-  <button type="button" class="sticker sticker--secondary" [disabled]="action.busy()" (click)="signOut()">
+  <button type="button" class="button button--wide" [disabled]="action.busy()" (click)="signOut()">
     {{ 'ACCOUNT.SIGN_OUT' | translate }}
   </button>
-  <button type="button" class="link" [disabled]="action.busy()" (click)="delete()">
+  <button type="button" class="link link--danger" [disabled]="action.busy()" (click)="delete()">
     {{ 'ACCOUNT.DELETE' | translate }}
   </button>
 </main>

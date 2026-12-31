@@ -1,40 +1,23 @@
-<main>
-  <div class="welcome-top">
-    <div class="column">
-      <app-header />
-      <svg viewBox="0 0 200 160" class="house" aria-hidden="true">
-        <g stroke="#432b54" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M136 40 V18 H154 V58" fill="#abdee5"></path>
-          <path d="M40 74 V150 H160 V74" fill="#ffffff"></path>
-          <path d="M22 84 L100 16 L178 84 Z" fill="#0c5460"></path>
-          <path d="M86 150 V106 H114 V150" fill="#d0b1e3"></path>
-          <path d="M54 100 H72 V120 H54 Z M128 100 H146 V120 H128 Z" fill="#abdee5" stroke-width="4"></path>
-          <path d="M8 150 H192" fill="none"></path>
-        </g>
-      </svg>
-    </div>
-  </div>
+<main class="screen">
+  <app-header />
+  <h1 class="title">{{ 'WELCOME.TITLE' | translate }}</h1>
+  <p>{{ 'WELCOME.TAGLINE' | translate }}</p>
 
-  <div class="column welcome-bottom">
-    <h1 class="title">{{ 'WELCOME.TITLE_LINE1' | translate }}<br />{{ 'WELCOME.TITLE_LINE2' | translate }}</h1>
-    <p>{{ 'WELCOME.TAGLINE' | translate }}</p>
+  <button type="button" class="button button--primary button--wide" [disabled]="action.busy()" (click)="signIn()">
+    {{ 'WELCOME.SIGN_IN' | translate }}
+  </button>
+  <app-problem [code]="action.problem()" />
+  <p class="hint">{{ 'WELCOME.INVITATION_ONLY' | translate }}</p>
 
-    <button type="button" class="sticker sticker--cta" [disabled]="action.busy()" (click)="signIn()">
-      {{ 'WELCOME.SIGN_IN' | translate }}
-    </button>
-    <app-problem [code]="action.problem()" />
-    <p class="hint">{{ 'WELCOME.INVITATION_ONLY' | translate }}</p>
-
-    @if (recovering()) {
-      <form class="card" (submit)="recover($event, code.value)">
-        <label class="field">
-          {{ 'WELCOME.CODE' | translate }}
-          <input #code required maxlength="100" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-        </label>
-        <button type="submit" class="sticker" [disabled]="action.busy()">{{ 'WELCOME.USE_CODE' | translate }}</button>
-      </form>
-    } @else {
-      <button type="button" class="link" (click)="recovering.set(true)">{{ 'WELCOME.LOST' | translate }}</button>
-    }
-  </div>
+  @if (recovering()) {
+    <form class="panel" (submit)="recover($event, code.value)">
+      <label class="field">
+        {{ 'WELCOME.CODE' | translate }}
+        <input #code required maxlength="100" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      </label>
+      <button type="submit" class="button" [disabled]="action.busy()">{{ 'WELCOME.USE_CODE' | translate }}</button>
+    </form>
+  } @else {
+    <button type="button" class="link" (click)="recovering.set(true)">{{ 'WELCOME.LOST' | translate }}</button>
+  }
 </main>
