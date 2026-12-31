@@ -10,7 +10,12 @@ const webRoot = join(root, '../web/dist');
 
 const config = readConfig(process.env);
 const db = openDatabase(config.dataDir, join(root, 'migrations'));
-const app = buildApp({ db, webRoot: existsSync(webRoot) ? webRoot : undefined, logger: true });
+const app = buildApp({
+  db,
+  origin: config.origin,
+  webRoot: existsSync(webRoot) ? webRoot : undefined,
+  logger: true,
+});
 
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.once(signal, async () => {

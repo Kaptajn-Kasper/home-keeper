@@ -10,7 +10,12 @@ container. Built and deployed by the shared pipeline in the
 - `web/` — Angular app, built like [meal-planner](https://github.com/Kaptajn-Kasper/meal-planner)
 - `web/src/styles/brand.css` — brand colours and font, to be replaced by `@kaptajn-kasper/brand` once it has a release
 - `server/src/app.ts` — Fastify: API, headers and the built Angular app
+- `server/src/access.ts` — who may do what: sessions, origin check and membership of a home
+- `server/src/routes/` — the API; everything about one home goes under `homes.ts`, which checks membership
+- `server/src/passkeys.ts` — making and checking passkeys (SimpleWebAuthn)
+- `server/src/invite.ts` — command that makes an invitation to start a new home
 - `server/src/db/` — all database code (`node:sqlite`, plain SQL)
+- `server/test/` — a stand-in passkey device and browser for the API tests
 - `server/migrations/` — database changes; read its README before adding one
 - `shared/` — API schemas (TypeBox), used by both
 - `e2e/` — Playwright tests; only visible text and roles
@@ -21,6 +26,9 @@ container. Built and deployed by the shared pipeline in the
 - Development runs the server's TypeScript directly in Node: import with `.ts`, and no enums or parameter properties.
 - `npm run build` bundles the server to one file; the image has no `node_modules`.
 - A migration must leave the database usable by the previous version of the app.
+- API paths need a signed-in person unless marked `public: true`; `api.spec.ts` lists the public ones.
+- Errors are codes from `ERROR_CODES` in `shared/`, each with a text in both language files.
+- Secrets are stored only as hashes (`server/src/secrets.ts`).
 - No requests to other sites. The Content Security Policy blocks them.
 - Use `localhost`, never `127.0.0.1`, in tests: passkeys don't work on an IP address.
 

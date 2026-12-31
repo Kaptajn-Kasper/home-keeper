@@ -1,14 +1,26 @@
-import { Component, inject } from '@angular/core';
-import { StartScreen } from './screens/start/start-screen';
-import { ConnectionService } from './services/connection.service';
+import { Component, effect, inject } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { Header } from './components/header';
+import { AccountScreen } from './screens/account/account-screen';
+import { CodesScreen } from './screens/codes/codes-screen';
+import { HomeScreen } from './screens/home/home-screen';
+import { InvitationScreen } from './screens/invitation/invitation-screen';
+import { WelcomeScreen } from './screens/welcome/welcome-screen';
+import { SessionService } from './services/session.service';
 
 @Component({
   selector: 'app-root',
-  imports: [StartScreen],
-  template: '<app-start-screen />',
+  imports: [AccountScreen, CodesScreen, Header, HomeScreen, InvitationScreen, TranslateModule, WelcomeScreen],
+  templateUrl: './app.html',
 })
 export class App {
+  readonly session = inject(SessionService);
+
   constructor() {
-    inject(ConnectionService).check();
+    void this.session.load();
+    effect(() => {
+      this.session.screen();
+      window.scrollTo(0, 0);
+    });
   }
 }

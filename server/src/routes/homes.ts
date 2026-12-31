@@ -1,0 +1,75 @@
+import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox';
+import { Home, HomeChange, NewInvitation, NewOwner } from '@home-keeper/shared';
+import { Type } from 'typebox';
+import { guardHome, requireOwner } from '../access.ts';
+import type { Store } from '../db/store.ts';
+import { ApiError } from '../errors.ts';
+import { hash, newSecret } from '../secrets.ts';
+
+const Params = Type.Object({ home: Type.String() });
+
+/** Everything about one home. Registered under `/homes/:home`, and only for people in it. */
+export function homeRoutes(store: Store): FastifyPluginAsyncTypebox {
+  return async (app) => {
+    guardHome(app, store);
+
+    app.get('/', { schema: { params: Params, response: { 200: Home } } }, async ({ params }) =>
+      store.home(params.home)
+    );
+
+    app.patch(
+      '/',
+      { schema: { params: Params, body: HomeChange, response: { 200: Home } } },
+      async ({ params, body }) => {
+        store.changeHome(params.home, body);
+        return store.home(params.home);
+      }
+    );
+
+    app.delete('/', { schema: { params: Params } }, async (request, reply) => {
+      requireOwner(request);
+      store.deleteHome(request.params.home);
+      return reply.code(204).send();
+    });
+
+    app.post(
+      '/invitations',
+      { schema: { params: Params, response: { 200: NewInvitation } } },
+      async ({ params, person }) => {
+        const invitation = newSecret();
+        return { invitation, expiresAt: store.addInvitation(hash(invitation), params.home, person) };
+      }
+    );
+
+    app.put(
+      '/owner',
+      { schema: { params: Params, body: NewOwner, response: { 200: Home } } },
+      async (request) => {
+        requireOwner(request);
+        const { home } = request.params;
+        return store.transaction(() => {
+          if (!store.role(home, request.body.person)) throw new ApiError(404, 'not-found');
+          store.changeOwner(home, request.body.person);
+          return store.home(home);
+        });
+      }
+    );
+
+    // The owner removes others, and anyone else can leave
+    app.delete(
+      '/people/:person',
+      { schema: { params: Type.Object({ home: Type.String(), person: Type.String() }) } },
+      async (request, reply) => {
+        const { home, person } = request.params;
+        const isSelf = person === request.person;
+        if (!isSelf) requireOwner(request);
+        if (isSelf && request.role === 'owner') throw new ApiError(409, 'owner-must-hand-over');
+        store.transaction(() => {
+          if (!store.role(home, person)) throw new ApiError(404, 'not-found');
+          store.removeMember(home, person);
+        });
+        return reply.code(204).send();
+      }
+    );
+  };
+}

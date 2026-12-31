@@ -47,7 +47,7 @@ and prod each have their own container, volume and data.
 
 - A **person** has a name, a language and one or more passkeys. No email is stored.
 - A **home** has a name and a type (house or apartment). The database lets a person belong to
-  several homes. The first version shows only one.
+  several homes. The app shows one at a time, with buttons to switch.
 - Everyone in a home can do everything with its tasks, and can invite others. Only the
   **owner** can remove people or delete the home. An owner who wants to leave hands the home
   over first, or deletes it.
@@ -65,7 +65,8 @@ and prod each have their own container, volume and data.
   asked to add a new passkey.
 - Someone who has lost both can be invited to the home again as a new person. The home's
   data is not affected.
-- A sign-in lasts 90 days from the last visit, and can be ended from the app.
+- A sign-in lasts 90 days from the last visit, and can be ended from the app. Removing a
+  passkey also ends the person's sign-ins on other devices.
 
 ## Tasks
 
@@ -129,8 +130,8 @@ All under `/api`, as JSON. Requests and responses are described once as TypeBox 
 | Path | What for |
 |---|---|
 | `/api/health` | Health check, including that the database answers |
-| `/api/auth/…` | Sign up, sign in, sign out, recovery codes, passkeys |
-| `/api/me` | Name, language, homes, delete account |
+| `/api/auth/…` | Sign up, sign in, sign out, use a recovery code |
+| `/api/me` | Name, language, homes, passkeys, new recovery codes, delete account |
 | `/api/invitations/…` | Look at and accept an invitation |
 | `/api/homes/:home` | Home, people, invitations, export |
 | `/api/homes/:home/tasks` | Built-in and own tasks, hiding |
