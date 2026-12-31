@@ -1,6 +1,6 @@
 # Home Keeper: design
 
-Status: agreed. Steps 1 to 3 of the [order of work](#order-of-work) are built.
+Status: agreed. Steps 1 to 4 of the [order of work](#order-of-work) are built.
 
 ## What it is
 
@@ -123,6 +123,7 @@ Deploys and restarts keep the volume. Rebuilding the server, or losing it, delet
 **and all accounts**.
 
 A home can be exported to a JSON file with its tasks and history, but no people or passkeys.
+Anyone in the home can do it.
 A file can only be imported when starting a new home, so nothing has to be merged.
 
 ## API
@@ -136,7 +137,8 @@ All under `/api`, as JSON. Requests and responses are described once as TypeBox 
 | `/api/auth/…` | Sign up, sign in, sign out, use a recovery code |
 | `/api/me` | Name, language, homes, passkeys, new recovery codes, delete account |
 | `/api/invitations/…` | Look at and accept an invitation |
-| `/api/homes/:home` | Home, people, invitations, export |
+| `/api/homes/:home` | Home, people, invitations |
+| `/api/homes/:home/export` | The home as a file |
 | `/api/homes/:home/tasks` | Built-in and own tasks, and what is done |
 | `/api/homes/:home/hidden-tasks/:task` | Hide a built-in task, or show it again |
 | `/api/homes/:home/completions/:task/:year/:month` | Mark as done or skipped, or undo |
@@ -203,4 +205,5 @@ invitation.
 1. **Skeleton:** server, empty app, database, tests, pipeline and the infrastructure change
 2. **People and homes:** passkeys, recovery codes, invitations
 3. **Tasks:** this month, the year, own tasks, and a first list of about 25 built-in tasks for you to correct
-4. **Calendar feed, export and import**
+4. **Export and import**
+5. **Calendar feed:** waits for now

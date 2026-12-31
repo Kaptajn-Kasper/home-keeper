@@ -4,7 +4,7 @@ A shared calendar of maintenance tasks for your home. In Danish (as *Boligkalend
 English. It replaces [bolig-kalender](https://github.com/Rosenkrands/bolig-kalender).
 
 People share a home, see what to do this month and through the year, tick tasks off and add
-their own. The calendar feed, export and import are still to come.
+their own. A home can be saved to a file, and brought back from it.
 [docs/design.md](docs/design.md) describes what is coming and how it is built.
 
 ## Getting started

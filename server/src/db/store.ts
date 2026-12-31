@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { DatabaseSync, SQLInputValue } from 'node:sqlite';
 import { danishMonth } from '@home-keeper/shared/schedule';
 import type {
-  Completion, CompletionStatus, Home, HomeChange, HomeDetails, HomeType, Me, MeChange, Passkey, Role, Task, TaskDetails, YearMonth,
+  Completion, CompletionStatus, Home, HomeChange, HomeContents, HomeDetails, HomeType, Me, MeChange, Passkey, Role, Task, TaskDetails, YearMonth,
 } from '@home-keeper/shared';
 
 const DAY = 24 * 60 * 60_000;
@@ -306,6 +306,47 @@ export class Store {
       'DELETE FROM completion WHERE home_id = ? AND task_id = ? AND year = ? AND month = ?',
       homeId, task, year, month
     );
+  }
+
+  // ── Export and import ─────────────────────────────────────
+
+  contents(homeId: string): HomeContents {
+    const home = this.get<{ created_at: number }>('SELECT created_at FROM home WHERE id = ?', homeId)!;
+    const ownTasks = this.all<Omit<HomeContents['ownTasks'][number], 'months'> & { months: string }>(
+      `SELECT id, title, description, months, months_set_at AS monthsSetAt
+       FROM own_task WHERE home_id = ? ORDER BY rowid`,
+      homeId
+    );
+    return {
+      startedAt: home.created_at,
+      ownTasks: ownTasks.map((t) => ({ ...t, months: JSON.parse(t.months) as number[] })),
+      hiddenTasks: [...this.hiddenTasks(homeId)],
+      completions: this.all(
+        `SELECT task_id AS task, year, month, status, completed_at AS completedAt
+         FROM completion WHERE home_id = ? ORDER BY year, month, task_id`,
+        homeId
+      ),
+    };
+  }
+
+  /** For a home that was just added. Own tasks get new ids, as the old home may still exist. */
+  fillHome(homeId: string, { startedAt, ownTasks, hiddenTasks, completions }: HomeContents): void {
+    this.run('UPDATE home SET created_at = ? WHERE id = ?', startedAt, homeId);
+    const newIds = new Map<string, string>();
+    for (const { id, title, description, months, monthsSetAt } of ownTasks) {
+      newIds.set(id, randomUUID());
+      this.run(
+        'INSERT INTO own_task VALUES (?, ?, ?, ?, ?, ?, ?)',
+        newIds.get(id)!, homeId, title, description, toJson(months), monthsSetAt, monthsSetAt
+      );
+    }
+    for (const id of hiddenTasks) this.hideTask(homeId, id);
+    for (const { task, year, month, status, completedAt } of completions) {
+      this.run(
+        'INSERT INTO completion VALUES (?, ?, ?, ?, ?, NULL, ?) ON CONFLICT DO NOTHING',
+        homeId, newIds.get(task) ?? task, year, month, status, completedAt
+      );
+    }
   }
 
   // ── Invitations ───────────────────────────────────────────

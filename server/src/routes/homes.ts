@@ -1,5 +1,5 @@
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox';
-import { Home, HomeChange, NewInvitation, NewOwner } from '@home-keeper/shared';
+import { Home, HomeChange, HomeFile, NewInvitation, NewOwner } from '@home-keeper/shared';
 import { Type } from 'typebox';
 import { guardHome, requireOwner } from '../access.ts';
 import type { Store } from '../db/store.ts';
@@ -33,6 +33,22 @@ export function homeRoutes(store: Store): FastifyPluginAsyncTypebox {
       store.deleteHome(request.params.home);
       return reply.code(204).send();
     });
+
+    app.get(
+      '/export',
+      { schema: { params: Params, response: { 200: HomeFile } } },
+      async ({ params }, reply) => {
+        const { name, type } = store.home(params.home);
+        const date = new Date().toISOString().slice(0, 10);
+        reply.header('content-disposition', `attachment; filename="home-keeper-${date}.json"`);
+        return {
+          format: 'home-keeper' as const,
+          version: 1 as const,
+          home: { name, type },
+          contents: store.contents(params.home),
+        };
+      }
+    );
 
     app.post(
       '/invitations',

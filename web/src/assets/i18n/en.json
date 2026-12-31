@@ -22,7 +22,9 @@
     "SIGN_UP": "Create a passkey",
     "ACCEPT_AS": "Continue as {{name}}",
     "HAVE_ACCOUNT": "I already have an account",
-    "NOT_NOW": "Not now"
+    "NOT_NOW": "Not now",
+    "FILE": "Do you have a file from an earlier home? (optional)",
+    "FILE_OPENED": "The file is ready: {{own}} own tasks, and {{done}} done or skipped."
   },
   "CODES": {
     "TITLE": "Save your codes",
@@ -57,7 +59,10 @@
     "TABS": "Show",
     "TAB_now": "Now",
     "TAB_year": "The year",
-    "TAB_people": "The home"
+    "TAB_people": "The home",
+    "EXPORT_TITLE": "Save a copy",
+    "EXPORT_HINT": "There is no automatic backup. Download a file with the home's tasks and history now and then. It can be used to start a new home, and doesn't say who did what.",
+    "EXPORT": "Download file"
   },
   "ACCOUNT": {
     "TITLE": "Your account",
@@ -93,7 +98,8 @@
     "too-many-requests": "Too many attempts. Wait a minute.",
     "offline": "Can't reach the server.",
     "passkey-cancelled": "No passkey was used. Try again.",
-    "passkey-exists": "This device already has a passkey for your account."
+    "passkey-exists": "This device already has a passkey for your account.",
+    "file-invalid": "The file isn't from Home Keeper, or it is damaged."
   },
   "LANGUAGE": {
     "SWITCH_LABEL": "Language: English. Switch to Danish"
