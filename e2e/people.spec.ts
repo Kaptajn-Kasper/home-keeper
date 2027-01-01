@@ -60,6 +60,52 @@ test('gets back in with a recovery code and a new passkey', async ({ phone }) =>
   await expect(page.getByRole('heading', { name: 'Byen 3' })).toBeVisible();
 });
 
+test('signs out on other devices', async ({ phone }) => {
+  const [lost, page] = [await phone(), await phone()];
+  const [code] = await signUp(lost, newHomeLink(), 'Eva', 'Byen 3');
+  await page.goto('/');
+  await click(page, 'Mistet din adgangsnøgle?');
+  await page.getByLabel('Gendannelseskode').fill(code!);
+  await click(page, 'Brug koden');
+
+  await click(page, 'Log ud på andre enheder');
+  await expect(page.getByRole('button', { name: 'Dine andre enheder er logget ud' })).toBeVisible();
+  await lost.reload();
+  await expect(lost.getByRole('button', { name: 'Log ind' })).toBeVisible();
+});
+
+test('shows the home chosen last, also when an earlier one answers late', async ({ phone }) => {
+  const [anna, bo] = [await phone(), await phone()];
+  await signUp(anna, newHomeLink(), 'Anna', 'Huset');
+  await signUp(bo, newHomeLink(), 'Bo', 'Lejligheden');
+  await bo.goto(await invite(anna));
+  await click(bo, 'Fortsæt som Bo');
+  await expect(bo.getByRole('heading', { name: 'Huset' })).toBeVisible();
+
+  for (const [tab, path, shown] of [
+    ['Nu', '/tasks', bo.getByRole('button', { name: 'Tilføj egen opgave' })],
+    ['Hjemmet', '', bo.getByRole('listitem').filter({ hasText: 'Bo' })],
+  ] as const) {
+    // The first answer, about Huset, waits until told otherwise
+    let answer = () => {};
+    const told = new Promise<void>((resolve) => (answer = resolve));
+    const url = new RegExp(`/api/homes/[^/]+${path}$`);
+    await click(bo, 'Huset');
+    await bo.route(url, async (route) => { await told; await route.continue(); }, { times: 1 });
+    await bo.reload();
+    await click(bo, tab);
+    await expect(bo.getByRole('status')).toHaveText('Henter …');
+    await click(bo, 'Lejligheden');
+    await expect(shown).toBeVisible();
+
+    const late = bo.waitForResponse(url);
+    answer();
+    await (await late).finished();
+    await expect(shown).toBeVisible();
+    await expect(bo.getByText('Anna')).toHaveCount(0);
+  }
+});
+
 test('joins a second home, renames it and hands it over', async ({ phone }) => {
   const [anna, bo] = [await phone(), await phone()];
   await signUp(anna, newHomeLink(), 'Anna', 'Huset');

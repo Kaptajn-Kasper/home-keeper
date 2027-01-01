@@ -63,4 +63,6 @@
       </ul>
     </details>
   }
+} @else if (!service.action.problem()) {
+  <p role="status">{{ 'APP.LOADING' | translate }}</p>
 }

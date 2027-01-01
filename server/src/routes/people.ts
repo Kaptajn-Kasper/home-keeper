@@ -126,6 +126,11 @@ export function peopleRoutes(store: Store, origin: string): FastifyPluginAsyncTy
       return reply.code(204).send();
     });
 
+    app.post('/auth/sign-out-others', async (request, reply) => {
+      store.deleteOtherSessions(request.person, sessionHash(request));
+      return reply.code(204).send();
+    });
+
     app.post(
       '/invitations/accept',
       { schema: { body: AcceptInvitation, response: { 200: Me } } },
@@ -160,10 +165,15 @@ export function peopleRoutes(store: Store, origin: string): FastifyPluginAsyncTy
       return reply.code(204).send();
     });
 
+    // Maybe because somebody else has seen the old ones, and may have signed in with one
     app.post(
       '/me/recovery-codes',
       { schema: { response: { 200: RecoveryCodes } } },
-      async ({ person }) => store.transaction(() => newRecoveryCodes(person))
+      async (request) =>
+        store.transaction(() => {
+          store.deleteOtherSessions(request.person, sessionHash(request));
+          return newRecoveryCodes(request.person);
+        })
     );
 
     app.get(
