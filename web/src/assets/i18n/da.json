@@ -1,6 +1,7 @@
 {
   "APP": {
     "RETRY": "Prøv igen",
+    "LOADING": "Henter …",
     "SAVE": "Gem",
     "COPIED": "Kopieret"
   },
@@ -76,8 +77,10 @@
     "CODES": "Gendannelseskoder",
     "CODES_LEFT": "Du har {{n}} ubrugte koder.",
     "NEW_CODES": "Lav nye koder",
-    "CONFIRM_NEW_CODES": "Dine gamle koder holder op med at virke. Vil du fortsætte?",
+    "CONFIRM_NEW_CODES": "Dine gamle koder holder op med at virke, og du bliver logget ud på dine andre enheder. Vil du fortsætte?",
     "SIGN_OUT": "Log ud",
+    "SIGN_OUT_OTHERS": "Log ud på andre enheder",
+    "OTHERS_SIGNED_OUT": "Dine andre enheder er logget ud",
     "DELETE": "Slet din konto",
     "CONFIRM_DELETE": "Vil du slette din konto? Hjem, hvor du er den eneste, slettes også. Det kan ikke fortrydes."
   },

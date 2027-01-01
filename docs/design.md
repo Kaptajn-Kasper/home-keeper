@@ -65,8 +65,9 @@ and prod each have their own container, volume and data.
   asked to add a new passkey.
 - Someone who has lost both can be invited to the home again as a new person. The home's
   data is not affected.
-- A sign-in lasts 90 days from the last visit, and can be ended from the app. Removing a
-  passkey also ends the person's sign-ins on other devices.
+- A sign-in lasts 90 days from the last visit, and can be ended from the app, on this
+  device or on all others. Removing a passkey or making new recovery codes also ends the
+  person's sign-ins on other devices.
 
 ## Tasks
 
@@ -134,7 +135,7 @@ All under `/api`, as JSON. Requests and responses are described once as TypeBox 
 | Path | What for |
 |---|---|
 | `/api/health` | Health check, including that the database answers |
-| `/api/auth/…` | Sign up, sign in, sign out, use a recovery code |
+| `/api/auth/…` | Sign up, sign in, sign out here or on other devices, use a recovery code |
 | `/api/me` | Name, language, homes, passkeys, new recovery codes, delete account |
 | `/api/invitations/…` | Look at and accept an invitation |
 | `/api/homes/:home` | Home, people, invitations |

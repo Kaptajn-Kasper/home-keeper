@@ -225,6 +225,22 @@ describe('recovery and passkeys', () => {
     expect((await anna.me()).recoveryCodesLeft).toBe(8);
   });
 
+  it('signs out other devices, when asked to and when the recovery codes are replaced', async () => {
+    const { anna, bo } = await neighbours();
+    const thief = new Visitor(app);
+    await thief.ask('POST', '/auth/recover', { code: anna.recoveryCodes[0]! });
+    await anna.ask('POST', '/me/recovery-codes');
+    expect(await thief.fail('GET', '/me')).toBe('401 signed-out');
+
+    const tablet = new Visitor(app);
+    tablet.passkey = anna.passkey;
+    await tablet.signIn();
+    await anna.ask('POST', '/auth/sign-out-others');
+    expect(await tablet.fail('GET', '/me')).toBe('401 signed-out');
+    expect((await anna.me()).name).toBe('Anna');
+    expect((await bo.me()).name).toBe('Bo');
+  });
+
   it('replaces a lost phone: new passkey in, old one and its session out', async () => {
     const { anna } = await neighbours();
     const phone = new Visitor(app);

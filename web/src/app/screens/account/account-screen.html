@@ -54,6 +54,9 @@
   <button type="button" class="button button--wide" [disabled]="action.busy()" (click)="signOut()">
     {{ 'ACCOUNT.SIGN_OUT' | translate }}
   </button>
+  <button type="button" class="button button--wide" [disabled]="action.busy()" (click)="signOutOthers()">
+    {{ (othersSignedOut() ? 'ACCOUNT.OTHERS_SIGNED_OUT' : 'ACCOUNT.SIGN_OUT_OTHERS') | translate }}
+  </button>
   <button type="button" class="link link--danger" [disabled]="action.busy()" (click)="delete()">
     {{ 'ACCOUNT.DELETE' | translate }}
   </button>

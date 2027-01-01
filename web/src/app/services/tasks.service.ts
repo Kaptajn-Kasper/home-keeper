@@ -13,6 +13,8 @@ export class TasksService {
 
   readonly action = new Action();
   private readonly loaded = signal<{ home: string; tasks: Tasks } | null>(null);
+  /** Goes up with each load and change, to tell whether an answer is still the newest. */
+  private newest = 0;
   /** Null until loaded. */
   readonly tasks = computed(() => {
     const loaded = this.loaded();
@@ -35,7 +37,13 @@ export class TasksService {
   }
 
   async load(): Promise<void> {
-    await this.action.run(() => this.send('GET', '/tasks'));
+    const mine = ++this.newest;
+    const home = this.session.home()!.id;
+    await this.action.load(
+      () => this.api.send<Tasks>('GET', `/homes/${home}/tasks`),
+      () => mine === this.newest,
+      (tasks) => this.loaded.set({ home, tasks })
+    );
   }
 
   complete({ task, year, month }: Occurrence, status: CompletionStatus): void {
@@ -64,8 +72,12 @@ export class TasksService {
     void this.action.run(() => this.send('DELETE', `/tasks/${task.id}`));
   }
 
-  private async send(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, body?: object): Promise<void> {
+  private async send(method: 'POST' | 'PUT' | 'DELETE', path: string, body?: object): Promise<void> {
+    const before = this.newest;
     const home = this.session.home()!.id;
-    this.loaded.set({ home, tasks: await this.api.send<Tasks>(method, `/homes/${home}${path}`, body) });
+    const tasks = await this.api.send<Tasks>(method, `/homes/${home}${path}`, body);
+    if (this.newest !== before) return this.load(); // Another home, or from before the change
+    this.newest++; // A load from before the change may still be on its way
+    this.loaded.set({ home, tasks });
   }
 }

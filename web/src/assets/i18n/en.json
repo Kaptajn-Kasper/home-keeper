@@ -1,6 +1,7 @@
 {
   "APP": {
     "RETRY": "Try again",
+    "LOADING": "Loading …",
     "SAVE": "Save",
     "COPIED": "Copied"
   },
@@ -76,8 +77,10 @@
     "CODES": "Recovery codes",
     "CODES_LEFT": "You have {{n}} unused codes.",
     "NEW_CODES": "Make new codes",
-    "CONFIRM_NEW_CODES": "Your old codes will stop working. Continue?",
+    "CONFIRM_NEW_CODES": "Your old codes will stop working, and you will be signed out on your other devices. Continue?",
     "SIGN_OUT": "Sign out",
+    "SIGN_OUT_OTHERS": "Sign out on other devices",
+    "OTHERS_SIGNED_OUT": "Your other devices are signed out",
     "DELETE": "Delete your account",
     "CONFIRM_DELETE": "Delete your account? Homes where you are the only person are deleted too. This can't be undone."
   },

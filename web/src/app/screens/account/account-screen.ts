@@ -22,6 +22,7 @@ export class AccountScreen {
 
   readonly action = new Action();
   readonly passkeys = signal<Passkey[]>([]);
+  readonly othersSignedOut = signal(false);
 
   constructor() {
     void this.action.run(async () => this.passkeys.set(await this.api.send<Passkey[]>('GET', '/me/passkeys')));
@@ -57,6 +58,13 @@ export class AccountScreen {
 
   signOut(): void {
     void this.action.run(() => this.session.signOut());
+  }
+
+  signOutOthers(): void {
+    void this.action.run(async () => {
+      await this.api.send('POST', '/auth/sign-out-others');
+      this.othersSignedOut.set(true);
+    });
   }
 
   delete(): void {
