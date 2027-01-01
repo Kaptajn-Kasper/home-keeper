@@ -52,6 +52,7 @@ and prod each have their own container, volume and data.
   **owner** can remove people or delete the home. An owner who wants to leave hands the home
   over first, or deletes it.
 - There are two kinds of invitation link. Both work once and expire after 7 days.
+  Everyone in a home sees its open invitations and can cancel them, but not see the links again.
   - **Join a home:** made in the app.
   - **Start a new home:** made by you with a command on the server. This is also how the
     very first account is created.

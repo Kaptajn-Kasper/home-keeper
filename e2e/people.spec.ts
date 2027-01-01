@@ -40,6 +40,21 @@ test('shares a home, and removes a person from it', async ({ phone }) => {
   await expect(bo.getByRole('heading', { name: 'Intet hjem endnu' })).toBeVisible();
 });
 
+test('cancels an invitation', async ({ phone }) => {
+  const [anna, bo] = [await phone(), await phone()];
+  await signUp(anna, newHomeLink(), 'Anna', 'Fælles 2');
+  const link = await invite(anna);
+  const open = anna.getByRole('listitem').filter({ hasText: 'Lavet af Anna, udløber' });
+  await expect(open).toHaveCount(1);
+  await open.getByRole('button', { name: 'Annullér' }).click();
+  await expect(open).toHaveCount(0);
+  await expect(anna.getByLabel('Invitationslink')).toHaveCount(0);
+  await expect(anna.getByRole('button', { name: 'Invitér' })).toBeVisible();
+
+  await bo.goto(link);
+  await expect(bo.getByRole('alert').filter({ hasText: 'brugt eller udløbet' })).toBeVisible();
+});
+
 test('gets back in with a recovery code and a new passkey', async ({ phone }) => {
   const [old, page] = [await phone(), await phone()];
   const [code] = await signUp(old, newHomeLink(), 'Eva', 'Byen 3');

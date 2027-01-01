@@ -292,6 +292,30 @@ describe('homes', () => {
     expect(await new Visitor(app).fail('POST', '/invitations/look', { invitation })).toBe('404 invitation-invalid');
   });
 
+  it('shows open invitations, and lets anyone in the home cancel them', async () => {
+    const { anna, bo, eva, home } = await neighbours();
+    const open = async () => (await anna.ask<Home>('GET', `/homes/${home}`)).invitations;
+    expect(await open()).toEqual([]); // Those that were used are gone
+    const invitation = await anna.invite(home);
+    const [shown] = await open();
+    expect(shown).toEqual({ id: expect.any(String), invitedBy: 'Anna', expiresAt: Date.now() + 7 * DAY });
+    expect(await new Visitor(app).fail('POST', '/invitations/look', { invitation: shown!.id })).toBe(
+      '404 invitation-invalid'
+    );
+
+    // Not through another home either
+    const other = (await eva.me()).homes[0]!.id;
+    expect(await eva.fail('DELETE', `/homes/${home}/invitations/${shown!.id}`)).toBe('404 not-found');
+    expect(await eva.fail('DELETE', `/homes/${other}/invitations/${shown!.id}`)).toBe('404 not-found');
+
+    expect(await bo.ask('DELETE', `/homes/${home}/invitations/${shown!.id}`)).toMatchObject({ invitations: [] });
+    expect(await eva.fail('POST', '/invitations/accept', { invitation })).toBe('404 invitation-invalid');
+
+    await anna.invite(home);
+    vi.advanceTimersByTime(7 * DAY);
+    expect(await open()).toEqual([]);
+  });
+
   it('lets everyone change the home, but only the owner remove people or delete it', async () => {
     const { anna, bo, home, ids } = await neighbours();
     expect(await bo.ask('PATCH', `/homes/${home}`, { name: 'Skovvej 2' })).toMatchObject({ name: 'Skovvej 2', type: 'house' });

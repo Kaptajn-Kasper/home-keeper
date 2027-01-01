@@ -55,7 +55,23 @@ export function homeRoutes(store: Store): FastifyPluginAsyncTypebox {
       { schema: { params: Params, response: { 200: NewInvitation } } },
       async ({ params, person }) => {
         const invitation = newSecret();
-        return { invitation, expiresAt: store.addInvitation(hash(invitation), params.home, person) };
+        const id = hash(invitation);
+        return { id, invitation, expiresAt: store.addInvitation(id, params.home, person) };
+      }
+    );
+
+    // By anyone in the home, as anyone can invite
+    app.delete(
+      '/invitations/:invitation',
+      {
+        schema: {
+          params: Type.Object({ home: Type.String(), invitation: Type.String() }),
+          response: { 200: Home },
+        },
+      },
+      async ({ params }) => {
+        if (!store.cancelInvitation(params.home, params.invitation)) throw new ApiError(404, 'not-found');
+        return store.home(params.home);
       }
     );
 

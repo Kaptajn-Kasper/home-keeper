@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import type { Home, NewInvitation } from '@home-keeper/shared';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -9,11 +10,12 @@ import { SessionService } from '../../services/session.service';
 import { ShareService } from '../../services/share.service';
 
 type Person = Home['people'][number];
+type Invitation = Home['invitations'][number];
 
 /** Who lives in the home, and its settings. */
 @Component({
   selector: 'app-people-tab',
-  imports: [HomeFields, Problem, TranslateModule],
+  imports: [DatePipe, HomeFields, Problem, TranslateModule],
   templateUrl: './people-tab.html',
 })
 export class PeopleTab {
@@ -26,7 +28,8 @@ export class PeopleTab {
   private readonly loaded = signal<Home | null>(null);
   /** Null until loaded. An answer about a home that is no longer shown is ignored. */
   readonly home = computed(() => (this.isShown(this.loaded()) ? this.loaded() : null));
-  readonly invitationLink = signal('');
+  /** The newest, until another home is shown. */
+  readonly invitation = signal<{ id: string; link: string } | null>(null);
   readonly copied = signal(false);
   private readonly fields = viewChild(HomeFields);
 
@@ -38,28 +41,39 @@ export class PeopleTab {
       shown = id;
       untracked(() => {
         this.loaded.set(null);
-        this.invitationLink.set('');
-        if (!id) return;
-        void this.action.load(
-          () => this.api.send<Home>('GET', `/homes/${id}`),
-          () => this.isShown({ id }),
-          (home) => this.loaded.set(home)
-        );
+        this.invitation.set(null);
+        if (id) void this.load(id);
       });
     });
   }
 
+  private async load(id: string): Promise<void> {
+    await this.action.load(
+      () => this.api.send<Home>('GET', `/homes/${id}`),
+      () => this.isShown({ id }),
+      (home) => this.loaded.set(home)
+    );
+  }
+
   invite(home: Home): void {
     void this.action.run(async () => {
-      const { invitation } = await this.api.send<NewInvitation>('POST', `/homes/${home.id}/invitations`);
+      const { id, invitation } = await this.api.send<NewInvitation>('POST', `/homes/${home.id}/invitations`);
       if (!this.isShown(home)) return;
       this.copied.set(false);
-      this.invitationLink.set(`${location.origin}/invitation#${invitation}`);
+      this.invitation.set({ id, link: `${location.origin}/invitation#${invitation}` });
+      await this.load(home.id);
+    });
+  }
+
+  cancel(home: Home, { id }: Invitation): void {
+    void this.action.run(async () => {
+      this.show(await this.api.send<Home>('DELETE', `/homes/${home.id}/invitations/${id}`));
+      if (this.invitation()?.id === id) this.invitation.set(null);
     });
   }
 
   async copyLink(): Promise<void> {
-    this.copied.set(await this.share.copy(this.invitationLink()));
+    this.copied.set(await this.share.copy(this.invitation()!.link));
   }
 
   save(event: Event, home: Home): void {
