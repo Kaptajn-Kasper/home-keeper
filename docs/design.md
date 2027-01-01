@@ -179,7 +179,7 @@ e2e/       Playwright tests
   SQL, no ORM.
 - **Passkeys through SimpleWebAuthn**, which has both a browser and a server part.
 - **The look through `@kaptajn-kasper/brand`**, installed from a release URL: colours, type,
-  spacing, font, logo and icons. Upgraded by hand by changing the URL.
+  spacing and font. Upgraded by hand by changing the URL.
 
 ### Tests
 

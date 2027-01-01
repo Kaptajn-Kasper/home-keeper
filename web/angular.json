@@ -25,14 +25,9 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               {
-                "glob": "{favicon.ico,favicon.svg,apple-touch-icon.png}",
-                "input": "brand/icons",
+                "glob": "**/*",
+                "input": "src/icons",
                 "output": "/"
-              },
-              {
-                "glob": "icon-primary-dark.svg",
-                "input": "brand/logos",
-                "output": "/assets/brand"
               },
               {
                 "glob": "**/*",
