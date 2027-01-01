@@ -178,6 +178,8 @@ e2e/       Playwright tests
   marked stable. All SQL stays in `server/src/db/`, so it can be replaced by a library. Plain
   SQL, no ORM.
 - **Passkeys through SimpleWebAuthn**, which has both a browser and a server part.
+- **The look through `@kaptajn-kasper/brand`**, installed from a release URL: colours, type,
+  spacing, font, logo and icons. Upgraded by hand by changing the URL.
 
 ### Tests
 

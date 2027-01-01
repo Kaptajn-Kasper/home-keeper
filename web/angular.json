@@ -25,8 +25,14 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               {
-                "glob": "**/*",
-                "input": "public"
+                "glob": "{favicon.ico,favicon.svg,apple-touch-icon.png}",
+                "input": "brand/icons",
+                "output": "/"
+              },
+              {
+                "glob": "icon-primary-dark.svg",
+                "input": "brand/logos",
+                "output": "/assets/brand"
               },
               {
                 "glob": "**/*",
@@ -35,7 +41,7 @@
               }
             ],
             "styles": [
-              "src/styles/brand.css",
+              "@kaptajn-kasper/brand/brand.css",
               "src/styles.scss",
               "src/styles/controls.scss"
             ],
