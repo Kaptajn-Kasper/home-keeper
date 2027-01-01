@@ -55,6 +55,8 @@ export const Home = Type.Object({
   name: Type.String(),
   type: HomeType,
   people: Type.Array(Type.Object({ id: Type.String(), name: Type.String(), role: Role })),
+  /** Those that still work. The links themselves are not stored. */
+  invitations: Type.Array(Type.Object({ id: Type.String(), invitedBy: Type.String(), expiresAt: Type.Integer() })),
 });
 export type Home = Static<typeof Home>;
 export const HomeChange = Type.Partial(HomeDetails);
@@ -185,5 +187,10 @@ export const Invitation = Type.Object({
   invitedBy: Type.Optional(Type.String()),
 });
 export type Invitation = Static<typeof Invitation>;
-export const NewInvitation = Type.Object({ invitation: Type.String(), expiresAt: Type.Integer() });
+export const NewInvitation = Type.Object({
+  /** As in `Home`. */
+  id: Type.String(),
+  invitation: Type.String(),
+  expiresAt: Type.Integer(),
+});
 export type NewInvitation = Static<typeof NewInvitation>;

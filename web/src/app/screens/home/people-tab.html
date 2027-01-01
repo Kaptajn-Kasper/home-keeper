@@ -21,10 +21,10 @@
       }
     </ul>
 
-    @if (invitationLink()) {
+    @if (invitation(); as invitation) {
       <label class="field">
         {{ 'HOME.INVITATION_LINK' | translate }}
-        <input readonly [value]="invitationLink()" />
+        <input readonly [value]="invitation.link" />
       </label>
       <p class="hint">{{ 'HOME.INVITATION_HINT' | translate }}</p>
       <button type="button" class="button" (click)="copyLink()">
@@ -36,6 +36,26 @@
       </button>
     }
   </section>
+
+  @if (home.invitations.length > 0) {
+    <section class="panel">
+      <h2>{{ 'HOME.INVITATIONS' | translate }}</h2>
+      <ul>
+        @for (open of home.invitations; track open.id) {
+          <li>
+            <span class="name">
+              {{ 'HOME.INVITATION_FROM' | translate: {
+                name: open.invitedBy, date: open.expiresAt | date: 'd/M/yyyy'
+              } }}
+            </span>
+            <button type="button" class="link" [disabled]="action.busy()" (click)="cancel(home, open)">
+              {{ 'HOME.CANCEL_INVITATION' | translate }}
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  }
 
   <section class="panel">
     <h2>{{ 'HOME.EXPORT_TITLE' | translate }}</h2>

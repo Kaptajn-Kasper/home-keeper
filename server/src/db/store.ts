@@ -180,14 +180,14 @@ export class Store {
   }
 
   home(id: string): Home {
-    const home = this.get<Omit<Home, 'people'>>('SELECT id, name, type FROM home WHERE id = ?', id)!;
+    const home = this.get<Omit<Home, 'people' | 'invitations'>>('SELECT id, name, type FROM home WHERE id = ?', id)!;
     const people = this.all<Home['people'][number]>(
       `SELECT person.id, person.name, membership.role
        FROM membership JOIN person ON person.id = person_id
        WHERE home_id = ? ORDER BY membership.rowid`,
       id
     );
-    return { ...home, people };
+    return { ...home, people, invitations: this.invitations(id) };
   }
 
   changeHome(id: string, { name, type }: HomeChange): void {
@@ -388,8 +388,22 @@ export class Store {
     );
   }
 
+  /** Identified by their hash, which can't be turned back into a link. */
+  private invitations(homeId: string): Home['invitations'] {
+    return this.all(
+      `SELECT hash AS id, person.name AS invitedBy, expires_at AS expiresAt
+       FROM invitation JOIN person ON person.id = created_by
+       WHERE home_id = ? AND expires_at > ? ORDER BY expires_at`,
+      homeId, Date.now()
+    );
+  }
+
   deleteInvitation(hash: string): void {
     this.run('DELETE FROM invitation WHERE hash = ?', hash);
+  }
+
+  cancelInvitation(homeId: string, hash: string): boolean {
+    return this.run('DELETE FROM invitation WHERE home_id = ? AND hash = ?', homeId, hash) > 0;
   }
 
   // ──────────────────────────────────────────────────────────
