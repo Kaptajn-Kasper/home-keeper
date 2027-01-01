@@ -54,7 +54,10 @@ export class Store {
   // ── People ────────────────────────────────────────────────
 
   addPerson(id: string, name: string, language: Me['language']): void {
-    this.run('INSERT INTO person VALUES (?, ?, ?, ?)', id, name, language, Date.now());
+    this.run(
+      'INSERT INTO person (id, name, language, created_at) VALUES (?, ?, ?, ?)',
+      id, name, language, Date.now()
+    );
   }
 
   me(personId: string): Me {
@@ -95,7 +98,8 @@ export class Store {
   addPasskey(personId: string, { id, public_key, counter, transports }: NewPasskey): void {
     const now = Date.now();
     this.run(
-      'INSERT INTO passkey VALUES (?, ?, ?, ?, ?, ?, ?)',
+      `INSERT INTO passkey (id, person_id, public_key, counter, transports, created_at, last_used_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
       id, personId, public_key, counter, JSON.stringify(transports), now, now
     );
   }
@@ -122,7 +126,9 @@ export class Store {
 
   replaceRecoveryCodes(personId: string, hashes: string[]): void {
     this.run('DELETE FROM recovery_code WHERE person_id = ?', personId);
-    for (const hash of hashes) this.run('INSERT INTO recovery_code VALUES (?, ?)', hash, personId);
+    for (const hash of hashes) {
+      this.run('INSERT INTO recovery_code (hash, person_id) VALUES (?, ?)', hash, personId);
+    }
   }
 
   /** The person whose code it was. It can't be used again. */
@@ -137,7 +143,7 @@ export class Store {
   addSession(hash: string, personId: string): void {
     const now = Date.now();
     this.run('DELETE FROM session WHERE last_seen_at <= ?', now - SESSION_LIFETIME);
-    this.run('INSERT INTO session VALUES (?, ?, ?)', hash, personId, now);
+    this.run('INSERT INTO session (hash, person_id, last_seen_at) VALUES (?, ?, ?)', hash, personId, now);
   }
 
   /** `renewed` is true at most once a day, so not every request writes to the database. */
@@ -165,7 +171,10 @@ export class Store {
 
   addHome({ name, type }: HomeDetails, ownerId: string): string {
     const id = randomUUID();
-    this.run('INSERT INTO home VALUES (?, ?, ?, ?)', id, name.trim(), type, Date.now());
+    this.run(
+      'INSERT INTO home (id, name, type, created_at) VALUES (?, ?, ?, ?)',
+      id, name.trim(), type, Date.now()
+    );
     this.addMember(id, ownerId, 'owner');
     return id;
   }
@@ -193,7 +202,10 @@ export class Store {
   }
 
   addMember(homeId: string, personId: string, role: Role): void {
-    this.run('INSERT INTO membership VALUES (?, ?, ?, ?)', homeId, personId, role, Date.now());
+    this.run(
+      'INSERT INTO membership (home_id, person_id, role, joined_at) VALUES (?, ?, ?, ?)',
+      homeId, personId, role, Date.now()
+    );
   }
 
   role(homeId: string, personId: string): Role | undefined {
@@ -244,7 +256,8 @@ export class Store {
   addOwnTask(homeId: string, { title, description, months }: TaskDetails): void {
     const now = Date.now();
     this.run(
-      'INSERT INTO own_task VALUES (?, ?, ?, ?, ?, ?, ?)',
+      `INSERT INTO own_task (id, home_id, title, description, months, months_set_at, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
       randomUUID(), homeId, title.trim(), description.trim(), toJson(months), now, now
     );
   }
@@ -272,7 +285,7 @@ export class Store {
   }
 
   hideTask(homeId: string, id: string): void {
-    this.run('INSERT INTO hidden_task VALUES (?, ?) ON CONFLICT DO NOTHING', homeId, id);
+    this.run('INSERT INTO hidden_task (home_id, task_id) VALUES (?, ?) ON CONFLICT DO NOTHING', homeId, id);
   }
 
   showTask(homeId: string, id: string): void {
@@ -294,7 +307,8 @@ export class Store {
   /** When two people tick off the same task, the first one is remembered. */
   complete(homeId: string, task: string, { year, month }: YearMonth, status: CompletionStatus, personId: string): void {
     this.run(
-      `INSERT INTO completion VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE
+      `INSERT INTO completion (home_id, task_id, year, month, status, person_id, completed_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE
        SET status = excluded.status, person_id = excluded.person_id, completed_at = excluded.completed_at
        WHERE status <> excluded.status`,
       homeId, task, year, month, status, personId, Date.now()
@@ -336,14 +350,16 @@ export class Store {
     for (const { id, title, description, months, monthsSetAt } of ownTasks) {
       newIds.set(id, randomUUID());
       this.run(
-        'INSERT INTO own_task VALUES (?, ?, ?, ?, ?, ?, ?)',
+        `INSERT INTO own_task (id, home_id, title, description, months, months_set_at, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
         newIds.get(id)!, homeId, title, description, toJson(months), monthsSetAt, monthsSetAt
       );
     }
     for (const id of hiddenTasks) this.hideTask(homeId, id);
     for (const { task, year, month, status, completedAt } of completions) {
       this.run(
-        'INSERT INTO completion VALUES (?, ?, ?, ?, ?, NULL, ?) ON CONFLICT DO NOTHING',
+        `INSERT INTO completion (home_id, task_id, year, month, status, person_id, completed_at)
+         VALUES (?, ?, ?, ?, ?, NULL, ?) ON CONFLICT DO NOTHING`,
         homeId, newIds.get(task) ?? task, year, month, status, completedAt
       );
     }
@@ -355,7 +371,10 @@ export class Store {
   addInvitation(hash: string, homeId: string | null, createdBy: string | null): number {
     const now = Date.now();
     this.run('DELETE FROM invitation WHERE expires_at <= ?', now);
-    this.run('INSERT INTO invitation VALUES (?, ?, ?, ?)', hash, homeId, createdBy, now + INVITATION_LIFETIME);
+    this.run(
+      'INSERT INTO invitation (hash, home_id, created_by, expires_at) VALUES (?, ?, ?, ?)',
+      hash, homeId, createdBy, now + INVITATION_LIFETIME
+    );
     return now + INVITATION_LIFETIME;
   }
 
