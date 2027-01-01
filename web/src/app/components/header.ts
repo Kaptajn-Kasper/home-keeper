@@ -9,7 +9,7 @@ import { SessionService } from '../services/session.service';
   imports: [TranslateModule],
   template: `
     <div class="top-row">
-      <img src="assets/brand/icon-primary-dark.svg" alt="Kaptajn Kasper" class="logo" />
+      <img src="icon.svg" alt="Boligkalender" class="logo" />
       <div class="buttons">
         @if (session.screen() === 'home') {
           <button type="button" class="button" (click)="session.accountOpen.set(true)">
