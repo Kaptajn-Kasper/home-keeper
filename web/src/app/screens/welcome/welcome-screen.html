@@ -1,12 +1,22 @@
 <main class="screen">
   <app-header />
   <h1 class="title">{{ 'WELCOME.TITLE' | translate }}</h1>
-  <p>{{ 'WELCOME.TAGLINE' | translate }}</p>
+  <p>{{ 'APP.ABOUT' | translate }}</p>
 
   <button type="button" class="button button--primary button--wide" [disabled]="action.busy()" (click)="signIn()">
     {{ 'WELCOME.SIGN_IN' | translate }}
   </button>
-  <app-problem [code]="action.problem()" />
+  <app-problem [code]="passkeyProblem() ? null : action.problem()" />
+  <div role="alert">
+    @if (passkeyProblem(); as problem) {
+      <div class="notice">
+        <p>{{ (problem === 'passkey-cancelled' ? 'WELCOME.NO_PASSKEY' : 'ERROR.' + problem) | translate }}</p>
+        @if (!recovering()) {
+          <button type="button" class="button" (click)="startRecovery()">{{ 'WELCOME.RECOVER' | translate }}</button>
+        }
+      </div>
+    }
+  </div>
   <p class="hint">{{ 'WELCOME.INVITATION_ONLY' | translate }}</p>
 
   @if (recovering()) {
@@ -17,7 +27,7 @@
       </label>
       <button type="submit" class="button" [disabled]="action.busy()">{{ 'WELCOME.USE_CODE' | translate }}</button>
     </form>
-  } @else {
-    <button type="button" class="link" (click)="recovering.set(true)">{{ 'WELCOME.LOST' | translate }}</button>
+  } @else if (!passkeyProblem()) {
+    <button type="button" class="link" (click)="startRecovery()">{{ 'WELCOME.LOST' | translate }}</button>
   }
 </main>

@@ -4,7 +4,7 @@ test('starts a home, signs out and in again', async ({ phone }) => {
   const page = await phone();
   const codes = await signUp(page, newHomeLink(), 'Anna', 'Skovvej 1');
   expect(codes).toHaveLength(8);
-  await expect(page.getByRole('heading', { name: 'Skovvej 1' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Skovvej 1' })).toBeFocused();
   expect(new URL(page.url()).hash).toBe('');
 
   await page.reload();
@@ -23,6 +23,8 @@ test('shares a home, and removes a person from it', async ({ phone }) => {
   await bo.goto(link);
   await expect(bo.getByRole('heading', { name: 'Bliv en del af Fælles 2' })).toBeVisible();
   await expect(bo.getByText('Anna har inviteret dig.')).toBeVisible();
+  await expect(bo.getByText('En færdig kalender over boligens vedligehold')).toBeVisible();
+  await expect(bo.getByText('tidligere hjem')).toHaveCount(0); // Only for a new home
   await signUp(bo, link, 'Bo');
   await click(bo, 'Hjemmet');
   await expect(bo.getByRole('listitem').filter({ hasText: 'Anna' })).toContainText('Ejer');
@@ -60,10 +62,10 @@ test('gets back in with a recovery code and a new passkey', async ({ phone }) =>
   const [code] = await signUp(old, newHomeLink(), 'Eva', 'Byen 3');
 
   await page.goto('/');
-  await click(page, 'Mistet din adgangsnøgle?');
+  await click(page, 'Ny enhed eller mistet adgangsnøgle? Brug en kode');
   await page.getByLabel('Gendannelseskode').fill(code!.toLowerCase());
   await click(page, 'Brug koden');
-  await expect(page.getByText('Har du mistet din adgangsnøgle?')).toBeVisible();
+  await expect(page.getByText('Tilføj en adgangsnøgle på denne enhed')).toBeVisible();
   await click(page, 'Tilføj adgangsnøgle');
   await page.getByRole('button', { name: 'Fjern' }).first().click(); // The old one
   await expect(page.getByRole('button', { name: 'Fjern' })).toHaveCount(0);
@@ -75,11 +77,38 @@ test('gets back in with a recovery code and a new passkey', async ({ phone }) =>
   await expect(page.getByRole('heading', { name: 'Byen 3' })).toBeVisible();
 });
 
+test('suggests a code when there is no passkey on the device', async ({ phone }) => {
+  const [old, page] = [await phone(), await phone()];
+  const [code] = await signUp(old, newHomeLink(), 'Eva', 'Byen 3');
+
+  await page.goto('/');
+  await expect(page.getByText('En færdig kalender over boligens vedligehold')).toBeVisible();
+  await click(page, 'Log ind'); // The new device has no passkey to offer
+  await expect(page.getByRole('alert').filter({ hasText: 'Er det en ny enhed?' })).toBeVisible();
+  await click(page, 'Brug en kode');
+  await expect(page.getByLabel('Gendannelseskode')).toBeFocused();
+  await page.getByLabel('Gendannelseskode').fill('forkert');
+  await click(page, 'Brug koden');
+  await expect(page.getByRole('alert').filter({ hasText: 'Koden er forkert' })).toBeVisible();
+  await page.getByLabel('Gendannelseskode').fill(code!);
+  await click(page, 'Brug koden');
+
+  // The old passkey is kept, so both devices can sign in
+  await click(page, 'Tilføj adgangsnøgle');
+  await expect(page.getByRole('button', { name: 'Fjern' })).toHaveCount(2);
+  await expect(page.getByText('Tilføj en adgangsnøgle på denne enhed')).toHaveCount(0);
+  await click(page, 'Log ud');
+  await click(page, 'Log ind');
+  await expect(page.getByRole('heading', { name: 'Byen 3' })).toBeVisible();
+  await old.reload();
+  await expect(old.getByRole('heading', { name: 'Byen 3' })).toBeVisible();
+});
+
 test('signs out on other devices', async ({ phone }) => {
   const [lost, page] = [await phone(), await phone()];
   const [code] = await signUp(lost, newHomeLink(), 'Eva', 'Byen 3');
   await page.goto('/');
-  await click(page, 'Mistet din adgangsnøgle?');
+  await click(page, 'Ny enhed eller mistet adgangsnøgle? Brug en kode');
   await page.getByLabel('Gendannelseskode').fill(code!);
   await click(page, 'Brug koden');
 

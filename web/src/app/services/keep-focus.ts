@@ -23,15 +23,16 @@ export function keepFocus(busy: Signal<boolean>): void {
       () => focused,
       ...[row, ...rows.slice(at + 1), ...rows.slice(0, at).reverse()]
         .map((r) => () => r.querySelector<HTMLElement>(control)),
-      () => host.querySelector<HTMLElement>('button'),
     ];
   });
 
   afterRenderEffect(() => {
     if (busy()) return;
-    for (const place of places) {
+    if (places.length === 0) return;
+    const anywhere = host.querySelectorAll<HTMLElement>('summary, button');
+    for (const control of [...places.map((place) => place()), ...anywhere]) {
       if (host.contains(document.activeElement)) break;
-      place()?.focus(); // Does nothing for what is gone, hidden or disabled
+      control?.focus(); // Does nothing for what is gone, hidden or disabled
     }
     places = [];
   });

@@ -3,14 +3,16 @@
     "RETRY": "Try again",
     "LOADING": "Loading …",
     "SAVE": "Save",
-    "COPIED": "Copied"
+    "COPIED": "Copied",
+    "ABOUT": "A ready-made calendar of home maintenance: see what to do this month, and who has done it. You can add and remove tasks."
   },
   "WELCOME": {
     "TITLE": "Take care of your home",
-    "TAGLINE": "Keep track of the year's tasks in and around your home.",
     "SIGN_IN": "Sign in",
     "INVITATION_ONLY": "New here? You need an invitation link.",
-    "LOST": "Lost your passkey?",
+    "NO_PASSKEY": "No passkey was used. Is this a new device? Then sign in with one of your codes.",
+    "RECOVER": "Use a code",
+    "LOST": "New device or lost passkey? Use a code",
     "CODE": "Recovery code",
     "USE_CODE": "Use the code"
   },
@@ -18,19 +20,21 @@
     "JOIN": "Join {{home}}",
     "FROM": "{{name}} has invited you.",
     "NEW_HOME": "Set up your home",
-    "ABOUT_PASSKEYS": "You sign in with a passkey: your fingerprint, your face or your device's code. There is no password to remember.",
-    "SIGN_UP": "Create a passkey",
+    "ABOUT_SIGN_IN": "When you continue, your device asks for your fingerprint, face or code. That is how you sign in, without email or password.",
+    "CREATE": "Create the home",
+    "ACCEPT": "Join",
     "ACCEPT_AS": "Continue as {{name}}",
     "HAVE_ACCOUNT": "I already have an account",
     "NOT_NOW": "Not now",
-    "FILE": "Do you have a file from an earlier home? (optional)",
+    "FILE": "Do you have a file from an earlier home?",
     "FILE_OPENED": "The file is ready: {{own}} own tasks, and {{done}} done or skipped."
   },
   "CODES": {
     "TITLE": "Save your codes",
-    "EXPLANATION": "If you lose your passkey, you can sign in with one of these codes. Each works once. They are only shown now.",
+    "EXPLANATION": "If you get a new phone or lose your passkey, you can sign in with a code. Save them in your notes, for example.",
+    "HINT": "Each works once, and they are only shown now. You can make new ones under your name.",
     "COPY": "Copy the codes",
-    "SAVED": "I have saved them"
+    "CONTINUE": "Continue"
   },
   "HOME": {
     "CHOOSE": "Choose a home",
@@ -72,7 +76,7 @@
     "BACK": "Back",
     "NAME": "Your name",
     "PASSKEYS": "Passkeys",
-    "RECOVERED": "Lost your passkey? Add a new one now, and then remove the old one.",
+    "RECOVERED": "Add a passkey on this device, so you don't need a code next time. Only remove an old one if you have lost it.",
     "PASSKEY_DATES": "Created {{created}}, used {{used}}",
     "ADD_PASSKEY": "Add a passkey",
     "REMOVE": "Remove",
@@ -110,15 +114,20 @@
     "SWITCH_LABEL": "Language: English. Switch to Danish"
   },
   "TASKS": {
-    "LATE": "Not done yet",
+    "LATE": "Not done yet ({{n}})",
     "OPEN": "In {{month}}",
     "COMPLETED": "Done",
+    "COMPLETED_OR_SKIPPED": "Done or skipped",
     "NOTHING": "There is nothing more to do in {{month}}.",
+    "NEXT_NONE": "There is nothing to do in {{month}} either.",
+    "NEXT_ONE": "There is 1 task in {{month}}.",
+    "NEXT_MANY": "There are {{n}} tasks in {{month}}.",
     "NONE_IN_MONTH": "No tasks.",
     "FROM_MONTH": "From {{month}}",
     "DONE_BY": "Done by {{name}}",
     "DONE": "Done",
     "SKIPPED": "Skipped",
+    "SKIPPED_BY": "Skipped by {{name}}",
     "LAST_DONE": "Last done in {{month}}.",
     "SKIP": "Skip",
     "UNDO": "Undo",

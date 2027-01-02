@@ -38,9 +38,13 @@ export function occurrencesIn({ tasks, completions }: Tasks, when: YearMonth): O
     }));
 }
 
+/** For how many months after its own a task that wasn't done stays in sight. */
+const LATE_MONTHS = 5;
+
 /**
- * What to look at now. A task that wasn't done stays as `late` until it is done or skipped, or
- * its next month comes. What was late and is done this month stays in sight, so it can be undone.
+ * What to look at now. A task that wasn't done stays as `late` until it is done or skipped, its
+ * next month comes, or `LATE_MONTHS` have passed. What was late and is done this month stays in
+ * sight, so it can be undone.
  */
 export function currentTasks(all: Tasks): Record<'late' | 'open' | 'completed', Occurrence[]> {
   const { now } = all;
@@ -55,7 +59,9 @@ export function currentTasks(all: Tasks): Record<'late' | 'open' | 'completed', 
     }
   }
   return {
-    late: earlier.filter((o) => !o.completion && compareMonths(o, o.task.from) >= 0),
+    late: earlier.filter(
+      (o) => !o.completion && compareMonths(o, o.task.from) >= 0 && compareMonths(now, o) <= LATE_MONTHS
+    ),
     open: thisMonth.filter((o) => !o.completion),
     completed: [...thisMonth, ...earlier].filter(
       ({ completion, ...when }) =>

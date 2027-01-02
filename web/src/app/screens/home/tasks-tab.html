@@ -3,28 +3,34 @@
 @if (current(); as current) {
   @if (show() === 'now') {
     <div class="columns">
-      @if (current.late.length > 0) {
-        <section class="panel">
-          <h2>{{ 'TASKS.LATE' | translate }}</h2>
-          @for (o of current.late; track o.task.id) { <app-task-row [occurrence]="o" [showMonth]="true" /> }
-        </section>
-      }
       <section class="panel">
         <h2>{{ 'TASKS.OPEN' | translate: { month: current.month | month } }}</h2>
         @for (o of current.open; track o.task.id) {
           <app-task-row [occurrence]="o" />
         } @empty {
-          <p>{{ 'TASKS.NOTHING' | translate: { month: current.month | month } }}</p>
+          <p>
+            {{ 'TASKS.NOTHING' | translate: { month: current.month | month } }}
+            {{ 'TASKS.NEXT_' + (next().n === 0 ? 'NONE' : next().n === 1 ? 'ONE' : 'MANY') | translate: {
+              month: next().month | month, n: next().n
+            } }}
+          </p>
         }
       </section>
+      @if (current.late.length > 0) {
+        <details #late class="panel">
+          <summary><h2>{{ 'TASKS.LATE' | translate: { n: current.late.length } }}</h2></summary>
+          @for (o of current.late; track o.task.id) { <app-task-row [occurrence]="o" [showMonth]="true" /> }
+        </details>
+      }
       @if (current.completed.length > 0) {
         <section class="panel">
-          <h2>{{ 'TASKS.COMPLETED' | translate }}</h2>
+          <h2>{{ (anySkipped() ? 'TASKS.COMPLETED_OR_SKIPPED' : 'TASKS.COMPLETED') | translate }}</h2>
           @for (o of current.completed; track o.task.id) { <app-task-row [occurrence]="o" /> }
         </section>
       }
+      <ng-container [ngTemplateOutlet]="add" />
+      <ng-container [ngTemplateOutlet]="hiddenTasks" />
     </div>
-    <ng-container [ngTemplateOutlet]="add" />
   } @else {
     <ng-container [ngTemplateOutlet]="add" />
     <div class="columns">
@@ -39,24 +45,7 @@
         </section>
       }
     </div>
-  }
-
-  @if (show() === 'year' && hidden().length > 0) {
-    <details class="panel narrow">
-      <summary>{{ 'TASKS.HIDDEN' | translate: { n: hidden().length } }}</summary>
-      <ul>
-        @for (task of hidden(); track task.id) {
-          <li>
-            <span class="name">{{ task.title }}</span>
-            <button
-              type="button" class="link" [disabled]="service.action.busy()" (click)="service.setHidden(task, false)"
-            >
-              {{ 'TASKS.SHOW' | translate }}
-            </button>
-          </li>
-        }
-      </ul>
-    </details>
+    <ng-container [ngTemplateOutlet]="hiddenTasks" />
   }
 } @else if (!service.action.problem()) {
   <p role="status">{{ 'APP.LOADING' | translate }}</p>
@@ -72,5 +61,25 @@
     <button #addButton type="button" class="button add" (click)="adding.set(true)">
       {{ 'TASKS.ADD' | translate }}
     </button>
+  }
+</ng-template>
+
+<ng-template #hiddenTasks>
+  @if (hidden().length > 0) {
+    <details class="panel narrow">
+      <summary>{{ 'TASKS.HIDDEN' | translate: { n: hidden().length } }}</summary>
+      <ul>
+        @for (task of hidden(); track task.id) {
+          <li>
+            <span class="name">{{ task.title }}</span>
+            <button
+              type="button" class="link" [disabled]="service.action.busy()" (click)="service.setHidden(task, false)"
+            >
+              {{ 'TASKS.SHOW' | translate }}
+            </button>
+          </li>
+        }
+      </ul>
+    </details>
   }
 </ng-template>

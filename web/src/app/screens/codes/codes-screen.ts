@@ -16,11 +16,12 @@ import { ShareService } from '../../services/share.service';
       <ul class="panel">
         @for (code of session.recoveryCodes(); track code) { <li>{{ code }}</li> }
       </ul>
-      <button type="button" class="button button--wide" (click)="copy()">
+      <p class="hint">{{ 'CODES.HINT' | translate }}</p>
+      <button type="button" class="button button--primary button--wide" (click)="copy()">
         {{ (copied() ? 'APP.COPIED' : 'CODES.COPY') | translate }}
       </button>
-      <button type="button" class="button button--primary button--wide" (click)="session.recoveryCodes.set([])">
-        {{ 'CODES.SAVED' | translate }}
+      <button type="button" class="button button--wide" (click)="session.recoveryCodes.set([])">
+        {{ 'CODES.CONTINUE' | translate }}
       </button>
     </main>
   `,

@@ -47,6 +47,11 @@
   line-height: var(--kk-text-headline-line-height);
   font-weight: var(--kk-text-headline-weight);
   overflow-wrap: anywhere;
+
+  // On a new screen it has focus, but there is nothing to press
+  &:focus {
+    outline: none;
+  }
 }
 
 .stack {
@@ -65,7 +70,7 @@
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 
     > details {
-      margin-top: calc(-1 * var(--kk-space-2)); // Level with the headings beside it
+      margin-top: calc(-1 * var(--kk-space-3)); // Level with the headings beside it
     }
   }
 }
@@ -178,6 +183,12 @@
   color: var(--kk-color-error);
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--kk-space-6);
+}
+
 // ── Tabs ────────────────────────────────────────────────────
 
 .tabs {
@@ -223,8 +234,12 @@
   }
 
   > summary {
-    padding-top: var(--kk-space-2);
-    cursor: pointer;
+    padding-top: var(--kk-space-3);
+
+    > h2 {
+      margin: 0;
+      font: inherit;
+    }
   }
 
   > p {
@@ -299,15 +314,54 @@ ul.panel {
 .add {
   min-height: 48px;
 
-  // Beside the tabs when it comes right after them
+  // Beside the tabs
   @media (min-width: 720px) {
-    align-self: flex-start;
-
-    app-problem:not(:has(.problem)) + & {
-      align-self: flex-end;
-      margin-top: calc(-48px - var(--kk-space-4));
-    }
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + var(--kk-space-8));
   }
+}
+
+app-tasks-tab {
+  position: relative;
+}
+
+@media (min-width: 720px) {
+  app-people-tab,
+  app-tasks-tab {
+    margin-top: var(--kk-space-4);
+  }
+}
+
+// ── What can be unfolded ────────────────────────────────────
+
+summary {
+  position: relative;
+  padding-right: var(--kk-space-8);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // An arrow, drawn with borders: the Content Security Policy blocks data: images
+  &::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border: solid var(--kk-color-on-surface-variant);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+}
+
+details[open] > summary::after {
+  top: 22px;
+  transform: rotate(225deg);
 }
 
 // ── Forms and messages ──────────────────────────────────────
@@ -368,8 +422,20 @@ form > .button--wide {
   color: var(--kk-color-on-error-container);
 }
 
+.notice {
+  padding: var(--kk-space-4);
+  border-radius: var(--kk-radius-md);
+  background: var(--kk-color-surface-container);
+
+  .button {
+    margin-top: var(--kk-space-2);
+  }
+}
+
 // An empty message takes no room
-app-problem:not(:has(.problem)) {
+app-problem:not(:has(.problem)),
+[role='alert']:empty,
+[role='status']:empty {
   position: absolute;
 }
 
