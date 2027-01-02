@@ -78,7 +78,8 @@ and prod each have their own container, volume and data.
 - Tasks repeat every year. **Each chosen month is a separate time to do the task**: with
   April and October chosen, it has to be ticked off twice a year.
 - A task that isn't done stays visible as "not done yet" until it is ticked off, skipped, or
-  its next month comes. A new home starts clean, without tasks from earlier months.
+  its next month comes, but for 5 months at most: a task from March is gone in September. By
+  then it is usually too late in the year. A new home starts clean, without tasks from earlier months.
 - "Now" has this month first, then what is not done yet, folded when it is more than 3 tasks.
 - The year view shows this month and the next 11. A task can be ticked off early there.
 - An own task expects nothing from months before it was added. The same goes for a task whose

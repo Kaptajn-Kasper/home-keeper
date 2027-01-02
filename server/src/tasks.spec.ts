@@ -100,7 +100,7 @@ describe('what to do now', () => {
     });
   });
 
-  it('keeps what was not done, until it is done, skipped or its next month comes', async () => {
+  it('keeps what was not done, until it is done or skipped', async () => {
     await complete('clean-vents/2027/3');
     await comeBack('2027-04-10T12:00:00Z');
     expect(current(await load()).late).toEqual(['test-rcd 3', 'service-lawnmower 3', 'clean-washing-machine 3']);
@@ -109,12 +109,49 @@ describe('what to do now', () => {
     expect(after.late).toEqual(['test-rcd 3', 'clean-washing-machine 3']);
     expect(after.completed).toEqual(['service-lawnmower']); // In sight for the rest of the month
 
-    await comeBack('2027-09-10T12:00:00Z');
-    const september = current(await load());
-    expect(september.late).toContain('test-rcd 3'); // Next is in October
-    expect(september.late).not.toContain('clean-washing-machine 3');
-    expect(september.open).toContain('clean-washing-machine');
-    expect(september.completed).toEqual([]);
+    await comeBack('2027-05-10T12:00:00Z');
+    expect(current(await load()).completed).toEqual([]);
+  });
+
+  it('drops what was not done when its next month comes', async () => {
+    const task = await addTask('Rens dammen', [3, 5]);
+    await comeBack('2027-04-30T12:00:00Z');
+    expect(current(await load()).late).toContain(`${task.id} 3`);
+    await comeBack('2027-05-01T12:00:00Z');
+    const may = current(await load());
+    expect(may.late).not.toContain(`${task.id} 3`);
+    expect(may.open).toContain(task.id);
+  });
+
+  it('drops what was not done after 5 months, without forgetting anything', async () => {
+    await complete('clean-vents/2027/3');
+    await comeBack('2027-08-31T12:00:00Z');
+    expect(current(await load()).late).toEqual(
+      expect.arrayContaining(['test-rcd 3', 'service-lawnmower 3', 'clean-washing-machine 3'])
+    );
+    await comeBack('2027-09-01T12:00:00Z');
+    const september = await load();
+    expect(current(september).late.filter((l) => l.endsWith(' 3'))).toEqual([]);
+    expect(current(september).late).toContain('check-roof 4');
+    expect(september.tasks.map((t) => t.id)).toContain('test-rcd');
+    expect(september.completions.map((c) => c.task)).toEqual(['clean-vents']);
+  });
+
+  it('keeps a late task that is done in its last month in sight, and can undo it', async () => {
+    await comeBack('2027-08-10T12:00:00Z');
+    const done = current(await complete('service-lawnmower/2027/3'));
+    expect(done.late).not.toContain('service-lawnmower 3');
+    expect(done.completed).toEqual(['service-lawnmower']);
+    const undone = current(await anna.ask('DELETE', `${home}/completions/service-lawnmower/2027/3`));
+    expect(undone.late).toContain('service-lawnmower 3');
+    expect(undone.completed).toEqual([]);
+  });
+
+  it('counts the 5 months across New Year', async () => {
+    await comeBack('2028-03-10T12:00:00Z');
+    expect(current(await load()).late).toContain('bleed-radiators 10');
+    await comeBack('2028-04-10T12:00:00Z');
+    expect(current(await load()).late).not.toContain('bleed-radiators 10');
   });
 
   it('goes across New Year', async () => {
