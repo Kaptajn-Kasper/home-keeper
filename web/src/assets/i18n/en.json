@@ -30,9 +30,10 @@
   },
   "CODES": {
     "TITLE": "Save your codes",
-    "EXPLANATION": "If you lose your passkey, you can sign in with one of these codes. Each works once. They are only shown now.",
+    "EXPLANATION": "If you get a new phone or lose your passkey, you can sign in with a code. Save them in your notes, for example.",
+    "HINT": "Each works once, and they are only shown now. You can make new ones under your name.",
     "COPY": "Copy the codes",
-    "SAVED": "I have saved them"
+    "CONTINUE": "Continue"
   },
   "HOME": {
     "CHOOSE": "Choose a home",

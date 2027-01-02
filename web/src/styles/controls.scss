@@ -47,6 +47,11 @@
   line-height: var(--kk-text-headline-line-height);
   font-weight: var(--kk-text-headline-weight);
   overflow-wrap: anywhere;
+
+  // On a new screen it has focus, but there is nothing to press
+  &:focus {
+    outline: none;
+  }
 }
 
 .stack {

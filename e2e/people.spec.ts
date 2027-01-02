@@ -4,7 +4,7 @@ test('starts a home, signs out and in again', async ({ phone }) => {
   const page = await phone();
   const codes = await signUp(page, newHomeLink(), 'Anna', 'Skovvej 1');
   expect(codes).toHaveLength(8);
-  await expect(page.getByRole('heading', { name: 'Skovvej 1' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Skovvej 1' })).toBeFocused();
   expect(new URL(page.url()).hash).toBe('');
 
   await page.reload();

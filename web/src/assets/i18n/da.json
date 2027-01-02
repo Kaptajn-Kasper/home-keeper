@@ -30,9 +30,10 @@
   },
   "CODES": {
     "TITLE": "Gem dine koder",
-    "EXPLANATION": "Mister du din adgangsnøgle, kan du logge ind med en af disse koder. Hver kode virker én gang. De vises kun nu.",
+    "EXPLANATION": "Får du en ny telefon, eller mister du din adgangsnøgle, kan du logge ind med en kode. Gem dem for eksempel i dine noter.",
+    "HINT": "Hver kode virker én gang, og de vises kun nu. Du kan lave nye under dit navn.",
     "COPY": "Kopiér koderne",
-    "SAVED": "Jeg har gemt dem"
+    "CONTINUE": "Videre"
   },
   "HOME": {
     "CHOOSE": "Vælg hjem",

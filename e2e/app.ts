@@ -68,7 +68,7 @@ export async function signUp(page: Page, link: string, name: string, home?: stri
   await click(page, home ? 'Opret hjemmet' : 'Vær med');
   await expect(page.getByRole('heading', { name: 'Gem dine koder' })).toBeVisible();
   const codes = await page.getByRole('listitem').allInnerTexts();
-  await click(page, 'Jeg har gemt dem');
+  await click(page, 'Videre');
   return codes;
 }
 

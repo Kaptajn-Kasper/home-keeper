@@ -30,7 +30,7 @@ test('saves a home to a file, and starts a new one from it', async ({ phone }) =
   await expect(eva.getByText('Filen er klar: 0 egne opgaver og 1 klarede')).toBeVisible();
   await expect(eva.getByLabel('Hjemmets navn')).toHaveValue('Skovvej 1');
   await click(eva, 'Opret hjemmet');
-  await click(eva, 'Jeg har gemt dem');
+  await click(eva, 'Videre');
   await expect(eva.getByRole('heading', { name: 'Skovvej 1' })).toBeVisible();
   await click(eva, 'Året');
   await expect(gutters(eva)).toBeChecked();
