@@ -28,7 +28,7 @@ container. Built and deployed by the shared pipeline in the
 ## Conventions
 
 - Neutral look, like meal-planner: colours only through the `--kk-color-*` role tokens, so dark mode (follows the system) and a new theme in the brand package work. CI checks this. Use them in the pairs listed in brand-identity's `check-contrast.mjs`. No shadows.
-- Colours, type, spacing and font come from [brand-identity](https://github.com/Kaptajn-Kasper/brand-identity); don't copy them here. Upgrade by hand: change the release URL in `web/package.json` and run `npm install`.
+- Colours, type, spacing and font come from [brand-identity](https://github.com/Kaptajn-Kasper/brand-identity); don't copy them here. Upgrade by hand: `npm uninstall @kaptajn-kasper/brand -w web`, then `npm install <newer release URL> -w web`. Without the first, npm keeps the old version.
 - Development runs the server's TypeScript directly in Node: import with `.ts`, and no enums or parameter properties.
 - `npm run build` bundles the server to one file; the image has no `node_modules`.
 - A migration must leave the database usable by the previous version of the app.
