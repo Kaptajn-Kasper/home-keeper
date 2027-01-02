@@ -79,3 +79,59 @@ test('follows the type of home', async ({ phone }) => {
   await expect(page.getByLabel('Rens altanens afløb')).toHaveCount(2);
   await expect(page.getByLabel('Rens tagrenderne')).toHaveCount(0);
 });
+
+test('folds many late tasks, and stays unfolded while they are ticked off', async ({ phone }) => {
+  const page = await phone();
+  const now = new Date();
+  const month = now.getMonth() || 12; // The one before this, as they count from 0
+  const titles = ['Et', 'To', 'Tre', 'Fire', 'Fem'];
+  const contents = {
+    startedAt: now.getTime(), hiddenTasks: [], completions: [],
+    ownTasks: titles.map((title) => ({
+      id: title, title, description: '', months: [month], monthsSetAt: now.getTime() - 100 * 24 * 60 * 60 * 1000,
+    })),
+  };
+  const file = { format: 'home-keeper', version: 1, home: { name: 'Skovvej 1', type: 'house' }, contents };
+  await page.goto(newHomeLink());
+  await page.getByLabel('Dit navn').fill('Anna');
+  await page.getByText('Har du en fil fra et tidligere hjem?').click();
+  await page.getByLabel('Har du en fil fra et tidligere hjem?').setInputFiles({
+    name: 'hjem.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)),
+  });
+  await expect(page.getByLabel('Hjemmets navn')).toHaveValue('Skovvej 1');
+  await click(page, 'Opret hjemmet');
+  await click(page, 'Videre');
+
+  const late = (n: number) => page.getByRole('heading', { name: `Mangler stadig (${n})` });
+  await expect(late(5)).toBeVisible();
+  await expect(page.getByLabel('Et', { exact: true })).toBeHidden();
+  await late(5).click();
+  for (const [i, title] of titles.entries()) {
+    await page.getByRole('checkbox', { name: title, exact: true }).press('Space');
+    await expect(section(page, 'Klaret').getByRole('checkbox', { name: title, exact: true })).toBeChecked();
+    if (i === 4) break;
+    await expect(late(4 - i)).toBeVisible();
+    await expect(page.getByRole('checkbox', { name: titles[i + 1], exact: true })).toBeFocused();
+  }
+  await expect(page.getByRole('heading', { name: /^Mangler stadig/ })).toHaveCount(0);
+  await expect(page.locator(':focus')).toBeInViewport();
+
+  // One that is undone comes back
+  await page.getByRole('checkbox', { name: 'To', exact: true }).press('Space');
+  await expect(late(1)).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: 'To', exact: true })).not.toBeChecked();
+});
+
+test('shows a hidden task again from this month', async ({ phone }) => {
+  const page = await phone();
+  await signUp(page, newHomeLink(), 'Anna', 'Skovvej 1');
+  const row = section(page, /^I /).getByRole('checkbox').first();
+  const title = (await row.getAttribute('aria-label'))!;
+  await page.getByText(title, { exact: true }).click();
+  await click(page, 'Ikke relevant hos os');
+  await expect(page.getByLabel(title, { exact: true })).toHaveCount(0);
+  await page.getByText('Skjulte opgaver (1)').click();
+  await click(page, 'Vis igen');
+  await expect(page.getByLabel(title, { exact: true })).toBeVisible();
+  await expect(page.getByText('Skjulte opgaver')).toHaveCount(0);
+});

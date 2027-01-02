@@ -9,7 +9,9 @@
   <summary #summary>
     <span class="title-text" [class.completed]="completion">{{ task.title }}</span>
     @if (completion?.status === 'skipped') {
-      <small>{{ 'TASKS.SKIPPED' | translate }}</small>
+      <small>
+        {{ completion?.by ? ('TASKS.SKIPPED_BY' | translate: { name: completion?.by }) : ('TASKS.SKIPPED' | translate) }}
+      </small>
     } @else if (completion) {
       <small>
         {{ completion.by ? ('TASKS.DONE_BY' | translate: { name: completion.by }) : ('TASKS.DONE' | translate) }}

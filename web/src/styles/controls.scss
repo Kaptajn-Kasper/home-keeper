@@ -235,6 +235,11 @@
 
   > summary {
     padding-top: var(--kk-space-3);
+
+    > h2 {
+      margin: 0;
+      font: inherit;
+    }
   }
 
   > p {
@@ -309,14 +314,22 @@ ul.panel {
 .add {
   min-height: 48px;
 
-  // Beside the tabs when it comes right after them
+  // Beside the tabs
   @media (min-width: 720px) {
-    align-self: flex-start;
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + var(--kk-space-8));
+  }
+}
 
-    app-problem:not(:has(.problem)) + & {
-      align-self: flex-end;
-      margin-top: calc(-48px - var(--kk-space-4));
-    }
+app-tasks-tab {
+  position: relative;
+}
+
+@media (min-width: 720px) {
+  app-people-tab,
+  app-tasks-tab {
+    margin-top: var(--kk-space-4);
   }
 }
 
