@@ -8,10 +8,11 @@
   },
   "WELCOME": {
     "TITLE": "Pas på dit hjem",
-    "TAGLINE": "Få styr på årets opgaver i og omkring boligen.",
     "SIGN_IN": "Log ind",
     "INVITATION_ONLY": "Er du ny? Så skal du bruge et invitationslink.",
-    "LOST": "Mistet din adgangsnøgle?",
+    "NO_PASSKEY": "Der blev ikke brugt en adgangsnøgle. Er det en ny enhed? Så log ind med en af dine koder.",
+    "RECOVER": "Brug en kode",
+    "LOST": "Ny enhed eller mistet adgangsnøgle? Brug en kode",
     "CODE": "Gendannelseskode",
     "USE_CODE": "Brug koden"
   },
@@ -75,7 +76,7 @@
     "BACK": "Tilbage",
     "NAME": "Dit navn",
     "PASSKEYS": "Adgangsnøgler",
-    "RECOVERED": "Har du mistet din adgangsnøgle? Tilføj en ny nu, og fjern den gamle bagefter.",
+    "RECOVERED": "Tilføj en adgangsnøgle på denne enhed, så du ikke skal bruge en kode næste gang. Fjern kun en gammel, hvis du har mistet den.",
     "PASSKEY_DATES": "Oprettet {{created}}, brugt {{used}}",
     "ADD_PASSKEY": "Tilføj adgangsnøgle",
     "REMOVE": "Fjern",

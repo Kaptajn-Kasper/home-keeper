@@ -422,8 +422,20 @@ form > .button--wide {
   color: var(--kk-color-on-error-container);
 }
 
+.notice {
+  padding: var(--kk-space-4);
+  border-radius: var(--kk-radius-md);
+  background: var(--kk-color-surface-container);
+
+  .button {
+    margin-top: var(--kk-space-2);
+  }
+}
+
 // An empty message takes no room
-app-problem:not(:has(.problem)) {
+app-problem:not(:has(.problem)),
+[role='alert']:empty,
+[role='status']:empty {
   position: absolute;
 }
 

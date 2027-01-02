@@ -8,10 +8,11 @@
   },
   "WELCOME": {
     "TITLE": "Take care of your home",
-    "TAGLINE": "Keep track of the year's tasks in and around your home.",
     "SIGN_IN": "Sign in",
     "INVITATION_ONLY": "New here? You need an invitation link.",
-    "LOST": "Lost your passkey?",
+    "NO_PASSKEY": "No passkey was used. Is this a new device? Then sign in with one of your codes.",
+    "RECOVER": "Use a code",
+    "LOST": "New device or lost passkey? Use a code",
     "CODE": "Recovery code",
     "USE_CODE": "Use the code"
   },
@@ -75,7 +76,7 @@
     "BACK": "Back",
     "NAME": "Your name",
     "PASSKEYS": "Passkeys",
-    "RECOVERED": "Lost your passkey? Add a new one now, and then remove the old one.",
+    "RECOVERED": "Add a passkey on this device, so you don't need a code next time. Only remove an old one if you have lost it.",
     "PASSKEY_DATES": "Created {{created}}, used {{used}}",
     "ADD_PASSKEY": "Add a passkey",
     "REMOVE": "Remove",

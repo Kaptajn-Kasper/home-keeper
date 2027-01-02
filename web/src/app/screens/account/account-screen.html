@@ -12,7 +12,7 @@
   <section class="panel">
     <h2>{{ 'ACCOUNT.PASSKEYS' | translate }}</h2>
     @if (session.recovered()) {
-      <p><strong>{{ 'ACCOUNT.RECOVERED' | translate }}</strong></p>
+      <p>{{ 'ACCOUNT.RECOVERED' | translate }}</p>
     }
     <ul>
       @for (passkey of passkeys(); track passkey.id) {
@@ -30,7 +30,10 @@
         </li>
       }
     </ul>
-    <button type="button" class="button" [disabled]="action.busy()" (click)="addPasskey()">
+    <button
+      type="button" class="button" [class.button--primary]="session.recovered()"
+      [disabled]="action.busy()" (click)="addPasskey()"
+    >
       {{ 'ACCOUNT.ADD_PASSKEY' | translate }}
     </button>
   </section>
