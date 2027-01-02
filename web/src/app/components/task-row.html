@@ -3,10 +3,10 @@
 
 <input
   type="checkbox" class="check" [attr.aria-label]="task.title" [checked]="completion?.status === 'done'"
-  [disabled]="service.action.busy()" (change)="toggle($event)"
+  (change)="toggle($event)"
 />
 <details>
-  <summary>
+  <summary #summary>
     <span class="title-text" [class.completed]="completion">{{ task.title }}</span>
     @if (completion?.status === 'skipped') {
       <small>{{ 'TASKS.SKIPPED' | translate }}</small>
@@ -20,7 +20,7 @@
   </summary>
 
   @if (editing()) {
-    <app-task-form [task]="task" (closed)="editing.set(false)" />
+    <app-task-form [task]="task" (closed)="editing.set(false); summary.focus()" />
   } @else {
     @if (task.description) { <p class="description">{{ task.description }}</p> }
     @if (lastDone(); as last) {

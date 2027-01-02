@@ -1,84 +1,86 @@
 <app-problem [code]="action.problem()" />
 
 @if (home(); as home) {
-  <section class="panel">
-    <h2>{{ 'HOME.PEOPLE' | translate }}</h2>
-    <ul>
-      @for (person of home.people; track person.id) {
-        <li>
-          <span class="name">{{ person.name }}</span>
-          @if (person.role === 'owner') {
-            <span class="hint">{{ 'HOME.OWNER' | translate }}</span>
-          } @else if (session.home()?.role === 'owner') {
-            <button type="button" class="link" [disabled]="action.busy()" (click)="makeOwner(home, person)">
-              {{ 'HOME.MAKE_OWNER' | translate }}
-            </button>
-            <button type="button" class="link" [disabled]="action.busy()" (click)="remove(home, person)">
-              {{ 'HOME.REMOVE' | translate }}
-            </button>
-          }
-        </li>
-      }
-    </ul>
-
-    @if (invitation(); as invitation) {
-      <label class="field">
-        {{ 'HOME.INVITATION_LINK' | translate }}
-        <input readonly [value]="invitation.link" />
-      </label>
-      <p class="hint">{{ 'HOME.INVITATION_HINT' | translate }}</p>
-      <button type="button" class="button" (click)="copyLink()">
-        {{ (copied() ? 'APP.COPIED' : 'HOME.COPY_LINK') | translate }}
-      </button>
-    } @else {
-      <button type="button" class="button" [disabled]="action.busy()" (click)="invite(home)">
-        {{ 'HOME.INVITE' | translate }}
-      </button>
-    }
-  </section>
-
-  @if (home.invitations.length > 0) {
+  <div class="columns">
     <section class="panel">
-      <h2>{{ 'HOME.INVITATIONS' | translate }}</h2>
+      <h2>{{ 'HOME.PEOPLE' | translate }}</h2>
       <ul>
-        @for (open of home.invitations; track open.id) {
+        @for (person of home.people; track person.id) {
           <li>
-            <span class="name">
-              {{ 'HOME.INVITATION_FROM' | translate: {
-                name: open.invitedBy, date: open.expiresAt | date: 'd/M/yyyy'
-              } }}
-            </span>
-            <button type="button" class="link" [disabled]="action.busy()" (click)="cancel(home, open)">
-              {{ 'HOME.CANCEL_INVITATION' | translate }}
-            </button>
+            <span class="name">{{ person.name }}</span>
+            @if (person.role === 'owner') {
+              <span class="hint">{{ 'HOME.OWNER' | translate }}</span>
+            } @else if (session.home()?.role === 'owner') {
+              <button type="button" class="link" [disabled]="action.busy()" (click)="makeOwner(home, person)">
+                {{ 'HOME.MAKE_OWNER' | translate }}
+              </button>
+              <button type="button" class="link" [disabled]="action.busy()" (click)="remove(home, person)">
+                {{ 'HOME.REMOVE' | translate }}
+              </button>
+            }
           </li>
         }
       </ul>
+
+      @if (invitation(); as invitation) {
+        <label class="field">
+          {{ 'HOME.INVITATION_LINK' | translate }}
+          <input readonly [value]="invitation.link" />
+        </label>
+        <p class="hint">{{ 'HOME.INVITATION_HINT' | translate }}</p>
+        <button type="button" class="button" (click)="copyLink()">
+          {{ (copied() ? 'APP.COPIED' : 'HOME.COPY_LINK') | translate }}
+        </button>
+      } @else {
+        <button type="button" class="button" [disabled]="action.busy()" (click)="invite(home)">
+          {{ 'HOME.INVITE' | translate }}
+        </button>
+      }
     </section>
-  }
 
-  <section class="panel">
-    <h2>{{ 'HOME.EXPORT_TITLE' | translate }}</h2>
-    <p>{{ 'HOME.EXPORT_HINT' | translate }}</p>
-    <a class="button" [href]="'/api/homes/' + home.id + '/export'" download>{{ 'HOME.EXPORT' | translate }}</a>
-  </section>
-
-  <details class="panel">
-    <summary>{{ 'HOME.EDIT' | translate }}</summary>
-    <form (submit)="save($event, home)">
-      <app-home-fields [home]="home" />
-      <button type="submit" class="button" [disabled]="action.busy()">{{ 'APP.SAVE' | translate }}</button>
-    </form>
-    @if (session.home()?.role === 'owner') {
-      <button type="button" class="link link--danger" [disabled]="action.busy()" (click)="delete(home)">
-        {{ 'HOME.DELETE' | translate }}
-      </button>
-    } @else {
-      <button type="button" class="link" [disabled]="action.busy()" (click)="leave(home)">
-        {{ 'HOME.LEAVE' | translate }}
-      </button>
+    @if (home.invitations.length > 0) {
+      <section class="panel">
+        <h2>{{ 'HOME.INVITATIONS' | translate }}</h2>
+        <ul>
+          @for (open of home.invitations; track open.id) {
+            <li>
+              <span class="name">
+                {{ 'HOME.INVITATION_FROM' | translate: {
+                  name: open.invitedBy, date: open.expiresAt | date: 'd/M/yyyy'
+                } }}
+              </span>
+              <button type="button" class="link" [disabled]="action.busy()" (click)="cancel(home, open)">
+                {{ 'HOME.CANCEL_INVITATION' | translate }}
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
     }
-  </details>
+
+    <section class="panel">
+      <h2>{{ 'HOME.EXPORT_TITLE' | translate }}</h2>
+      <p>{{ 'HOME.EXPORT_HINT' | translate }}</p>
+      <a class="button" [href]="'/api/homes/' + home.id + '/export'" download>{{ 'HOME.EXPORT' | translate }}</a>
+    </section>
+
+    <details class="panel">
+      <summary>{{ 'HOME.EDIT' | translate }}</summary>
+      <form (submit)="save($event, home)">
+        <app-home-fields [home]="home" />
+        <button type="submit" class="button" [disabled]="action.busy()">{{ 'APP.SAVE' | translate }}</button>
+      </form>
+      @if (session.home()?.role === 'owner') {
+        <button type="button" class="link link--danger" [disabled]="action.busy()" (click)="delete(home)">
+          {{ 'HOME.DELETE' | translate }}
+        </button>
+      } @else {
+        <button type="button" class="link" [disabled]="action.busy()" (click)="leave(home)">
+          {{ 'HOME.LEAVE' | translate }}
+        </button>
+      }
+    </details>
+  </div>
 } @else if (!action.problem()) {
   <p role="status">{{ 'APP.LOADING' | translate }}</p>
 }

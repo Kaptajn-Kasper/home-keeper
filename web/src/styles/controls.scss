@@ -22,6 +22,17 @@
   }
 }
 
+// Room for columns. Without it, as on pages with a form, a screen stays narrow
+@media (min-width: 720px) {
+  .screen--wide {
+    max-width: 1152px;
+
+    .tabs {
+      width: 440px;
+    }
+  }
+}
+
 .top-row {
   display: flex;
   justify-content: space-between;
@@ -42,6 +53,26 @@
   display: flex;
   flex-direction: column;
   gap: var(--kk-space-8);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--kk-space-8);
+
+  @media (min-width: 720px) {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+
+    > details {
+      margin-top: calc(-1 * var(--kk-space-2)); // Level with the headings beside it
+    }
+  }
+}
+
+.narrow {
+  width: 100%;
+  max-width: 440px;
 }
 
 .buttons {
@@ -245,6 +276,38 @@ ul.panel {
 
 .month::first-letter {
   text-transform: uppercase;
+}
+
+// On a phone the month stays in view while its tasks scroll by. Not in a low window, where it
+// takes too much room
+@media (max-width: 719.98px) and (min-height: 600px) {
+  html {
+    scroll-padding-top: var(--kk-space-16); // Keeps what has focus clear of the month
+  }
+
+  .panel > .month {
+    --above: max(var(--kk-space-3), env(safe-area-inset-top));
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-top: calc(-1 * var(--above));
+    padding-top: var(--above);
+    background: var(--kk-color-surface);
+  }
+}
+
+.add {
+  min-height: 48px;
+
+  // Beside the tabs when it comes right after them
+  @media (min-width: 720px) {
+    align-self: flex-start;
+
+    app-problem:not(:has(.problem)) + & {
+      align-self: flex-end;
+      margin-top: calc(-48px - var(--kk-space-4));
+    }
+  }
 }
 
 // ── Forms and messages ──────────────────────────────────────

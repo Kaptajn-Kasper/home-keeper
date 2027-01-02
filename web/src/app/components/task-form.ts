@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, inject, input, linkedSignal, output, viewChild } from '@angular/core';
 import type { Task } from '@home-keeper/shared';
 import { TranslateModule } from '@ngx-translate/core';
 import { MonthPipe } from '../services/months';
@@ -51,10 +51,16 @@ export class TaskForm {
   private readonly service = inject(TasksService);
   readonly task = input<Task>();
   readonly closed = output();
+  private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
 
   readonly allMonths = Array.from({ length: 12 }, (_, i) => i + 1);
   readonly months = linkedSignal(() => this.task()?.months ?? []);
   readonly canSave = computed(() => this.months().length > 0 && !this.service.action.busy());
+
+  constructor() {
+    // The button that opened the form is gone
+    afterNextRender(() => this.title().nativeElement.focus());
+  }
 
   toggle(month: number): void {
     this.months.update((all) => (all.includes(month) ? all.filter((m) => m !== month) : [...all, month]));

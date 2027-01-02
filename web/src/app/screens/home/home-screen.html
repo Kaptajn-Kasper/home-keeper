@@ -1,4 +1,4 @@
-<main class="screen">
+<main class="screen" [class.screen--wide]="session.home()">
   <app-header />
 
   @if (session.me()!.homes.length > 1) {
