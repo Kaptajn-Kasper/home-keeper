@@ -23,6 +23,8 @@ test('shares a home, and removes a person from it', async ({ phone }) => {
   await bo.goto(link);
   await expect(bo.getByRole('heading', { name: 'Bliv en del af Fælles 2' })).toBeVisible();
   await expect(bo.getByText('Anna har inviteret dig.')).toBeVisible();
+  await expect(bo.getByText('En færdig kalender over boligens vedligehold')).toBeVisible();
+  await expect(bo.getByText('tidligere hjem')).toHaveCount(0); // Only for a new home
   await signUp(bo, link, 'Bo');
   await click(bo, 'Hjemmet');
   await expect(bo.getByRole('listitem').filter({ hasText: 'Anna' })).toContainText('Ejer');

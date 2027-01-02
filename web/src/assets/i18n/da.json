@@ -3,7 +3,8 @@
     "RETRY": "Prøv igen",
     "LOADING": "Henter …",
     "SAVE": "Gem",
-    "COPIED": "Kopieret"
+    "COPIED": "Kopieret",
+    "ABOUT": "En færdig kalender over boligens vedligehold: se, hvad der skal gøres i denne måned, og hvem der har gjort det. I kan tilføje og fjerne opgaver."
   },
   "WELCOME": {
     "TITLE": "Pas på dit hjem",
@@ -18,12 +19,13 @@
     "JOIN": "Bliv en del af {{home}}",
     "FROM": "{{name}} har inviteret dig.",
     "NEW_HOME": "Opret dit hjem",
-    "ABOUT_PASSKEYS": "Du logger ind med en adgangsnøgle: dit fingeraftryk, dit ansigt eller koden til din enhed. Der er ingen adgangskode at huske.",
-    "SIGN_UP": "Opret adgangsnøgle",
+    "ABOUT_SIGN_IN": "Når du fortsætter, beder din enhed om dit fingeraftryk, dit ansigt eller din kode. Sådan logger du ind, uden e-mail og adgangskode.",
+    "CREATE": "Opret hjemmet",
+    "ACCEPT": "Vær med",
     "ACCEPT_AS": "Fortsæt som {{name}}",
     "HAVE_ACCOUNT": "Jeg har allerede en konto",
     "NOT_NOW": "Ikke nu",
-    "FILE": "Har du en fil fra et tidligere hjem? (valgfri)",
+    "FILE": "Har du en fil fra et tidligere hjem?",
     "FILE_OPENED": "Filen er klar: {{own}} egne opgaver og {{done}} klarede eller oversprungne."
   },
   "CODES": {

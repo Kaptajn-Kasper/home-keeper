@@ -16,35 +16,10 @@ details {
 
 summary {
   min-height: 48px;
-  position: relative;
-  padding: var(--kk-space-3) var(--kk-space-8) var(--kk-space-3) 0;
+  padding-block: var(--kk-space-3);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  cursor: pointer;
-  list-style: none;
-
-  &::-webkit-details-marker {
-    display: none;
-  }
-
-  // An arrow, drawn with borders: the Content Security Policy blocks data: images
-  &::after {
-    content: '';
-    position: absolute;
-    top: 18px;
-    right: 6px;
-    width: 8px;
-    height: 8px;
-    border: solid var(--kk-color-on-surface-variant);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-  }
-}
-
-details[open] > summary::after {
-  top: 22px;
-  transform: rotate(225deg);
 }
 
 .title-text {

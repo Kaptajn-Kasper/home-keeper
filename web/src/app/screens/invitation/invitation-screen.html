@@ -11,6 +11,7 @@
     } @else {
       <h1 class="title">{{ 'INVITATION.NEW_HOME' | translate }}</h1>
     }
+    <p>{{ 'APP.ABOUT' | translate }}</p>
 
     @if (session.me(); as me) {
       <form (submit)="accept($event)">
@@ -26,36 +27,47 @@
           <input #name required maxlength="60" autocomplete="given-name" />
         </label>
         @if (!invitation.home) { <ng-container [ngTemplateOutlet]="newHome" /> }
-        <p class="hint">{{ 'INVITATION.ABOUT_PASSKEYS' | translate }}</p>
+        <p class="hint">{{ 'INVITATION.ABOUT_SIGN_IN' | translate }}</p>
         <button type="submit" class="button button--primary button--wide" [disabled]="action.busy()">
-          {{ 'INVITATION.SIGN_UP' | translate }}
+          {{ (invitation.home ? 'INVITATION.ACCEPT' : 'INVITATION.CREATE') | translate }}
         </button>
       </form>
     }
-    <app-problem [code]="action.problem()" />
+    <app-problem [code]="fileInvalid() ? null : action.problem()" />
   }
 
-  @if (invitation() && !session.me()) {
-    <button type="button" class="link" [disabled]="action.busy()" (click)="signIn()">
-      {{ 'INVITATION.HAVE_ACCOUNT' | translate }}
+  <div class="links">
+    @if (invitation() && !session.me()) {
+      <button type="button" class="link" [disabled]="action.busy()" (click)="signIn()">
+        {{ 'INVITATION.HAVE_ACCOUNT' | translate }}
+      </button>
+    }
+    <button type="button" class="link" (click)="session.dropInvitation()">
+      {{ 'INVITATION.NOT_NOW' | translate }}
     </button>
+  </div>
+
+  @if (invitation() && !invitation()!.home) {
+    <details class="panel">
+      <summary id="file">{{ 'INVITATION.FILE' | translate }}</summary>
+      <div class="field">
+        <input type="file" accept=".json,application/json" aria-labelledby="file" (change)="openFile($event)" />
+      </div>
+    </details>
+    <!-- Not in the fold, so it is seen whether that is open or not -->
+    <app-problem [code]="fileInvalid() ? 'file-invalid' : null" />
+    <div role="status">
+      @if (file(); as file) {
+        <p class="hint">
+          {{ 'INVITATION.FILE_OPENED' | translate: {
+            own: file.contents.ownTasks.length, done: file.contents.completions.length
+          } }}
+        </p>
+      }
+    </div>
   }
-  <button type="button" class="link" (click)="session.dropInvitation()">
-    {{ 'INVITATION.NOT_NOW' | translate }}
-  </button>
 </main>
 
 <ng-template #newHome>
   <app-home-fields [home]="file()?.home ?? emptyHome" />
-  <label class="field">
-    {{ 'INVITATION.FILE' | translate }}
-    <input type="file" accept=".json,application/json" (change)="openFile($event)" />
-  </label>
-  @if (file(); as file) {
-    <p class="hint" role="status">
-      {{ 'INVITATION.FILE_OPENED' | translate: {
-        own: file.contents.ownTasks.length, done: file.contents.completions.length
-      } }}
-    </p>
-  }
 </ng-template>

@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import type { HomeDetails, HomeFile, Invitation } from '@home-keeper/shared';
 import { TranslateModule } from '@ngx-translate/core';
 import { Header } from '../../components/header';
@@ -22,6 +22,7 @@ export class InvitationScreen {
   readonly invitation = signal<Invitation | null>(null);
   /** A home exported earlier, to go on with instead of starting from scratch. */
   readonly file = signal<HomeFile | null>(null);
+  readonly fileInvalid = computed(() => this.action.problem() === 'file-invalid');
   readonly emptyHome: HomeDetails = { name: '', type: 'house' };
   private readonly homeFields = viewChild(HomeFields);
 

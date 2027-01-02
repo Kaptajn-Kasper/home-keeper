@@ -3,7 +3,8 @@
     "RETRY": "Try again",
     "LOADING": "Loading …",
     "SAVE": "Save",
-    "COPIED": "Copied"
+    "COPIED": "Copied",
+    "ABOUT": "A ready-made calendar of home maintenance: see what to do this month, and who has done it. You can add and remove tasks."
   },
   "WELCOME": {
     "TITLE": "Take care of your home",
@@ -18,12 +19,13 @@
     "JOIN": "Join {{home}}",
     "FROM": "{{name}} has invited you.",
     "NEW_HOME": "Set up your home",
-    "ABOUT_PASSKEYS": "You sign in with a passkey: your fingerprint, your face or your device's code. There is no password to remember.",
-    "SIGN_UP": "Create a passkey",
+    "ABOUT_SIGN_IN": "When you continue, your device asks for your fingerprint, face or code. That is how you sign in, without email or password.",
+    "CREATE": "Create the home",
+    "ACCEPT": "Join",
     "ACCEPT_AS": "Continue as {{name}}",
     "HAVE_ACCOUNT": "I already have an account",
     "NOT_NOW": "Not now",
-    "FILE": "Do you have a file from an earlier home? (optional)",
+    "FILE": "Do you have a file from an earlier home?",
     "FILE_OPENED": "The file is ready: {{own}} own tasks, and {{done}} done or skipped."
   },
   "CODES": {
