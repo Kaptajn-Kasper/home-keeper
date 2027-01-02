@@ -33,7 +33,7 @@ export class TaskRow {
     const box = event.target as HTMLInputElement;
     if (box.checked) this.service.complete(this.occurrence(), 'done');
     else this.service.undo(this.occurrence());
-    // Only ticked once the server has it
+    // Only ticked once the server has it. Not disabled meanwhile, as that would lose focus
     box.checked = this.occurrence().completion?.status === 'done';
   }
 

@@ -2,52 +2,47 @@
 
 @if (current(); as current) {
   @if (show() === 'now') {
-    @if (current.late.length > 0) {
-      <section class="panel">
-        <h2>{{ 'TASKS.LATE' | translate }}</h2>
-        @for (o of current.late; track o.task.id) { <app-task-row [occurrence]="o" [showMonth]="true" /> }
-      </section>
-    }
-    <section class="panel">
-      <h2>{{ 'TASKS.OPEN' | translate: { month: current.month | month } }}</h2>
-      @for (o of current.open; track o.task.id) {
-        <app-task-row [occurrence]="o" />
-      } @empty {
-        <p>{{ 'TASKS.NOTHING' | translate: { month: current.month | month } }}</p>
+    <div class="columns">
+      @if (current.late.length > 0) {
+        <section class="panel">
+          <h2>{{ 'TASKS.LATE' | translate }}</h2>
+          @for (o of current.late; track o.task.id) { <app-task-row [occurrence]="o" [showMonth]="true" /> }
+        </section>
       }
-    </section>
-    @if (current.completed.length > 0) {
       <section class="panel">
-        <h2>{{ 'TASKS.COMPLETED' | translate }}</h2>
-        @for (o of current.completed; track o.task.id) { <app-task-row [occurrence]="o" /> }
-      </section>
-    }
-  } @else {
-    @for (m of year(); track m.when.month) {
-      <section class="panel">
-        <h2 class="month">{{ m.when | month }}</h2>
-        @for (o of m.occurrences; track o.task.id) {
+        <h2>{{ 'TASKS.OPEN' | translate: { month: current.month | month } }}</h2>
+        @for (o of current.open; track o.task.id) {
           <app-task-row [occurrence]="o" />
         } @empty {
-          <p class="hint">{{ 'TASKS.NONE_IN_MONTH' | translate }}</p>
+          <p>{{ 'TASKS.NOTHING' | translate: { month: current.month | month } }}</p>
         }
       </section>
-    }
-  }
-
-  @if (adding()) {
-    <section class="panel">
-      <h2>{{ 'TASKS.NEW' | translate }}</h2>
-      <app-task-form (closed)="adding.set(false)" />
-    </section>
+      @if (current.completed.length > 0) {
+        <section class="panel">
+          <h2>{{ 'TASKS.COMPLETED' | translate }}</h2>
+          @for (o of current.completed; track o.task.id) { <app-task-row [occurrence]="o" /> }
+        </section>
+      }
+    </div>
+    <ng-container [ngTemplateOutlet]="add" />
   } @else {
-    <button type="button" class="button button--wide" (click)="adding.set(true)">
-      {{ 'TASKS.ADD' | translate }}
-    </button>
+    <ng-container [ngTemplateOutlet]="add" />
+    <div class="columns">
+      @for (m of year(); track m.when.month) {
+        <section class="panel">
+          <h2 class="month">{{ m.when | month }}</h2>
+          @for (o of m.occurrences; track o.task.id) {
+            <app-task-row [occurrence]="o" />
+          } @empty {
+            <p class="hint">{{ 'TASKS.NONE_IN_MONTH' | translate }}</p>
+          }
+        </section>
+      }
+    </div>
   }
 
   @if (show() === 'year' && hidden().length > 0) {
-    <details class="panel">
+    <details class="panel narrow">
       <summary>{{ 'TASKS.HIDDEN' | translate: { n: hidden().length } }}</summary>
       <ul>
         @for (task of hidden(); track task.id) {
@@ -66,3 +61,16 @@
 } @else if (!service.action.problem()) {
   <p role="status">{{ 'APP.LOADING' | translate }}</p>
 }
+
+<ng-template #add>
+  @if (adding()) {
+    <section class="panel narrow">
+      <h2>{{ 'TASKS.NEW' | translate }}</h2>
+      <app-task-form (closed)="stopAdding()" />
+    </section>
+  } @else {
+    <button #addButton type="button" class="button add" (click)="adding.set(true)">
+      {{ 'TASKS.ADD' | translate }}
+    </button>
+  }
+</ng-template>

@@ -182,6 +182,9 @@ e2e/       Playwright tests
 - **Passkeys through SimpleWebAuthn**, which has both a browser and a server part.
 - **The look through `@kaptajn-kasper/brand`**, installed from a release URL: colours, type,
   spacing and font. Upgraded by hand by changing the URL.
+- **One page for phone and computer.** The same HTML in reading order; only CSS moves things.
+  From 720 px a home's sections stand side by side, as many as fit. Sign-in and forms stay
+  narrow. What had focus keeps it when a list changes (`web/src/app/services/keep-focus.ts`).
 
 ### Tests
 
