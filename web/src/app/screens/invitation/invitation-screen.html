@@ -38,7 +38,7 @@
 
   <div class="links">
     @if (invitation() && !session.me()) {
-      <button type="button" class="link" [disabled]="action.busy()" (click)="signIn()">
+      <button type="button" class="link" [disabled]="signingIn.busy()" (click)="signIn()">
         {{ 'INVITATION.HAVE_ACCOUNT' | translate }}
       </button>
     }
@@ -46,6 +46,8 @@
       {{ 'INVITATION.NOT_NOW' | translate }}
     </button>
   </div>
+
+  @if (triedToSignIn() && !session.me()) { <app-recovery [signIn]="signingIn" /> }
 
   @if (invitation() && !invitation()!.home) {
     <details class="panel">

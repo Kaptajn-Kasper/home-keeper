@@ -8,6 +8,8 @@ import { ShareService } from '../../services/share.service';
 @Component({
   selector: 'app-codes-screen',
   imports: [Header, TranslateModule],
+  // A reload would lose the codes
+  host: { '(window:beforeunload)': 'copied() || $event.preventDefault()' },
   template: `
     <main class="screen">
       <app-header />

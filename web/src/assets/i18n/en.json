@@ -1,5 +1,6 @@
 {
   "APP": {
+    "NAME": "Home Keeper",
     "RETRY": "Try again",
     "LOADING": "Loading …",
     "SAVE": "Save",
@@ -141,6 +142,7 @@
     "DESCRIPTION": "Description (optional)",
     "MONTHS": "Which months?",
     "MONTHS_HINT": "The task repeats every year, and is to be done once in each chosen month.",
+    "MONTH_MISSING": "Choose at least one month.",
     "CANCEL": "Cancel",
     "HIDDEN": "Hidden tasks ({{n}})",
     "SHOW": "Show again"

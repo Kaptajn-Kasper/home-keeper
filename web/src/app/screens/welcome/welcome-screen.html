@@ -6,28 +6,7 @@
   <button type="button" class="button button--primary button--wide" [disabled]="action.busy()" (click)="signIn()">
     {{ 'WELCOME.SIGN_IN' | translate }}
   </button>
-  <app-problem [code]="passkeyProblem() ? null : action.problem()" />
-  <div role="alert">
-    @if (passkeyProblem(); as problem) {
-      <div class="notice">
-        <p>{{ (problem === 'passkey-cancelled' ? 'WELCOME.NO_PASSKEY' : 'ERROR.' + problem) | translate }}</p>
-        @if (!recovering()) {
-          <button type="button" class="button" (click)="startRecovery()">{{ 'WELCOME.RECOVER' | translate }}</button>
-        }
-      </div>
-    }
-  </div>
-  <p class="hint">{{ 'WELCOME.INVITATION_ONLY' | translate }}</p>
-
-  @if (recovering()) {
-    <form class="panel" (submit)="recover($event, code.value)">
-      <label class="field">
-        {{ 'WELCOME.CODE' | translate }}
-        <input #code required maxlength="100" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-      </label>
-      <button type="submit" class="button" [disabled]="action.busy()">{{ 'WELCOME.USE_CODE' | translate }}</button>
-    </form>
-  } @else if (!passkeyProblem()) {
-    <button type="button" class="link" (click)="startRecovery()">{{ 'WELCOME.LOST' | translate }}</button>
-  }
+  <app-recovery [signIn]="action">
+    <p class="hint">{{ 'WELCOME.INVITATION_ONLY' | translate }}</p>
+  </app-recovery>
 </main>

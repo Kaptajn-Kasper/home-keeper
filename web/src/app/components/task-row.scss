@@ -6,7 +6,7 @@
 }
 
 .check {
-  margin-top: 13px;
+  margin-top: calc(var(--kk-space-3) + (var(--kk-text-body-line-height) - 22px) / 2);
 }
 
 details {
@@ -24,6 +24,12 @@ summary {
 
 .title-text {
   overflow-wrap: anywhere;
+
+  // A very narrow window, or much bigger text
+  @media (max-width: 18.75rem) {
+    hyphens: auto;
+    hyphenate-limit-chars: 10;
+  }
 
   &.completed {
     color: var(--kk-color-on-surface-variant);

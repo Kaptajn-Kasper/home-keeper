@@ -27,7 +27,7 @@ import { TranslateModule } from '@ngx-translate/core';
     </div>
   `,
   styles: `
-    .types { display: flex; gap: var(--kk-space-2); margin-top: var(--kk-space-4); }
+    .types { display: flex; flex-wrap: wrap; gap: var(--kk-space-2); margin-top: var(--kk-space-4); }
   `,
 })
 export class HomeFields {

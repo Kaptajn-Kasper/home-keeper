@@ -1,11 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Header } from '../../components/header';
-import { SessionService } from '../../services/session.service';
+import { SessionService, type Tab } from '../../services/session.service';
 import { PeopleTab } from './people-tab';
 import { TasksTab } from './tasks-tab';
-
-type Tab = 'now' | 'year' | 'people';
 
 @Component({
   selector: 'app-home-screen',
@@ -15,5 +13,4 @@ type Tab = 'now' | 'year' | 'people';
 export class HomeScreen {
   readonly session = inject(SessionService);
   readonly tabs: Tab[] = ['now', 'year', 'people'];
-  readonly tab = signal<Tab>('now');
 }

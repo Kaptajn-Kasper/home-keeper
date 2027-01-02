@@ -40,3 +40,35 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
     await expect(page.locator(':focus')).toBeInViewport();
   });
 }
+
+test('warns before the codes are lost, goes back with Back, and fits a phone zoomed to 200 %', async ({ phone }) => {
+  const page = await phone();
+  await page.setViewportSize({ width: 195, height: 422 });
+  await page.goto(newHomeLink());
+  await page.getByLabel('Dit navn').fill('Birthe');
+  await page.getByLabel('Hjemmets navn').fill('Skovvej 1');
+  await click(page, 'Opret hjemmet');
+  await expect(page.getByRole('heading', { name: 'Gem dine koder' })).toBeVisible();
+  const warning = page.waitForEvent('dialog'); // Accepted, so the page is loaded again
+  await page.reload();
+  expect((await warning).type()).toBe('beforeunload');
+
+  const tab = (name: string) => page.getByRole('button', { name, exact: true });
+  const isOpen = (name: string) => expect(tab(name)).toHaveAttribute('aria-pressed', 'true');
+  for (const name of ['Nu', 'Året', 'Hjemmet']) {
+    await tab(name).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  expect((await tab('Birthe').boundingBox())!.height).toBeLessThan(50); // On one line
+  await page.goBack();
+  await isOpen('Nu');
+
+  // The account goes back to where it was opened
+  await tab('Året').click();
+  await tab('Birthe').click();
+  await expect(page.getByRole('heading', { name: 'Din konto' })).toBeVisible();
+  await page.goBack();
+  await isOpen('Året');
+  await page.goBack();
+  await isOpen('Nu');
+});

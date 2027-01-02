@@ -1,5 +1,6 @@
 {
   "APP": {
+    "NAME": "Boligkalender",
     "RETRY": "Prøv igen",
     "LOADING": "Henter …",
     "SAVE": "Gem",
@@ -141,6 +142,7 @@
     "DESCRIPTION": "Beskrivelse (valgfri)",
     "MONTHS": "Hvilke måneder?",
     "MONTHS_HINT": "Opgaven gentages hvert år og skal klares én gang i hver valgt måned.",
+    "MONTH_MISSING": "Vælg mindst én måned.",
     "CANCEL": "Annullér",
     "HIDDEN": "Skjulte opgaver ({{n}})",
     "SHOW": "Vis igen"

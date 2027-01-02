@@ -1,8 +1,9 @@
 // Global styles shared by the screens. Colours and sizes come from brand.css.
+// Window sizes are in rem, as bigger text needs a bigger window: 45rem is 720 px with normal text.
 
 .screen {
   width: 100%;
-  max-width: 440px;
+  max-width: 27.5rem;
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
@@ -23,12 +24,12 @@
 }
 
 // Room for columns. Without it, as on pages with a form, a screen stays narrow
-@media (min-width: 720px) {
+@media (min-width: 45rem) {
   .screen--wide {
-    max-width: 1152px;
+    max-width: 72rem;
 
     .tabs {
-      width: 440px;
+      width: 27.5rem;
     }
   }
 }
@@ -66,8 +67,8 @@
   align-items: start;
   gap: var(--kk-space-8);
 
-  @media (min-width: 720px) {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  @media (min-width: 45rem) {
+    grid-template-columns: repeat(auto-fill, minmax(18.75rem, 1fr));
 
     > details {
       margin-top: calc(-1 * var(--kk-space-3)); // Level with the headings beside it
@@ -77,7 +78,7 @@
 
 .narrow {
   width: 100%;
-  max-width: 440px;
+  max-width: 27.5rem;
 }
 
 .buttons {
@@ -295,9 +296,9 @@ ul.panel {
 
 // On a phone the month stays in view while its tasks scroll by. Not in a low window, where it
 // takes too much room
-@media (max-width: 719.98px) and (min-height: 600px) {
+@media (max-width: 44.99rem) and (min-height: 37.5rem) {
   html {
-    scroll-padding-top: var(--kk-space-16); // Keeps what has focus clear of the month
+    scroll-padding-top: 4rem; // Keeps what has focus clear of the month
   }
 
   .panel > .month {
@@ -315,7 +316,7 @@ ul.panel {
   min-height: 48px;
 
   // Beside the tabs
-  @media (min-width: 720px) {
+  @media (min-width: 45rem) {
     position: absolute;
     right: 0;
     bottom: calc(100% + var(--kk-space-8));
@@ -326,7 +327,7 @@ app-tasks-tab {
   position: relative;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 45rem) {
   app-people-tab,
   app-tasks-tab {
     margin-top: var(--kk-space-4);
@@ -349,7 +350,8 @@ summary {
   &::after {
     content: '';
     position: absolute;
-    top: 18px;
+    --middle: calc(var(--kk-space-3) + var(--kk-text-body-line-height) / 2);
+    top: calc(var(--middle) - 6px);
     right: 6px;
     width: 8px;
     height: 8px;
@@ -360,7 +362,7 @@ summary {
 }
 
 details[open] > summary::after {
-  top: 22px;
+  top: calc(var(--middle) - 2px);
   transform: rotate(225deg);
 }
 
