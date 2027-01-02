@@ -9,6 +9,7 @@ container. Built and deployed by the shared pipeline in the
 - `docs/design.md` — decisions, data model, security and order of work; read it before adding a feature, and update it when a change makes it wrong
 - `web/` — Angular app, built like [meal-planner](https://github.com/Kaptajn-Kasper/meal-planner)
 - `web/src/styles/controls.scss` — layout, buttons, fields and checkboxes shared by the screens
+- `web/src/app/services/back-button.ts` — makes the browser's Back go back inside the app; the same file in meal-planner, map-guesser-game and home-keeper
 - `web/src/icons/` — the app's own icon. `icon.svg` is the full drawing, also rendered as `apple-touch-icon.png` (no rounded corners); `favicon.svg` is simplified for small sizes, also rendered as `favicon.ico`
 - `server/src/app.ts` — Fastify: API, headers and the built Angular app
 - `server/src/access.ts` — who may do what: sessions, origin check and membership of a home

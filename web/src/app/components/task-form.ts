@@ -1,13 +1,14 @@
 import { Component, ElementRef, afterNextRender, computed, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
 import type { Task } from '@home-keeper/shared';
 import { TranslateModule } from '@ngx-translate/core';
+import { Problem } from './problem';
 import { MonthPipe } from '../services/months';
 import { TasksService } from '../services/tasks.service';
 
 /** Adds an own task, or changes the one given. */
 @Component({
   selector: 'app-task-form',
-  imports: [MonthPipe, TranslateModule],
+  imports: [MonthPipe, Problem, TranslateModule],
   template: `
     <form (submit)="save($event, title.value, description.value)">
       <label class="field">
@@ -33,9 +34,7 @@ import { TasksService } from '../services/tasks.service';
         </div>
       </div>
       <p class="hint">{{ 'TASKS.MONTHS_HINT' | translate }}</p>
-      <div role="alert">
-        @if (monthMissing()) { <p class="problem">{{ 'TASKS.MONTH_MISSING' | translate }}</p> }
-      </div>
+      <app-problem [code]="monthMissing() ? 'month-missing' : null" />
       <div class="buttons">
         <button type="submit" class="button button--primary" [disabled]="service.action.busy()">{{ 'APP.SAVE' | translate }}</button>
         <button type="button" class="button" (click)="closed.emit()">
@@ -47,7 +46,7 @@ import { TasksService } from '../services/tasks.service';
   styles: `
     .months { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--kk-space-2); margin-top: var(--kk-space-2); }
     .months .button { min-width: 0; padding: 0; }
-    .hint, .problem { margin: var(--kk-space-2) 0 var(--kk-space-4); }
+    .hint, app-problem { display: block; margin: var(--kk-space-2) 0 var(--kk-space-4); }
   `,
 })
 export class TaskForm {

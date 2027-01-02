@@ -34,7 +34,10 @@ import { Problem } from './problem';
       <button type="button" class="link" (click)="start()">{{ 'WELCOME.LOST' | translate }}</button>
     }
   `,
-  styles: ':host { display: contents; }',
+  styles: `
+    :host { display: contents; }
+    .link { align-self: flex-start; }
+  `,
 })
 export class Recovery {
   private readonly injector = inject(Injector);

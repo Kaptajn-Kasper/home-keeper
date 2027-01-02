@@ -12,4 +12,10 @@ body {
   font-size: var(--kk-text-body-size);
   line-height: var(--kk-text-body-line-height);
   color: var(--kk-color-on-surface);
+
+  // Long words in a very narrow window, or with much bigger text
+  @media (max-width: 18.75rem) {
+    hyphens: auto;
+    hyphenate-limit-chars: 10;
+  }
 }

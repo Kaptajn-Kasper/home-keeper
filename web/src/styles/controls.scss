@@ -1,6 +1,11 @@
 // Global styles shared by the screens. Colours and sizes come from brand.css.
 // Window sizes are in rem, as bigger text needs a bigger window: 45rem is 720 px with normal text.
 
+:root {
+  // Of the first line in a row that can be folded out
+  --row-middle: calc(var(--kk-space-3) + var(--kk-text-body-line-height) / 2);
+}
+
 .screen {
   width: 100%;
   max-width: 27.5rem;
@@ -350,8 +355,7 @@ summary {
   &::after {
     content: '';
     position: absolute;
-    --middle: calc(var(--kk-space-3) + var(--kk-text-body-line-height) / 2);
-    top: calc(var(--middle) - 6px);
+    top: calc(var(--row-middle) - 6px);
     right: 6px;
     width: 8px;
     height: 8px;
@@ -362,7 +366,7 @@ summary {
 }
 
 details[open] > summary::after {
-  top: calc(var(--middle) - 2px);
+  top: calc(var(--row-middle) - 2px);
   transform: rotate(225deg);
 }
 

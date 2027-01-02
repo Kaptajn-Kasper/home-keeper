@@ -37,14 +37,9 @@ export class InvitationScreen {
   }
 
   /** The invitation stays open, ready to accept once signed in. */
-  signIn(): void {
-    void this.signingIn.run(async () => {
-      try {
-        await this.session.signIn();
-      } finally {
-        this.triedToSignIn.set(true);
-      }
-    });
+  async signIn(): Promise<void> {
+    await this.signingIn.run(() => this.session.signIn());
+    this.triedToSignIn.set(true);
   }
 
   openFile(event: Event): void {

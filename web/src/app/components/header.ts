@@ -29,7 +29,7 @@ import { SessionService } from '../services/session.service';
   `,
   styles: `
     .logo { display: block; width: 40px; height: 40px; }
-    .buttons { justify-content: flex-end; min-width: 0; }
+    .buttons { justify-content: flex-end; }
   `,
 })
 export class Header {

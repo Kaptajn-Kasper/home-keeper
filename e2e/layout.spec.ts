@@ -1,6 +1,12 @@
+import type { Page } from '@playwright/test';
 import { click, expect, newHomeLink, signUp, test } from './app';
 
 const SIZES = { 'small phone': [360, 640], 'phone on its side': [844, 390], computer: [1440, 900] } as const;
+
+async function expectNoSidewaysScroll(page: Page, tab: string): Promise<void> {
+  const tooWide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(tooWide, `${tab} scrolls sideways`).toBeLessThanOrEqual(0);
+}
 
 for (const [name, [width, height]] of Object.entries(SIZES)) {
   test(`fits a ${name}, and keeps the keyboard's place`, async ({ phone }) => {
@@ -12,8 +18,7 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
       await click(page, tab);
       await expect(page.locator('section').first()).toBeVisible();
       await expect(page.getByRole('button', { name: tab, exact: true })).toBeInViewport({ ratio: 1 });
-      const tooWide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      expect(tooWide, `${tab} scrolls sideways`).toBeLessThanOrEqual(0);
+      await expectNoSidewaysScroll(page, tab);
     }
     const add = page.getByRole('button', { name: 'Tilføj egen opgave' });
     await expect(add).toBeInViewport({ ratio: 1 });
@@ -56,16 +61,16 @@ test('warns before the codes are lost, goes back with Back, and fits a phone zoo
   const tab = (name: string) => page.getByRole('button', { name, exact: true });
   const isOpen = (name: string) => expect(tab(name)).toHaveAttribute('aria-pressed', 'true');
   for (const name of ['Nu', 'Året', 'Hjemmet']) {
-    await tab(name).click();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await click(page, name);
+    await expectNoSidewaysScroll(page, name);
   }
   expect((await tab('Birthe').boundingBox())!.height).toBeLessThan(50); // On one line
   await page.goBack();
   await isOpen('Nu');
 
   // The account goes back to where it was opened
-  await tab('Året').click();
-  await tab('Birthe').click();
+  await click(page, 'Året');
+  await click(page, 'Birthe');
   await expect(page.getByRole('heading', { name: 'Din konto' })).toBeVisible();
   await page.goBack();
   await isOpen('Året');
