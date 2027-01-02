@@ -9,7 +9,7 @@ import { SessionService } from '../services/session.service';
   imports: [TranslateModule],
   template: `
     <div class="top-row">
-      <img src="icon.svg" alt="Boligkalender" class="logo" />
+      <img src="icon.svg" [alt]="'APP.NAME' | translate" class="logo" />
       <div class="buttons">
         @if (session.screen() === 'home') {
           <button type="button" class="button" (click)="session.accountOpen.set(true)">
@@ -29,7 +29,7 @@ import { SessionService } from '../services/session.service';
   `,
   styles: `
     .logo { display: block; width: 40px; height: 40px; }
-    .buttons { flex-wrap: nowrap; min-width: 0; }
+    .buttons { justify-content: flex-end; }
   `,
 })
 export class Header {

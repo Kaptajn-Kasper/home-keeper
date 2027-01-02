@@ -1,5 +1,6 @@
 {
   "APP": {
+    "NAME": "Home Keeper",
     "RETRY": "Try again",
     "LOADING": "Loading …",
     "SAVE": "Save",
@@ -106,6 +107,7 @@
     "signed-out": "You are signed out.",
     "too-many-requests": "Too many attempts. Wait a minute.",
     "offline": "Can't reach the server.",
+    "month-missing": "Choose at least one month.",
     "passkey-cancelled": "No passkey was used. Try again.",
     "passkey-exists": "This device already has a passkey for your account.",
     "file-invalid": "The file isn't from Home Keeper, or it is damaged."

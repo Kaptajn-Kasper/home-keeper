@@ -6,6 +6,7 @@ import { CodesScreen } from './screens/codes/codes-screen';
 import { HomeScreen } from './screens/home/home-screen';
 import { InvitationScreen } from './screens/invitation/invitation-screen';
 import { WelcomeScreen } from './screens/welcome/welcome-screen';
+import { backButton } from './services/back-button';
 import { SessionService, type ScreenState } from './services/session.service';
 
 @Component({
@@ -19,6 +20,7 @@ export class App {
 
   constructor() {
     void this.session.load();
+    backButton(this.session.canGoBack, () => this.session.goBack());
     let before: ScreenState = 'loading';
     effect(() => {
       const screen = this.session.screen();

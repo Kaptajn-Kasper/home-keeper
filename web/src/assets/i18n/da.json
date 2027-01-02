@@ -1,5 +1,6 @@
 {
   "APP": {
+    "NAME": "Boligkalender",
     "RETRY": "Prøv igen",
     "LOADING": "Henter …",
     "SAVE": "Gem",
@@ -106,6 +107,7 @@
     "signed-out": "Du er logget ud.",
     "too-many-requests": "For mange forsøg. Vent et minut.",
     "offline": "Der er ikke forbindelse til serveren.",
+    "month-missing": "Vælg mindst én måned.",
     "passkey-cancelled": "Der blev ikke brugt en adgangsnøgle. Prøv igen.",
     "passkey-exists": "Enheden har allerede en adgangsnøgle til din konto.",
     "file-invalid": "Filen er ikke hentet fra Home Keeper, eller den er beskadiget."

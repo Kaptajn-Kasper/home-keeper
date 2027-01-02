@@ -10,6 +10,8 @@ const HOME_KEY = 'home-keeper-home';
 export type ScreenState =
   | 'loading' | 'offline' | 'codes' | 'invitation' | 'welcome' | 'account' | 'home';
 
+export type Tab = 'now' | 'year' | 'people';
+
 /** Who is signed in, and what they should see. */
 @Injectable({ providedIn: 'root' })
 export class SessionService {
@@ -27,6 +29,7 @@ export class SessionService {
   /** New recovery codes, until the person has saved them. */
   readonly recoveryCodes = signal<string[]>([]);
   readonly accountOpen = signal(false);
+  readonly tab = signal<Tab>('now');
   /** Signed in with a recovery code, so probably in need of a new passkey. */
   readonly recovered = signal(false);
 
@@ -43,6 +46,11 @@ export class SessionService {
     if (!this.me()) return 'welcome';
     return this.accountOpen() ? 'account' : 'home';
   });
+
+  /** Whether there is something before what is shown: the home before the account, and “Now” before the other tabs. */
+  readonly canGoBack = computed(
+    () => this.screen() === 'account' || (this.screen() === 'home' && this.tab() !== 'now')
+  );
 
   constructor() {
     window.addEventListener('hashchange', () => this.invitation.set(readInvitation()));
@@ -85,8 +93,15 @@ export class SessionService {
     const me = await this.api.send<Me>('POST', '/invitations/accept', { invitation: this.invitation(), home });
     this.me.set(me);
     this.chooseHome(me.homes.find((h) => !before.has(h.id))!.id);
-    this.accountOpen.set(false);
+    // With a code there is no passkey on this device yet, and the account is where to make one
+    this.accountOpen.set(this.recovered());
+    this.tab.set('now');
     this.dropInvitation();
+  }
+
+  goBack(): void {
+    if (this.accountOpen()) this.accountOpen.set(false);
+    else this.tab.set('now');
   }
 
   dropInvitation(): void {
@@ -118,6 +133,7 @@ export class SessionService {
   forget(): void {
     this.me.set(null);
     this.accountOpen.set(false);
+    this.tab.set('now');
     this.recovered.set(false);
   }
 

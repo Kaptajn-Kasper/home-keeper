@@ -6,7 +6,7 @@
 }
 
 .check {
-  margin-top: 13px;
+  margin-top: calc(var(--row-middle) - 11px);
 }
 
 details {

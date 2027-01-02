@@ -104,6 +104,26 @@ test('suggests a code when there is no passkey on the device', async ({ phone })
   await expect(old.getByRole('heading', { name: 'Byen 3' })).toBeVisible();
 });
 
+test('suggests a code to someone with an account who is invited on a new device', async ({ phone }) => {
+  const [old, page] = [await phone(), await phone()];
+  const [code] = await signUp(old, newHomeLink(), 'Eva', 'Byen 3');
+
+  await page.goto(newHomeLink());
+  await click(page, 'Jeg har allerede en konto');
+  await click(page, 'Brug en kode');
+  await page.getByLabel('Gendannelseskode').fill(code!);
+  await click(page, 'Brug koden');
+  await expect(page.getByRole('button', { name: 'Fortsæt som Eva' })).toBeVisible();
+  await page.getByLabel('Hjemmets navn').fill('Sommerhuset');
+  await click(page, 'Fortsæt som Eva');
+
+  // First a passkey, so a code isn't needed next time
+  await click(page, 'Tilføj adgangsnøgle');
+  await expect(page.getByText('Tilføj en adgangsnøgle på denne enhed')).toHaveCount(0);
+  await click(page, 'Tilbage');
+  await expect(page.getByRole('heading', { name: 'Sommerhuset' })).toBeVisible();
+});
+
 test('signs out on other devices', async ({ phone }) => {
   const [lost, page] = [await phone(), await phone()];
   const [code] = await signUp(lost, newHomeLink(), 'Eva', 'Byen 3');
@@ -182,7 +202,9 @@ test('joins a second home, renames it and hands it over', async ({ phone }) => {
 test('remembers the language, and says so when the server cannot be reached', async ({ phone }) => {
   const page = await phone();
   await page.goto('/');
+  await expect(page).toHaveTitle('Boligkalender');
   await page.getByRole('button', { name: /^Sprog: dansk/ }).click();
+  await expect(page).toHaveTitle('Home Keeper');
   await page.route('**/api/me', (route) => route.abort());
   await page.reload();
   await expect(page.getByRole('alert')).toContainText("Can't reach the server.");

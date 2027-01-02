@@ -20,17 +20,17 @@
       @for (t of tabs; track t) {
         <button
           type="button" class="tab"
-          [attr.aria-pressed]="tab() === t" (click)="tab.set(t)"
+          [attr.aria-pressed]="session.tab() === t" (click)="session.tab.set(t)"
         >
           {{ 'HOME.TAB_' + t | translate }}
         </button>
       }
     </div>
 
-    @if (tab() === 'people') {
+    @if (session.tab() === 'people') {
       <app-people-tab class="stack" />
     } @else {
-      <app-tasks-tab class="stack" [show]="tab() === 'now' ? 'now' : 'year'" />
+      <app-tasks-tab class="stack" [show]="session.tab() === 'now' ? 'now' : 'year'" />
     }
   } @else {
     <h1 class="title">{{ 'HOME.NONE_TITLE' | translate }}</h1>

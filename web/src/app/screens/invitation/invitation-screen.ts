@@ -5,13 +5,14 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Header } from '../../components/header';
 import { HomeFields } from '../../components/home-fields';
 import { Problem } from '../../components/problem';
+import { Recovery } from '../../components/recovery';
 import { Action } from '../../services/action';
 import { ApiService, Failure } from '../../services/api.service';
 import { SessionService } from '../../services/session.service';
 
 @Component({
   selector: 'app-invitation-screen',
-  imports: [Header, HomeFields, NgTemplateOutlet, Problem, TranslateModule],
+  imports: [Header, HomeFields, NgTemplateOutlet, Problem, Recovery, TranslateModule],
   templateUrl: './invitation-screen.html',
 })
 export class InvitationScreen {
@@ -19,6 +20,8 @@ export class InvitationScreen {
   readonly session = inject(SessionService);
   readonly look = new Action();
   readonly action = new Action();
+  readonly signingIn = new Action();
+  readonly triedToSignIn = signal(false);
   readonly invitation = signal<Invitation | null>(null);
   /** A home exported earlier, to go on with instead of starting from scratch. */
   readonly file = signal<HomeFile | null>(null);
@@ -34,8 +37,9 @@ export class InvitationScreen {
   }
 
   /** The invitation stays open, ready to accept once signed in. */
-  signIn(): void {
-    void this.action.run(() => this.session.signIn());
+  async signIn(): Promise<void> {
+    await this.signingIn.run(() => this.session.signIn());
+    this.triedToSignIn.set(true);
   }
 
   openFile(event: Event): void {

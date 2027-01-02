@@ -9,7 +9,6 @@ const section = (page: Page, heading: string | RegExp) =>
 async function addTask(page: Page, title: string): Promise<void> {
   await click(page, 'Tilføj egen opgave');
   await page.getByLabel('Opgave', { exact: true }).fill(title);
-  await expect(page.getByRole('button', { name: 'Gem' })).toBeDisabled();
   for (const month of await page.getByRole('group', { name: 'Hvilke måneder?' }).getByRole('button').all()) {
     await month.click();
   }
@@ -38,6 +37,18 @@ test('ticks off a task together, and undoes it', async ({ phone }) => {
 test('changes and deletes an own task', async ({ phone }) => {
   const page = await phone();
   await signUp(page, newHomeLink(), 'Anna', 'Skovvej 1');
+
+  // A month is needed
+  await click(page, 'Tilføj egen opgave');
+  await page.getByLabel('Opgave', { exact: true }).fill('Vand planterne');
+  await expect(page.getByLabel('Opgave', { exact: true })).toBeFocused();
+  await page.keyboard.press('Enter');
+  const message = page.getByText('Vælg mindst én måned.');
+  await expect(message).toBeVisible();
+  await click(page, 'januar');
+  await expect(message).toHaveCount(0);
+  await click(page, 'Annullér');
+
   await addTask(page, 'Vand planterne');
   await page.getByText('Vand planterne').click();
   await click(page, 'Ret');
