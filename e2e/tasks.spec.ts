@@ -40,7 +40,8 @@ test('changes and deletes an own task', async ({ phone }) => {
 
   // A month is needed
   await click(page, 'Tilføj egen opgave');
-  await page.keyboard.type('Vand planterne');
+  await page.getByLabel('Opgave', { exact: true }).fill('Vand planterne');
+  await expect(page.getByLabel('Opgave', { exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   const message = page.getByText('Vælg mindst én måned.');
   await expect(message).toBeVisible();
